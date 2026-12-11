@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>游戏大厅 UI 演示</title>
+    <style>
+        /* 基础重置 */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5; color: #333;
+            max-width: 480px; margin: 0 auto; min-height: 100vh;
+            position: relative; padding-bottom: 70px;
+        }
+        /* 顶部导航条 */
+        .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; background: #fff; font-size: 14px; }
+        .top-bar .title { font-weight: bold; }
+        /* 头部 */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: linear-gradient(90deg, #fff, #f0f0f0); }
+        .logo-group { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #333; }
+        .logo-icon { width: 40px; height: 40px; background: #e0e0e0; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #666; }
+        .login-btn { background: linear-gradient(90deg, #c4a7e7, #8a4dff); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 14px; border: none; font-weight: bold; }
+        /* Banner */
+        .banner { margin: 10px 15px; height: 140px; border-radius: 12px; background: linear-gradient(135deg, #2b1055, #7597de); position: relative; overflow: hidden; color: #fff; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .banner-title { font-size: 24px; font-weight: 900; color: #f7d56e; text-shadow: 0 2px 4px rgba(0,0,0,0.5); letter-spacing: 2px; }
+        .banner-sub { font-size: 12px; margin-top: 5px; opacity: 0.9; }
+        .banner-btn { background: linear-gradient(90deg, #f3a183, #ec6f66); color: #fff; border: none; padding: 6px 15px; border-radius: 15px; font-size: 12px; font-weight: bold; margin-top: 15px; display: inline-block; }
+        /* 公告栏 */
+        .notice-bar { margin: 0 15px 10px; padding: 8px 12px; background: #fff; border-radius: 20px; font-size: 12px; color: #666; display: flex; align-items: center; gap: 8px; }
+        .notice-bar::before { content: ''; width: 6px; height: 6px; background: #8a4dff; border-radius: 50%; }
+        /* 横向图标 */
+        .icon-scroll { display: flex; overflow-x: auto; padding: 0 15px 15px; gap: 15px; scrollbar-width: none; }
+        .icon-scroll::-webkit-scrollbar { display: none; }
+        .circle-icon { flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #a8c0ff, #3f2b96); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 2px solid #fff; }
+        /* 推荐标题 */
+        .section-title { text-align: center; font-size: 18px; font-weight: bold; color: #333; margin: 10px 0; position: relative; }
+        .section-title span { background: #f5f5f5; padding: 0 10px; position: relative; z-index: 1; }
+        .section-title::after { content: ''; position: absolute; left: 20%; right: 20%; top: 50%; height: 1px; background: #ddd; z-index: 0; }
+        /* 宫格卡片 */
+        .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 15px; }
+        .card { background: #fff; border-radius: 12px; padding: 20px 10px 15px; text-align: center; position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; }
+        .tag-hot { position: absolute; top: 10px; left: 10px; background: linear-gradient(90deg, #ff6a00, #ee0979); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+        .card-icon { width: 70px; height: 70px; border-radius: 50%; margin-bottom: 10px; border: 3px solid #f0f0f0; }
+        .card-title { font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+        .card-btn { background: linear-gradient(90deg, #667eea, #764ba2); color: #fff; font-size: 12px; padding: 6px 0; width: 80%; border-radius: 15px; border: none; cursor: pointer; }
+        /* 底部导航 */
+        .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 60px; background: #fff; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); border-radius: 20px 20px 0 0; z-index: 10; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: #999; gap: 4px; cursor: pointer; }
+        .nav-item.active { color: #8a4dff; }
+        .nav-icon { width: 24px; height: 24px; background: #eee; border-radius: 50%; }
+        .nav-item.active .nav-icon { background: #d8c3ff; }
+        /* 悬浮按钮 */
+        .fab { position: fixed; bottom: 80px; right: calc(50% - 220px); width: 50px; height: 50px; background: linear-gradient(135deg, #e0e0e0, #ffffff); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 2px solid #fff; z-index: 11; cursor: pointer; }
+        @media (max-width: 480px) { .fab { right: 15px; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div>✕ ˅</div>
+        <div class="title">极光互娱官网...</div>
+        <div>↗ 📱 ⋮</div>
+    </div>
+
+    <div class="header">
+        <div class="logo-group">
+            <div class="logo-icon">LOGO</div>
+            <span>极光集团 × PG</span>
+        </div>
+        <button class="login-btn">👤 登录/注册</button>
+    </div>
+
+    <div class="banner">
+        <div class="banner-title" id="bannerTitle">加载中...</div>
+        <div class="banner-sub" id="bannerSub">加载中...</div>
+        <div style="font-size: 10px; margin-top: 10px; opacity: 0.8;">优先体验 | 豪华礼包 | 稳定流畅</div>
+        <div class="banner-btn">立即下载体验 >></div>
+    </div>
+
+    <div class="notice-bar" id="noticeBar">正在加载公告...</div>
+
+    <div class="icon-scroll">
+        <div class="circle-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">游戏A</div>
+        <div class="circle-icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">游戏B</div>
+        <div class="circle-icon" style="background: linear-gradient(135deg, #30cfd0, #330867);">游戏C</div>
+        <div class="circle-icon" style="background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333;">游戏D</div>
+        <div class="circle-icon" style="background: linear-gradient(135deg, #ff9a9e, #fecfef); color: #333;">游戏E</div>
+    </div>
+
+    <div class="section-title"><span>推荐平台 / 品质保障</span></div>
+
+    <!-- 动态卡片渲染区域 -->
+    <div class="card-grid" id="cardGrid"></div>
+
+    <div class="fab">🎧</div>
+
+    <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon"></div>开奖</div>
+        <div class="nav-item"><div class="nav-icon"></div>试玩</div>
+        <div class="nav-item active"><div class="nav-icon"></div>主页</div>
+        <div class="nav-item"><div class="nav-icon"></div>发现</div>
+        <div class="nav-item"><div class="nav-icon"></div>短视频</div>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // 1. 请求后端数据
+                const response = await fetch('/api/home-data');
+                const result = await response.json();
+                
+                if (result.code === 200) {
+                    const db = result.data;
+
+                    // 2. 渲染文字信息
+                    document.getElementById('bannerTitle').innerText = db.banner.title;
+                    document.getElementById('bannerSub').innerText = db.banner.sub;
+                    document.getElementById('noticeBar').innerText = db.notice;
+
+                    // 3. 渲染游戏卡片
+                    const cardGrid = document.getElementById('cardGrid');
+                    cardGrid.innerHTML = ''; // 清空空状态
+
+                    db.games.forEach(game => {
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        card.innerHTML = `
+                            ${game.isHot ? '<div class="tag-hot">🔥 热门</div>' : ''}
+                            <div class="card-icon" style="background: linear-gradient(135deg, ${game.iconColor}, #ffffff);"></div>
+                            <div class="card-title">${game.name}</div>
+                            <button class="card-btn" onclick="alert('进入: ${game.name}')">点击进入</button>
+                        `;
+                        cardGrid.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('获取数据失败:', error);
+                document.getElementById('noticeBar').innerText = "获取数据失败，请检查后端服务是否启动";
+            }
+        });
+
+        // 底部导航栏高亮切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
