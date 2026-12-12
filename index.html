@@ -7,13 +7,12 @@
     <style>
         /* ================= 基础变量与重置 ================= */
         :root {
-            --bg-color: #F4F5FA;         /* 浅灰紫背景 */
+            --bg-color: #F4F5FA;         
             --card-bg: #FFFFFF;
             --text-main: #333333;
             --text-sub: #888888;
-            --primary-gradient: linear-gradient(90deg, #8C52FF, #B721FF); /* 主按钮紫红渐变 */
-            --hot-gradient: linear-gradient(90deg, #FF512F, #DD2476);     /* 热门角标渐变 */
-            --btn-gradient: linear-gradient(180deg, #A857FF, #6C18D9);    /* 按钮立体渐变 */
+            --hot-gradient: linear-gradient(90deg, #FF512F, #DD2476);     
+            --btn-gradient: linear-gradient(180deg, #A857FF, #6C18D9);    
             --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
             --shadow-hover: 0 10px 25px rgba(108, 24, 217, 0.15);
         }
@@ -25,19 +24,16 @@
             background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%);
             color: var(--text-main);
             min-height: 100vh;
-            /* PC端适配：去掉黑边，内容自适应 */
         }
 
-        /* 全局主容器 */
         .app-container {
             width: 100%;
-            max-width: 100%; /* PC端全宽 */
+            max-width: 100%; 
             margin: 0 auto;
             position: relative;
             padding-bottom: 20px;
         }
 
-        /* PC端内容限制宽并居中 */
         .content-wrap {
             max-width: 1200px;
             margin: 0 auto;
@@ -68,10 +64,8 @@
             color: #E5C158; font-size: 14px; border: 2px solid #ddd;
         }
 
-        /* PC端专属导航 (移动端隐藏) */
         .desktop-nav {
-            display: none;
-            gap: 30px; font-size: 15px; font-weight: bold; color: #555;
+            display: none; gap: 30px; font-size: 15px; font-weight: bold; color: #555;
         }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
         .desktop-nav a:hover { color: #8C52FF; }
@@ -96,10 +90,8 @@
             position: relative; overflow: hidden;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             box-shadow: 0 10px 30px rgba(74, 20, 140, 0.3);
-            /* PC端动效 */
             transition: transform 0.3s;
         }
-        .banner:hover { transform: translateY(-2px); }
         
         .banner::before {
             content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
@@ -134,25 +126,53 @@
         }
         .notice-dot { width: 8px; height: 8px; background: #8C52FF; border-radius: 50%; box-shadow: 0 0 5px #8C52FF;}
 
-        /* ================= 横向图标滚动 ================= */
+        /* ================= ⭐ 优化后的横向图标滑动区 ================= */
         .scroll-menu-container {
             margin: 0 15px 25px;
-            background: #fff; border-radius: 20px;
-            padding: 15px 20px; box-shadow: var(--shadow-soft);
+            background: #fff; 
+            border-radius: 20px;
+            padding: 18px 0; /* 上下留白，左右间距交给内部处理 */
+            box-shadow: var(--shadow-soft);
+            overflow: hidden; /* 防止子元素撑破圆角 */
         }
+        
         .scroll-menu {
-            display: flex; gap: 20px; justify-content: center; /* 默认居中 */
-            overflow-x: auto; scrollbar-width: none;
+            display: flex; 
+            gap: 18px; 
+            overflow-x: auto; 
+            padding: 0 20px; /* 左右内边距，防止第一个和最后一个贴边被截断 */
+            scrollbar-width: none; /* Firefox 隐藏滚动条 */
+            -webkit-overflow-scrolling: touch; /* iOS 丝滑滚动 */
         }
-        .scroll-menu::-webkit-scrollbar { display: none; }
+        .scroll-menu::-webkit-scrollbar { display: none; } /* Chrome/Safari 隐藏滚动条 */
+        
         .menu-item {
-            flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%;
+            flex: 0 0 auto; 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%;
             display: flex; justify-content: center; align-items: center;
-            box-shadow: inset 0 0 10px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.1);
-            border: 2px solid #eee; font-size: 24px;
-            transition: transform 0.3s; cursor: pointer;
+            font-size: 26px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* 图标立体感核心：内阴影做高光，外阴影做悬浮 */
+            box-shadow: 
+                inset 0 -4px 8px rgba(0,0,0,0.3), /* 底部暗角 */
+                inset 0 4px 8px rgba(255,255,255,0.4), /* 顶部高光 */
+                0 4px 10px rgba(0,0,0,0.15); /* 悬浮投影 */
+            border: 2px solid rgba(255,255,255,0.8);
         }
-        .menu-item:hover { transform: translateY(-5px) scale(1.05); }
+        
+        /* 鼠标悬浮或手指按下时的反馈 */
+        .menu-item:hover, .menu-item:active { 
+            transform: translateY(-4px) scale(1.05); 
+            box-shadow: 
+                inset 0 -4px 8px rgba(0,0,0,0.3), 
+                inset 0 4px 8px rgba(255,255,255,0.4), 
+                0 8px 15px rgba(0,0,0,0.2);
+        }
 
         /* ================= 推荐平台标题 ================= */
         .section-title {
@@ -168,7 +188,6 @@
         /* ================= 宫格卡片 ================= */
         .grid {
             display: grid;
-            /* 默认手机端：3列 */
             grid-template-columns: repeat(3, 1fr); 
             gap: 12px; padding: 0 15px;
         }
@@ -183,7 +202,6 @@
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: pointer;
         }
-        /* PC端悬浮效果 */
         .card:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-hover);
@@ -208,7 +226,6 @@
         .card:hover .game-logo { transform: scale(1.1) rotate(5deg); }
         .card-title { font-size: 14px; font-weight: bold; margin-bottom: 15px; color: #333; }
         
-        /* 高光立体按钮 */
         .card-btn {
             width: 90%; background: var(--btn-gradient);
             color: #fff; font-size: 13px; font-weight: bold;
@@ -256,20 +273,24 @@
             background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF;
         }
 
-        /* ================= 响应式适配 (核心) ================= */
+        /* ================= 响应式适配 ================= */
         
         /* 平板 (Tablet) */
         @media (min-width: 768px) {
             .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 20px;}
             .banner { height: 250px; margin: 20px; }
             .banner-title { font-size: 48px; }
-            .bottom-nav { display: none; } /* 隐藏底部导航 */
-            .fab { bottom: 40px; right: 40px; } /* 悬浮按钮靠右下角 */
+            .bottom-nav { display: none; } 
+            .fab { bottom: 40px; right: 40px; }
             
-            .desktop-nav { display: flex; } /* 显示PC导航 */
+            .desktop-nav { display: flex; } 
             .header { padding: 15px 30px; }
             .notice-bar { margin: 0 20px 20px; }
-            .scroll-menu-container { margin: 0 20px 30px; }
+            
+            /* 平板端：横向滚动条居中铺开，不再滑动 */
+            .scroll-menu-container { margin: 0 20px 30px; padding: 20px 0; }
+            .scroll-menu { justify-content: center; overflow-x: visible; padding: 0; gap: 30px; }
+            .menu-item { width: 70px; height: 70px; font-size: 32px; }
         }
 
         /* 电脑 (Desktop) */
@@ -282,16 +303,15 @@
             
             .notice-bar { margin: 0 40px 20px; }
             .scroll-menu-container { margin: 0 40px 40px; }
-            .content-wrap { padding: 0 20px; } /* 限制内容最大宽度 */
+            .content-wrap { padding: 0 20px; } 
             
-            /* PC端鼠标悬浮动效增强 */
             .card:hover { transform: translateY(-10px); }
+            .scroll-menu { gap: 40px; } /* PC端图标间距加大 */
         }
     </style>
 </head>
 <body>
 
-    <!-- 顶部 Header -->
     <div class="header">
         <div class="header-inner">
             <div class="logo-group">
@@ -299,15 +319,9 @@
                 <span style="color:#999; font-weight:normal; margin: 0 5px;">×</span>
                 PG
             </div>
-            
-            <!-- PC/平板显示导航 -->
             <div class="desktop-nav">
-                <a>首页</a>
-                <a>热门游戏</a>
-                <a>活动中心</a>
-                <a>关于我们</a>
+                <a>首页</a><a>热门游戏</a><a>活动中心</a><a>关于我们</a>
             </div>
-
             <button class="login-btn">
                 <span class="login-icon">👤</span> 登录/注册
             </button>
@@ -317,73 +331,63 @@
     <div class="app-container">
         <div class="content-wrap">
             
-            <!-- Banner -->
             <div class="banner">
                 <div class="banner-title">火热公测</div>
                 <div class="banner-sub">星海国际 · 全新版本开放中！</div>
                 <div class="banner-btn">立即申请体验 >></div>
             </div>
 
-            <!-- 公告 -->
             <div class="notice-bar">
                 <div class="notice-dot"></div>
                 <span>Nova 官方平台，建议收藏本页，方便下次访问。</span>
             </div>
 
-            <!-- 横向图标栏 -->
+            <!-- ⭐ 重点优化区域：横向图标栏 -->
             <div class="scroll-menu-container">
                 <div class="scroll-menu">
-                    <!-- 使用justify-content让PC端铺开，手机端横向滑动 -->
-                    <div class="menu-item" style="background: radial-gradient(circle, #202540, #0F1223); color: #5D9CEC; border-color: #5D9CEC;">🌐</div>
-                    <div class="menu-item" style="background: radial-gradient(circle, #3B2C1B, #1A1208); color: #E5C158; border-color: #E5C158;">👑</div>
-                    <div class="menu-item" style="background: radial-gradient(circle, #1C3B35, #091A16); color: #34C759; border-color: #34C759;">🛡️</div>
-                    <div class="menu-item" style="background: radial-gradient(circle, #2D1B3B, #150A1A); color: #FF2D55; border-color: #FF2D55;">⚔️</div>
-                    <div class="menu-item" style="background: radial-gradient(circle, #3B1E24, #1A0D10); color: #FF9500; border-color: #FF9500;">🔥</div>
-                    <div class="menu-item" style="background: radial-gradient(circle, #183040, #0A1720); color: #5AC8FA; border-color: #5AC8FA;">💎</div>
+                    <!-- 注意：为了配合内阴影高级感，背景颜色改为了高饱和度的纯色/径向渐变 -->
+                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #FFDF73, #B8860B); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">👑</div>
+                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #34C759, #0A7A2F); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🛡️</div>
+                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #FF3B30, #9B1C1C); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">⚔️</div>
+                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #FF9500, #B26200); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔥</div>
+                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #5AC8FA, #005C8A); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">💎</div>
+                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #AF52DE, #5E1B82); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🌐</div>
                 </div>
             </div>
 
-            <!-- 推荐平台标题 -->
             <div class="section-title">推荐平台 / 品质保障</div>
 
-            <!-- 宫格卡片 -->
             <div class="grid">
-                <!-- 卡片 1 -->
                 <div class="card">
                     <div class="tag-hot">🔥 热门</div>
                     <div class="game-logo" style="background: linear-gradient(135deg, #FFDF73, #B8860B);">🎮</div>
                     <div class="card-title">NG娱乐</div>
                     <button class="card-btn">点击进入</button>
                 </div>
-                <!-- 卡片 2 -->
                 <div class="card">
                     <div class="tag-hot">🔥 热门</div>
                     <div class="game-logo" style="background: linear-gradient(135deg, #C5A3FF, #6C18D9);">👑</div>
                     <div class="card-title">鼎峰国际</div>
                     <button class="card-btn">点击进入</button>
                 </div>
-                <!-- 卡片 3 -->
                 <div class="card">
                     <div class="tag-hot">🔥 热门</div>
                     <div class="game-logo" style="background: linear-gradient(135deg, #89F7FE, #66A6FF);">🌐</div>
                     <div class="card-title">永恒国际</div>
                     <button class="card-btn">点击进入</button>
                 </div>
-                <!-- 卡片 4 -->
                 <div class="card">
                     <div class="tag-hot">🔥 热门</div>
                     <div class="game-logo" style="background: linear-gradient(135deg, #F5F7FA, #C3CFE2);">⚔️</div>
                     <div class="card-title">青龙国际</div>
                     <button class="card-btn">点击进入</button>
                 </div>
-                <!-- 卡片 5 -->
                 <div class="card">
                     <div class="tag-hot">🔥 热门</div>
                     <div class="game-logo" style="background: linear-gradient(135deg, #A8EDEA, #FED6E3);">🛡️</div>
                     <div class="card-title">汇富国际</div>
                     <button class="card-btn">点击进入</button>
                 </div>
-                <!-- 卡片 6 -->
                 <div class="card">
                     <div class="tag-hot">🔥 热门</div>
                     <div class="game-logo" style="background: linear-gradient(135deg, #FDFBFB, #EBEDEE); color:#333;">🎲</div>
@@ -392,38 +396,20 @@
                 </div>
             </div>
 
-        </div> <!-- end content-wrap -->
+        </div> 
     </div>
 
-    <!-- 悬浮客服 -->
     <div class="fab">🎧</div>
 
-    <!-- 底部导航 (移动端专属，PC端会自动隐藏) -->
     <div class="bottom-nav">
-        <div class="nav-item">
-            <div class="nav-icon">🎁</div>
-            <span>开奖</span>
-        </div>
-        <div class="nav-item">
-            <div class="nav-icon">🕹️</div>
-            <span>试玩</span>
-        </div>
-        <div class="nav-item active">
-            <div class="nav-icon">🏠</div>
-            <span>主页</span>
-        </div>
-        <div class="nav-item">
-            <div class="nav-icon">🧭</div>
-            <span>发现</span>
-        </div>
-        <div class="nav-item">
-            <div class="nav-icon">🎬</div>
-            <span>短视频</span>
-        </div>
+        <div class="nav-item"><div class="nav-icon">🎁</div><span>开奖</span></div>
+        <div class="nav-item"><div class="nav-icon">🕹️</div><span>试玩</span></div>
+        <div class="nav-item active"><div class="nav-icon">🏠</div><span>主页</span></div>
+        <div class="nav-item"><div class="nav-icon">🧭</div><span>发现</span></div>
+        <div class="nav-item"><div class="nav-icon">🎬</div><span>短视频</span></div>
     </div>
 
     <script>
-        // 底部导航点击切换
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', function() {
                 document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
