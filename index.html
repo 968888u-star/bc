@@ -3,329 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Nova Premium</title>
+    <title>游戏大厅 UI 演示</title>
     <style>
         /* ================= 基础变量与重置 ================= */
         :root {
-            --bg-color: #F5F5F7;          /* 苹果风高级灰 */
-            --card-bg: #FFFFFF;           /* 纯白卡片 */
-            --text-main: #1D1D1F;         /* 深邃黑 */
-            --text-sub: #86868B;          /* 高级灰字 */
-            --accent: #002FA7;            /* 克莱因蓝 */
-            --accent-light: #EBF0FF;      /* 极浅蓝 (用于背景) */
-            --radius-lg: 28px;            /* 大圆角 */
-            --radius-md: 16px;            /* 中圆角 */
-            /* 极其柔和的弥散阴影 */
-            --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --bg-color: #F4F5FA;         /* 浅灰紫背景 */
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-sub: #888888;
+            --primary-gradient: linear-gradient(90deg, #8C52FF, #B721FF); /* 主按钮紫红渐变 */
+            --hot-gradient: linear-gradient(90deg, #FF512F, #DD2476);     /* 热门角标渐变 */
+            --btn-gradient: linear-gradient(180deg, #A857FF, #6C18D9);    /* 按钮立体渐变 */
+            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
-            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+            background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%);
             color: var(--text-main);
-            -webkit-font-smoothing: antialiased;
             min-height: 100vh;
-            padding-bottom: 90px;
+            display: flex;
+            justify-content: center;
         }
 
-        a { text-decoration: none; color: inherit; }
-
-        /* ================= 容器限制 ================= */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* ================= 顶部导航 (毛玻璃) ================= */
-        header {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(245, 245, 247, 0.8);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-        .nav-inner {
-            max-width: 1200px; margin: 0 auto; padding: 0 20px;
-            height: 64px; display: flex; justify-content: space-between; align-items: center;
-        }
-        .logo {
-            font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .logo-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; }
-        
-        .nav-links { display: flex; gap: 40px; font-size: 14px; font-weight: 500; color: var(--text-sub); }
-        .nav-links a:hover { color: var(--text-main); transition: 0.3s; }
-        
-        .login-btn {
-            background: var(--text-main); color: #fff;
-            padding: 8px 20px; border-radius: 30px;
-            font-size: 14px; font-weight: 500; border: none; cursor: pointer;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .login-btn:hover { opacity: 0.8; transform: scale(1.02); }
-
-        /* ================= 主 Banner ================= */
-        .hero {
-            margin-top: 20px;
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 60px 40px;
-            box-shadow: var(--shadow-soft);
-            display: flex; justify-content: space-between; align-items: center;
-            overflow: hidden;
+        /* 限制最大宽度，模拟手机端在PC上的展示 */
+        .app-container {
+            width: 100%;
+            max-width: 540px; /* 平板/PC 下居中显示 */
+            background: transparent;
             position: relative;
-        }
-        .hero-text { max-width: 500px; z-index: 2; }
-        .hero-subtitle { color: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; }
-        .hero-title { font-size: 48px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
-        .hero-desc { font-size: 16px; color: var(--text-sub); line-height: 1.6; margin-bottom: 30px; }
-        .hero-btn {
-            background: var(--accent-light); color: var(--accent);
-            padding: 14px 28px; border-radius: 30px;
-            font-size: 15px; font-weight: 600; border: none; cursor: pointer;
-            transition: 0.3s;
-        }
-        .hero-btn:hover { background: var(--accent); color: #fff; }
-        
-        /* 抽象高级背景装饰 */
-        .hero-visual {
-            position: absolute; right: -50px; top: -50px; width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(0,47,167,0.08) 0%, transparent 70%);
-            border-radius: 50%; z-index: 1;
+            padding-bottom: 100px;
         }
 
-        /* ================= 快捷入口 ================= */
-        .quick-menu {
-            display: flex; gap: 20px; margin-top: 30px; overflow-x: auto;
-            scrollbar-width: none; padding-bottom: 10px;
+        /* ================= 顶部 Header ================= */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; background: #fff;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
         }
-        .quick-menu::-webkit-scrollbar { display: none; }
-        .quick-item {
-            background: var(--card-bg); padding: 16px 24px;
-            border-radius: var(--radius-md); box-shadow: var(--shadow-soft);
-            display: flex; align-items: center; gap: 12px;
-            flex: 0 0 auto; cursor: pointer; transition: 0.3s;
+        .logo-group {
+            display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 900;
+            color: #1A1A1A; font-style: italic; letter-spacing: 1px;
         }
-        .quick-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-        .quick-icon {
-            width: 40px; height: 40px; border-radius: 12px;
-            background: var(--bg-color); display: flex; justify-content: center; align-items: center;
-            font-size: 18px;
+        .logo-icon {
+            width: 40px; height: 40px; background: #222;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            color: #E5C158; font-size: 14px; border: 2px solid #ddd;
         }
-        .quick-text { font-size: 15px; font-weight: 600; }
+        .login-btn {
+            background: #fff; border: 1px solid #EBEBEB;
+            padding: 8px 16px; border-radius: 20px;
+            display: flex; align-items: center; gap: 6px;
+            font-size: 14px; font-weight: bold; color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .login-icon { color: #8C52FF; font-size: 16px; }
 
-        /* ================= 推荐列表 ================= */
-        .section-header {
-            display: flex; justify-content: space-between; align-items: flex-end;
-            margin: 40px 0 20px;
+        /* ================= Banner 区域 ================= */
+        .banner {
+            margin: 15px 15px 10px;
+            height: 160px;
+            border-radius: 16px;
+            /* 模拟原图华丽的紫金暗色调 */
+            background: radial-gradient(circle at center, #4A148C, #1A0033);
+            position: relative;
+            overflow: hidden;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            box-shadow: 0 8px 20px rgba(74, 20, 140, 0.3);
         }
-        .section-title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
-        .section-link { font-size: 14px; color: var(--accent); font-weight: 600; cursor: pointer; }
+        /* Banner 的光效 */
+        .banner::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(229, 193, 88, 0.3), transparent, rgba(183, 33, 255, 0.3), transparent);
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        .banner-title {
+            font-size: 32px; font-weight: 900; color: #FFDF73;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.8);
+            position: relative; z-index: 2; margin-bottom: 10px; letter-spacing: 2px;
+        }
+        .banner-sub { color: #E0E0E0; font-size: 12px; position: relative; z-index: 2; margin-bottom: 15px;}
+        .banner-btn {
+            background: linear-gradient(90deg, #E5C158, #B8860B);
+            color: #fff; font-weight: bold; font-size: 14px;
+            padding: 8px 24px; border-radius: 20px;
+            position: relative; z-index: 2; border: 1px solid #FFDF73;
+            box-shadow: 0 4px 10px rgba(229, 193, 88, 0.4);
+        }
 
+        /* ================= 公告栏 ================= */
+        .notice-bar {
+            margin: 0 15px 15px;
+            background: #fff; border-radius: 30px;
+            padding: 10px 15px; display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: #666;
+            box-shadow: var(--shadow-soft);
+        }
+        .notice-dot { width: 6px; height: 6px; background: #8C52FF; border-radius: 50%; }
+
+        /* ================= 横向图标滚动 ================= */
+        .scroll-menu-container {
+            margin: 0 15px 20px;
+            background: #fff; border-radius: 16px;
+            padding: 15px; box-shadow: var(--shadow-soft);
+        }
+        .scroll-menu {
+            display: flex; overflow-x: auto; gap: 15px; scrollbar-width: none;
+        }
+        .scroll-menu::-webkit-scrollbar { display: none; }
+        .menu-item {
+            flex: 0 0 auto; width: 55px; height: 55px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.5), 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid #eee; font-size: 20px;
+        }
+
+        /* ================= 推荐平台标题 ================= */
+        .section-title {
+            text-align: center; font-size: 18px; font-weight: 800; color: #333;
+            margin: 20px 0; position: relative; letter-spacing: 1px;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 3px; border-radius: 2px;
+            background: linear-gradient(90deg, transparent, #8C52FF, transparent);
+        }
+
+        /* ================= 宫格卡片 (3列) ================= */
         .grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
+            grid-template-columns: repeat(3, 1fr); /* 强制3列，完全还原截图 */
+            gap: 10px; padding: 0 15px;
         }
-
         .card {
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-soft);
-            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex; flex-direction: column;
-            position: relative; overflow: hidden; cursor: pointer;
+            /* 背景加入极淡的纹理渐变模拟原图的高级感 */
+            background: radial-gradient(circle at top left, #FDFBFF, #F4F5FA);
+            border-radius: 16px;
+            padding: 25px 10px 15px;
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
         }
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
+        .tag-hot {
+            position: absolute; top: 0; left: 10px;
+            background: var(--hot-gradient);
+            color: #fff; font-size: 10px; font-weight: bold;
+            padding: 3px 8px; border-radius: 0 0 8px 8px; /* 悬挂式角标 */
+            box-shadow: 0 2px 6px rgba(221, 36, 118, 0.4);
         }
-        /* 高级卡片内部装饰 */
-        .card-img-placeholder {
-            width: 80px; height: 80px; border-radius: 20px;
-            background: linear-gradient(135deg, var(--bg-color), #E5E5EA);
-            margin-bottom: 20px; display: flex; justify-content: center; align-items: center;
-            font-size: 32px; transition: 0.4s;
+        .game-logo {
+            width: 60px; height: 60px; border-radius: 50%;
+            margin-bottom: 12px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px;
         }
-        .card:hover .card-img-placeholder { transform: scale(1.1) rotate(5deg); }
+        .card-title { font-size: 13px; font-weight: bold; margin-bottom: 12px; color: #333; }
         
-        .card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-        .card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.5; margin-bottom: 20px; flex: 1; }
-        
-        .card-action {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 14px; font-weight: 600; color: var(--accent);
+        /* 原图同款高光立体按钮 */
+        .card-btn {
+            width: 90%; background: var(--btn-gradient);
+            color: #fff; font-size: 12px; font-weight: bold;
+            padding: 8px 0; border-radius: 20px; border: none;
+            text-align: center;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 4px 8px rgba(108, 24, 217, 0.3);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            cursor: pointer;
         }
-        .arrow { transition: 0.3s; }
-        .card:hover .arrow { transform: translateX(5px); }
 
-        /* ================= 底部导航 (移动端) ================= */
+        /* ================= 悬浮客服 ================= */
+        .fab {
+            position: fixed; bottom: 100px; right: calc(50% - 250px); /* 适配PC居中 */
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #fff; border: 2px solid #F0F0F0;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 99;
+            font-size: 20px;
+        }
+        @media (max-width: 540px) { .fab { right: 15px; } }
+
+        /* ================= 底部导航 (毛玻璃药丸) ================= */
         .bottom-nav {
-            display: none;
-            position: fixed; bottom: 20px; left: 20px; right: 20px;
+            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 500px; height: 65px;
             background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-radius: 35px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            padding: 10px 20px; z-index: 100;
-            justify-content: space-around; align-items: center;
-            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.6); z-index: 100;
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center; gap: 4px;
-            color: var(--text-sub); font-size: 10px; font-weight: 500; cursor: pointer;
-            transition: 0.3s;
+            color: #888; font-size: 10px; font-weight: bold; transition: 0.3s;
+            cursor: pointer; width: 20%; position: relative;
         }
-        .nav-item.active { color: var(--accent); }
-        .nav-icon { font-size: 20px; }
-
-        /* ================= 响应式适配 ================= */
+        .nav-item.active { color: #8C52FF; }
+        .nav-icon { font-size: 22px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
+        .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
         
-        /* 平板 (iPad) */
-        @media (max-width: 1024px) {
-            .grid { grid-template-columns: repeat(3, 1fr); }
-            .nav-links { display: none; }
-            .hero { padding: 40px; }
-            .hero-title { font-size: 36px; }
+        /* 主页发光底座 */
+        .nav-item.active::after {
+            content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px;
+            background: #8C52FF; border-radius: 2px; box-shadow: 0 0 8px #8C52FF;
         }
 
-        /* 手机 (Mobile) */
-        @media (max-width: 768px) {
-            .container { padding: 15px; }
-            .grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-            .hero { padding: 30px 20px; flex-direction: column; text-align: center; }
-            .hero-text { max-width: 100%; }
-            .hero-title { font-size: 32px; }
-            .hero-desc { margin: 0 auto 20px; }
-            
-            .quick-menu { gap: 15px; }
-            .quick-item { padding: 12px 16px; }
-            
-            .card { padding: 20px; border-radius: 24px; }
-            .card-img-placeholder { width: 60px; height: 60px; font-size: 24px; margin-bottom: 15px; }
-            .card-title { font-size: 16px; }
-            .card-desc { font-size: 12px; }
-
-            .bottom-nav { display: flex; }
-            body { padding-bottom: 100px; }
+        /* ================= 响应式 (平板/PC端优化) ================= */
+        @media (min-width: 541px) {
+            .app-container {
+                background: #fff;
+                margin-top: 20px; margin-bottom: 20px;
+                border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                min-height: calc(100vh - 40px);
+                overflow: hidden;
+            }
+            .bottom-nav { position: absolute; bottom: 20px; }
+            .fab { position: absolute; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 顶部导航 -->
-    <header>
-        <div class="nav-inner">
-            <div class="logo">
-                <div class="logo-dot"></div>
-                NOVA
+    <div class="app-container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="logo-group">
+                <div class="logo-icon">NG</div>
+                <span style="color:#999; font-weight:normal; margin: 0 5px;">×</span>
+                PG
             </div>
-            <div class="nav-links">
-                <a href="#">探索</a>
-                <a href="#">游戏库</a>
-                <a href="#">社区</a>
-                <a href="#">支持</a>
-            </div>
-            <button class="login-btn">登录 / 注册</button>
+            <button class="login-btn">
+                <span class="login-icon">👤</span> 登录/注册
+            </button>
         </div>
-    </header>
 
-    <div class="container">
         <!-- Banner -->
-        <div class="hero">
-            <div class="hero-text">
-                <div class="hero-subtitle">全新版本上线</div>
-                <h1 class="hero-title">探索无界，<br>重塑游戏体验。</h1>
-                <p class="hero-desc">汇集全球顶尖游戏资源，为您提供极致流畅、安全稳定的沉浸式娱乐体验。</p>
-                <button class="hero-btn">立即开启之旅</button>
-            </div>
-            <div class="hero-visual"></div>
+        <div class="banner">
+            <div class="banner-title">火热公测</div>
+            <div class="banner-sub">星海国际 · 全新版本开放中！</div>
+            <div class="banner-btn">立即申请体验 >></div>
         </div>
 
-        <!-- 快捷入口 -->
-        <div class="quick-menu">
-            <div class="quick-item">
-                <div class="quick-icon">🔥</div>
-                <div class="quick-text">热门推荐</div>
-            </div>
-            <div class="quick-item">
-                <div class="quick-icon">✨</div>
-                <div class="quick-text">最新上架</div>
-            </div>
-            <div class="quick-item">
-                <div class="quick-icon">🎁</div>
-                <div class="quick-text">专属福利</div>
-            </div>
-            <div class="quick-item">
-                <div class="quick-icon">👑</div>
-                <div class="quick-text">尊享特权</div>
+        <!-- 公告 -->
+        <div class="notice-bar">
+            <div class="notice-dot"></div>
+            <span>Nova 官方平台，建议收藏本页，方便下次访问。</span>
+        </div>
+
+        <!-- 横向图标栏 -->
+        <div class="scroll-menu-container">
+            <div class="scroll-menu">
+                <!-- 模拟原图那些精致的圆形小图标 -->
+                <div class="menu-item" style="background: radial-gradient(circle, #202540, #0F1223); color: #5D9CEC; border-color: #5D9CEC;">🌐</div>
+                <div class="menu-item" style="background: radial-gradient(circle, #3B2C1B, #1A1208); color: #E5C158; border-color: #E5C158;">👑</div>
+                <div class="menu-item" style="background: radial-gradient(circle, #1C3B35, #091A16); color: #34C759; border-color: #34C759;">🛡️</div>
+                <div class="menu-item" style="background: radial-gradient(circle, #2D1B3B, #150A1A); color: #FF2D55; border-color: #FF2D55;">⚔️</div>
+                <div class="menu-item" style="background: radial-gradient(circle, #3B1E24, #1A0D10); color: #FF9500; border-color: #FF9500;">🔥</div>
+                <div class="menu-item" style="background: radial-gradient(circle, #183040, #0A1720); color: #5AC8FA; border-color: #5AC8FA;">💎</div>
             </div>
         </div>
 
-        <!-- 推荐列表 -->
-        <div class="section-header">
-            <h2 class="section-title">为您精选</h2>
-            <span class="section-link">查看全部 →</span>
-        </div>
-        
+        <!-- 推荐平台标题 -->
+        <div class="section-title">推荐平台 / 品质保障</div>
+
+        <!-- 三列卡片 -->
         <div class="grid">
             <!-- 卡片 1 -->
             <div class="card">
-                <div class="card-img-placeholder" style="color: #5E5CE6;">🌌</div>
-                <h3 class="card-title">星际探索</h3>
-                <p class="card-desc">置身浩瀚宇宙，驾驶战舰进行史诗级冒险。</p>
-                <div class="card-action">
-                    <span>进入游戏</span>
-                    <span class="arrow">→</span>
-                </div>
+                <div class="tag-hot">🔥 热门</div>
+                <div class="game-logo" style="background: linear-gradient(135deg, #FFDF73, #B8860B);">🎮</div>
+                <div class="card-title">NG娱乐</div>
+                <button class="card-btn">点击进入</button>
             </div>
             <!-- 卡片 2 -->
             <div class="card">
-                <div class="card-img-placeholder" style="color: #FF9500;">🔮</div>
-                <h3 class="card-title">魔法大陆</h3>
-                <p class="card-desc">古老魔法重现世间，选择阵营成为传奇。</p>
-                <div class="card-action">
-                    <span>进入游戏</span>
-                    <span class="arrow">→</span>
-                </div>
+                <div class="tag-hot">🔥 热门</div>
+                <div class="game-logo" style="background: linear-gradient(135deg, #C5A3FF, #6C18D9);">👑</div>
+                <div class="card-title">鼎峰国际</div>
+                <button class="card-btn">点击进入</button>
             </div>
             <!-- 卡片 3 -->
             <div class="card">
-                <div class="card-img-placeholder" style="color: #FF2D55;">🏎️</div>
-                <h3 class="card-title">极速狂飙</h3>
-                <p class="card-desc">引擎轰鸣，极限漂移，问鼎车神宝座。</p>
-                <div class="card-action">
-                    <span>进入游戏</span>
-                    <span class="arrow">→</span>
-                </div>
+                <div class="tag-hot">🔥 热门</div>
+                <div class="game-logo" style="background: linear-gradient(135deg, #89F7FE, #66A6FF);">🌐</div>
+                <div class="card-title">永恒国际</div>
+                <button class="card-btn">点击进入</button>
             </div>
             <!-- 卡片 4 -->
             <div class="card">
-                <div class="card-img-placeholder" style="color: #34C759;">🔫</div>
-                <h3 class="card-title">绝地求生</h3>
-                <p class="card-desc">百人同场竞技，生存到最后迎接曙光。</p>
-                <div class="card-action">
-                    <span>进入游戏</span>
-                    <span class="arrow">→</span>
-                </div>
+                <div class="tag-hot">🔥 热门</div>
+                <div class="game-logo" style="background: linear-gradient(135deg, #F5F7FA, #C3CFE2);">⚔️</div>
+                <div class="card-title">青龙国际</div>
+                <button class="card-btn">点击进入</button>
+            </div>
+            <!-- 卡片 5 -->
+            <div class="card">
+                <div class="tag-hot">🔥 热门</div>
+                <div class="game-logo" style="background: linear-gradient(135deg, #A8EDEA, #FED6E3);">🛡️</div>
+                <div class="card-title">汇富国际</div>
+                <button class="card-btn">点击进入</button>
+            </div>
+            <!-- 卡片 6 -->
+            <div class="card">
+                <div class="tag-hot">🔥 热门</div>
+                <div class="game-logo" style="background: linear-gradient(135deg, #FDFBFB, #EBEDEE); color:#333;">🎲</div>
+                <div class="card-title">纵横国际</div>
+                <button class="card-btn">点击进入</button>
+            </div>
+        </div>
+
+        <!-- 悬浮客服 -->
+        <div class="fab">🎧</div>
+
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <div class="nav-icon">🎁</div>
+                <span>开奖</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">🕹️</div>
+                <span>试玩</span>
+            </div>
+            <div class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <span>主页</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">🧭</div>
+                <span>发现</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">🎬</div>
+                <span>短视频</span>
             </div>
         </div>
     </div>
 
-    <!-- 移动端底部悬浮导航 -->
-    <div class="bottom-nav">
-        <div class="nav-item active"><div class="nav-icon">🏠</div>首页</div>
-        <div class="nav-item"><div class="nav-icon">🧭</div>发现</div>
-        <div class="nav-item"><div class="nav-icon">💎</div>福利</div>
-        <div class="nav-item"><div class="nav-icon">👤</div>我的</div>
-    </div>
-
+    <script>
+        // 底部导航点击切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
