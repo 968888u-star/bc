@@ -14,13 +14,13 @@
         .login-box input:focus { border-color: #8C52FF; }
         .login-box button { width: 100%; padding: 12px; background: #8C52FF; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
         
-        #mainContent { display: none; max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
-        h1 { font-size: 24px; margin-top: 0; color: #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
+        #mainContent { display: none; max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
+        h1 { font-size: 20px; margin-top: 0; color: #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
         .logout-btn { font-size: 14px; background: #FF3B30; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
         h2 { font-size: 18px; margin: 25px 0 15px; color: #555; border-left: 4px solid #8C52FF; padding-left: 10px; }
         
         .form-group { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        label { font-weight: bold; width: 80px; font-size: 14px; }
+        label { font-weight: bold; width: 80px; font-size: 14px; flex-shrink: 0; }
         input[type="text"], select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; }
         input[type="text"]:focus, select:focus { border-color: #8C52FF; }
         
@@ -33,6 +33,13 @@
         .item-top { display: flex; justify-content: space-between; align-items: center; }
         
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
+
+        @media (max-width: 600px) {
+            .form-group { flex-direction: column; align-items: flex-start; gap: 8px; }
+            label { width: 100%; }
+            input[type="text"], select { width: 100%; min-width: 100%; }
+            .color-row { display: flex; width: 100%; align-items: center; gap: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -48,19 +55,19 @@
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
-        <!-- 1. Banner 轮播管理 -->
-        <h2>首页 Banner 轮播管理</h2>
+        <!-- Banner 轮播管理 -->
+        <h2>首页 Banner 管理</h2>
         <div class="form-group">
             <label>类型</label>
             <select id="bannerType">
-                <option value="text">纯文本 (默认紫色背景)</option>
-                <option value="image">图片 (填入图片链接)</option>
-                <option value="video">视频 (填入视频直链)</option>
+                <option value="text">纯文本</option>
+                <option value="image">图片</option>
+                <option value="video">视频</option>
             </select>
         </div>
         <div class="form-group">
             <label>媒体链接</label>
-            <input type="text" id="bannerUrl" placeholder="图片或视频的外链 URL (文本类型可留空)">
+            <input type="text" id="bannerUrl" placeholder="图片/视频 URL (文本可留空)">
         </div>
         <div class="form-group">
             <label>大标题</label>
@@ -76,24 +83,24 @@
         </div>
         <div class="form-group">
             <label>按钮链接</label>
-            <input type="text" id="bannerLink" placeholder="点击按钮跳转的 URL (可留空)">
+            <input type="text" id="bannerLink" placeholder="点击按钮跳转的 URL">
         </div>
         <button class="save-btn" onclick="addBanner()">添加 Banner</button>
         <div class="item-list" id="bannerList"></div>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 30px 0;">
 
-        <!-- 2. 公告管理 -->
-        <h2>首页公告 (跑马灯)</h2>
+        <!-- 公告管理 -->
+        <h2>首页跑马灯公告</h2>
         <div class="form-group">
             <label>公告内容</label>
-            <input type="text" id="noticeInput" placeholder="输入最新的滚动公告">
+            <input type="text" id="noticeInput" placeholder="输入滚动公告">
         </div>
         <button class="save-btn" onclick="saveAllData()">保存公告</button>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 30px 0;">
 
-        <!-- 3. 游戏管理 -->
+        <!-- 游戏管理 -->
         <h2>添加新游戏</h2>
         <div class="form-group">
             <label>游戏名称</label>
@@ -101,13 +108,19 @@
         </div>
         <div class="form-group">
             <label>图标 (Emoji)</label>
-            <input type="text" id="gameIcon" placeholder="如：🚀" style="width: 100px; flex: none;">
-            <label style="width: auto; margin-left: 10px;">背景色</label>
-            <input type="color" id="gameColor" value="#89F7FE" style="width: 40px; height: 40px; padding: 0; border: none;">
+            <input type="text" id="gameIcon" placeholder="如：🚀">
+        </div>
+        <div class="form-group color-row">
+            <label>背景色</label>
+            <input type="color" id="gameColor" value="#89F7FE" style="width: 50px; height: 40px; padding: 0; border: none;">
+        </div>
+        <div class="form-group">
+            <label>图片外链</label>
+            <input type="text" id="gameImageUrl" placeholder="填入图片URL后，将优先显示图片">
         </div>
         <div class="form-group">
             <label>跳转链接</label>
-            <input type="text" id="gameUrl" placeholder="如：https://example.com/register">
+            <input type="text" id="gameUrl" placeholder="如：https://example.com">
         </div>
         <button class="save-btn" onclick="addGame()">添加游戏</button>
 
@@ -169,7 +182,6 @@
                         <div><b>[${banner.type.toUpperCase()}]</b> ${banner.title || '无标题'}</div>
                         <button class="delete" onclick="deleteBanner(${index})">删除</button>
                     </div>
-                    <div style="font-size:12px; color:#666;">链接：${banner.mediaUrl || '无'}</div>
                 `;
                 list.appendChild(item);
             });
@@ -212,10 +224,12 @@
                 item.className = 'item-box';
                 item.innerHTML = `
                     <div class="item-top">
-                        <div><span style="font-size: 20px; margin-right: 8px;">${game.icon}</span> ${game.name}</div>
+                        <div style="display:flex; align-items:center;">
+                            ${game.imageUrl ? `<img src="${game.imageUrl}" style="width:24px; height:24px; border-radius:50%; margin-right:8px; object-fit:cover;">` : `<span style="font-size: 20px; margin-right: 8px;">${game.icon}</span>`}
+                            ${game.name}
+                        </div>
                         <button class="delete" onclick="deleteGame(${index})">删除</button>
                     </div>
-                    <div style="font-size:12px; color:#666;">URL: ${game.url || '未配置'}</div>
                 `;
                 list.appendChild(item);
             });
@@ -225,13 +239,15 @@
             const name = document.getElementById('gameName').value;
             const icon = document.getElementById('gameIcon').value || '🎮';
             const color = document.getElementById('gameColor').value;
+            const imageUrl = document.getElementById('gameImageUrl').value;
             const url = document.getElementById('gameUrl').value;
             
             if (!name) return alert('请输入游戏名称');
             
-            currentData.games.push({ id: Date.now(), name, icon, color, url });
+            currentData.games.push({ id: Date.now(), name, icon, color, url, imageUrl });
             
             document.getElementById('gameName').value = '';
+            document.getElementById('gameImageUrl').value = '';
             document.getElementById('gameUrl').value = '';
             renderGames();
             saveAllData();
