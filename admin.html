@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova - 管理后台</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, sans-serif; background: #F4F5FA; margin: 0; padding: 20px; color: #333; }
+        #loginMask { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 999; }
+        .login-box { background: #fff; padding: 30px; border-radius: 16px; width: 100%; max-width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .login-box h2 { margin-top: 0; color: #1a1a1a; }
+        .login-box input { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 16px; }
+        .login-box input:focus { border-color: #8C52FF; }
+        .login-box button { width: 100%; padding: 12px; background: #8C52FF; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        #mainContent { display: none; max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
+        h1 { font-size: 24px; margin-top: 0; color: #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
+        .logout-btn { font-size: 14px; background: #FF3B30; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
+        h2 { font-size: 18px; margin: 25px 0 15px; color: #555; border-left: 4px solid #8C52FF; padding-left: 10px; }
+        .form-group { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        label { font-weight: bold; width: 80px; font-size: 14px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; }
+        input[type="text"]:focus { border-color: #8C52FF; }
+        button.save-btn { background: #8C52FF; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button.save-btn:hover { background: #6C18D9; }
+        button.delete { background: #FF3B30; padding: 5px 10px; font-size: 12px; border:none; border-radius: 5px; color:#fff; cursor:pointer;}
+        .game-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .game-item { background: #f9f9f9; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #eee; }
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
+    </style>
+</head>
+<body>
+
+    <div id="loginMask">
+        <div class="login-box">
+            <h2>🔒 管理员登录</h2>
+            <input type="password" id="passwordInput" placeholder="请输入管理密码" onkeypress="if(event.key === 'Enter') login()">
+            <button onclick="login()">进入后台</button>
+        </div>
+    </div>
+
+    <div id="mainContent">
+        <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
+        <h2>首页公告</h2>
+        <div class="form-group">
+            <label>公告内容</label>
+            <input type="text" id="noticeInput" placeholder="输入最新的滚动公告">
+        </div>
+        <button class="save-btn" onclick="saveAllData()">保存公告</button>
+
+        <h2>添加新游戏</h2>
+        <div class="form-group">
+            <label>游戏名称</label>
+            <input type="text" id="gameName" placeholder="如：星海纪元">
+        </div>
+        <div class="form-group">
+            <label>图标 (Emoji)</label>
+            <input type="text" id="gameIcon" placeholder="如：🚀" style="width: 100px; flex: none;">
+            <label style="width: auto; margin-left: 10px;">背景色</label>
+            <input type="color" id="gameColor" value="#89F7FE" style="width: 40px; height: 40px; padding: 0; border: none;">
+        </div>
+        <button class="save-btn" onclick="addGame()">添加游戏</button>
+
+        <h2>当前游戏列表 (点击删除)</h2>
+        <div class="game-list" id="gameList"></div>
+    </div>
+    
+    <div class="toast" id="toast">操作成功</div>
+
+    <script>
+        let currentData = { notice: "", games: [] };
+        let currentPassword = sessionStorage.getItem('admin_token');
+
+        window.onload = () => { if (currentPassword) showMainContent(); };
+
+        function login() {
+            const pwd = document.getElementById('passwordInput').value;
+            if (!pwd) return alert('请输入密码');
+            currentPassword = pwd;
+            sessionStorage.setItem('admin_token', pwd);
+            showMainContent();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('admin_token');
+            currentPassword = null;
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('loginMask').style.display = 'flex';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function showMainContent() {
+            document.getElementById('loginMask').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            loadData();
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch('/api/data');
+                currentData = await res.json();
+                document.getElementById('noticeInput').value = currentData.notice;
+                renderGames();
+            } catch(e) { alert('获取数据失败'); }
+        }
+
+        function renderGames() {
+            const list = document.getElementById('gameList');
+            list.innerHTML = '';
+            currentData.games.forEach((game, index) => {
+                const item = document.createElement('div');
+                item.className = 'game-item';
+                item.innerHTML = `
+                    <div><span style="font-size: 20px; margin-right: 8px;">${game.icon}</span> ${game.name}</div>
+                    <button class="delete" onclick="deleteGame(${index})">删除</button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addGame() {
+            const name = document.getElementById('gameName').value;
+            const icon = document.getElementById('gameIcon').value || '🎮';
+            const color = document.getElementById('gameColor').value;
+            if (!name) return alert('请输入游戏名称');
+            currentData.games.push({ id: Date.now(), name, icon, color });
+            document.getElementById('gameName').value = '';
+            renderGames();
+            saveAllData();
+        }
+
+        function deleteGame(index) {
+            if (!confirm('确定要删除这个游戏吗？')) return;
+            currentData.games.splice(index, 1);
+            renderGames();
+            saveAllData();
+        }
+
+        async function saveAllData() {
+            currentData.notice = document.getElementById('noticeInput').value;
+            try {
+                const res = await fetch('/api/data', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${currentPassword}`
+                    },
+                    body: JSON.stringify(currentData)
+                });
+                
+                if (res.ok) {
+                    const toast = document.getElementById('toast');
+                    toast.style.display = 'block';
+                    setTimeout(() => { toast.style.display = 'none'; }, 2000);
+                } else if (res.status === 401) {
+                    alert('密码错误或已失效，请重新登录');
+                    logout();
+                } else { alert('保存失败'); }
+            } catch(e) { alert('网络请求失败'); }
+        }
+    </script>
+</body>
+</html>
