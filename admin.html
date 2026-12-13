@@ -13,21 +13,25 @@
         .login-box input { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 16px; }
         .login-box input:focus { border-color: #8C52FF; }
         .login-box button { width: 100%; padding: 12px; background: #8C52FF; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        
         #mainContent { display: none; max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
         h1 { font-size: 24px; margin-top: 0; color: #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
         .logout-btn { font-size: 14px; background: #FF3B30; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
         h2 { font-size: 18px; margin: 25px 0 15px; color: #555; border-left: 4px solid #8C52FF; padding-left: 10px; }
+        
         .form-group { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         label { font-weight: bold; width: 80px; font-size: 14px; }
-        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; }
-        input[type="text"]:focus { border-color: #8C52FF; }
+        input[type="text"], select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; }
+        input[type="text"]:focus, select:focus { border-color: #8C52FF; }
+        
         button.save-btn { background: #8C52FF; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         button.save-btn:hover { background: #6C18D9; }
         button.delete { background: #FF3B30; padding: 5px 10px; font-size: 12px; border:none; border-radius: 5px; color:#fff; cursor:pointer;}
-        .game-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
-        .game-item { background: #f9f9f9; padding: 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #eee; }
-        .game-item-top { display: flex; justify-content: space-between; align-items: center; }
-        .game-link-text { font-size: 12px; color: #888; word-break: break-all; background: #fff; padding: 4px 8px; border-radius: 4px; border: 1px solid #eee;}
+        
+        .item-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
+        .item-box { background: #f9f9f9; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #eee; }
+        .item-top { display: flex; justify-content: space-between; align-items: center; }
+        
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
     </style>
 </head>
@@ -43,6 +47,43 @@
 
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
+        
+        <!-- 1. Banner 轮播管理 -->
+        <h2>首页 Banner 轮播管理</h2>
+        <div class="form-group">
+            <label>类型</label>
+            <select id="bannerType">
+                <option value="text">纯文本 (默认紫色背景)</option>
+                <option value="image">图片 (填入图片链接)</option>
+                <option value="video">视频 (填入视频直链)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>媒体链接</label>
+            <input type="text" id="bannerUrl" placeholder="图片或视频的外链 URL (文本类型可留空)">
+        </div>
+        <div class="form-group">
+            <label>大标题</label>
+            <input type="text" id="bannerTitle" placeholder="如：火热公测">
+        </div>
+        <div class="form-group">
+            <label>副标题</label>
+            <input type="text" id="bannerSub" placeholder="如：星海国际全新开放">
+        </div>
+        <div class="form-group">
+            <label>按钮文字</label>
+            <input type="text" id="bannerBtn" placeholder="如：立即参与">
+        </div>
+        <div class="form-group">
+            <label>按钮链接</label>
+            <input type="text" id="bannerLink" placeholder="点击按钮跳转的 URL (可留空)">
+        </div>
+        <button class="save-btn" onclick="addBanner()">添加 Banner</button>
+        <div class="item-list" id="bannerList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 30px 0;">
+
+        <!-- 2. 公告管理 -->
         <h2>首页公告 (跑马灯)</h2>
         <div class="form-group">
             <label>公告内容</label>
@@ -50,6 +91,9 @@
         </div>
         <button class="save-btn" onclick="saveAllData()">保存公告</button>
 
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 30px 0;">
+
+        <!-- 3. 游戏管理 -->
         <h2>添加新游戏</h2>
         <div class="form-group">
             <label>游戏名称</label>
@@ -62,19 +106,19 @@
             <input type="color" id="gameColor" value="#89F7FE" style="width: 40px; height: 40px; padding: 0; border: none;">
         </div>
         <div class="form-group">
-            <label>注册链接 (URL)</label>
+            <label>跳转链接</label>
             <input type="text" id="gameUrl" placeholder="如：https://example.com/register">
         </div>
         <button class="save-btn" onclick="addGame()">添加游戏</button>
 
-        <h2>当前游戏列表 (点击删除)</h2>
-        <div class="game-list" id="gameList"></div>
+        <h2>当前游戏列表</h2>
+        <div class="item-list" id="gameList"></div>
     </div>
     
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", games: [] };
+        let currentData = { notice: "", banners: [], games: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -105,9 +149,59 @@
             try {
                 const res = await fetch('/api/data');
                 currentData = await res.json();
+                if (!currentData.banners) currentData.banners = [];
+                if (!currentData.games) currentData.games = [];
+                
                 document.getElementById('noticeInput').value = currentData.notice || "";
+                renderBanners();
                 renderGames();
             } catch(e) { alert('获取数据失败'); }
+        }
+
+        function renderBanners() {
+            const list = document.getElementById('bannerList');
+            list.innerHTML = '';
+            currentData.banners.forEach((banner, index) => {
+                const item = document.createElement('div');
+                item.className = 'item-box';
+                item.innerHTML = `
+                    <div class="item-top">
+                        <div><b>[${banner.type.toUpperCase()}]</b> ${banner.title || '无标题'}</div>
+                        <button class="delete" onclick="deleteBanner(${index})">删除</button>
+                    </div>
+                    <div style="font-size:12px; color:#666;">链接：${banner.mediaUrl || '无'}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addBanner() {
+            const type = document.getElementById('bannerType').value;
+            const mediaUrl = document.getElementById('bannerUrl').value;
+            const title = document.getElementById('bannerTitle').value;
+            const subtitle = document.getElementById('bannerSub').value;
+            const btnText = document.getElementById('bannerBtn').value;
+            const link = document.getElementById('bannerLink').value;
+            
+            if (type !== 'text' && !mediaUrl) return alert('请填写媒体外链 URL');
+            
+            currentData.banners.push({ id: Date.now(), type, mediaUrl, title, subtitle, btnText, link });
+            
+            document.getElementById('bannerUrl').value = '';
+            document.getElementById('bannerTitle').value = '';
+            document.getElementById('bannerSub').value = '';
+            document.getElementById('bannerBtn').value = '';
+            document.getElementById('bannerLink').value = '';
+            
+            renderBanners();
+            saveAllData();
+        }
+
+        function deleteBanner(index) {
+            if (!confirm('确定要删除这个 Banner 吗？')) return;
+            currentData.banners.splice(index, 1);
+            renderBanners();
+            saveAllData();
         }
 
         function renderGames() {
@@ -115,13 +209,13 @@
             list.innerHTML = '';
             currentData.games.forEach((game, index) => {
                 const item = document.createElement('div');
-                item.className = 'game-item';
+                item.className = 'item-box';
                 item.innerHTML = `
-                    <div class="game-item-top">
+                    <div class="item-top">
                         <div><span style="font-size: 20px; margin-right: 8px;">${game.icon}</span> ${game.name}</div>
                         <button class="delete" onclick="deleteGame(${index})">删除</button>
                     </div>
-                    <div class="game-link-text">${game.url ? `URL: ${game.url}` : '未配置链接'}</div>
+                    <div style="font-size:12px; color:#666;">URL: ${game.url || '未配置'}</div>
                 `;
                 list.appendChild(item);
             });
@@ -131,7 +225,7 @@
             const name = document.getElementById('gameName').value;
             const icon = document.getElementById('gameIcon').value || '🎮';
             const color = document.getElementById('gameColor').value;
-            const url = document.getElementById('gameUrl').value; // 获取链接
+            const url = document.getElementById('gameUrl').value;
             
             if (!name) return alert('请输入游戏名称');
             
