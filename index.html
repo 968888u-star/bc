@@ -16,7 +16,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%); color: var(--text-main); min-height: 100vh; }
         
-        /* ⭐ 修复底部遮挡：将 padding-bottom 加大到 100px，给悬浮导航留出空间 */
         .app-container { width: 100%; max-width: 100%; margin: 0 auto; position: relative; padding-bottom: 100px; }
         .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         
@@ -30,19 +29,33 @@
         .desktop-nav a:hover { color: #8C52FF; }
         .login-btn { background: #fff; border: 1px solid #EBEBEB; padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: bold; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; }
         
-        /* Banner */
-        .banner { margin: 20px 15px 15px; height: 180px; border-radius: 20px; background: radial-gradient(circle at center, #4A148C, #1A0033); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 10px 30px rgba(74, 20, 140, 0.3); }
-        .banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, rgba(229, 193, 88, 0.3), transparent, rgba(183, 33, 255, 0.3), transparent); animation: rotate 15s linear infinite; }
-        @keyframes rotate { 100% { transform: rotate(360deg); } }
-        .banner-title { font-size: 36px; font-weight: 900; color: #FFDF73; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); position: relative; z-index: 2; margin-bottom: 10px; letter-spacing: 2px; }
-        .banner-sub { color: #E0E0E0; font-size: 14px; position: relative; z-index: 2; margin-bottom: 20px; }
-        .banner-btn { background: linear-gradient(90deg, #E5C158, #B8860B); color: #fff; font-weight: bold; font-size: 15px; padding: 10px 30px; border-radius: 25px; position: relative; z-index: 2; border: 1px solid #FFDF73; box-shadow: 0 4px 15px rgba(229, 193, 88, 0.4); }
+        /* Banner 轮播区 */
+        .banner-container { margin: 20px 15px 15px; height: 180px; border-radius: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(74, 20, 140, 0.2); background: #1A0033; }
         
-        /* ⭐ 跑马灯公告 */
+        .banner-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease-in-out; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1; }
+        .banner-slide.active { opacity: 1; z-index: 2; }
+        
+        .banner-slide.type-text { background: radial-gradient(circle at center, #4A148C, #1A0033); }
+        .banner-slide.type-text::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, rgba(229, 193, 88, 0.3), transparent, rgba(183, 33, 255, 0.3), transparent); animation: rotate 15s linear infinite; }
+        
+        .banner-media { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; }
+        .banner-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 2; }
+
+        .banner-content { position: relative; z-index: 3; text-align: center; padding: 0 20px; }
+        .banner-title { font-size: 36px; font-weight: 900; color: #FFDF73; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 10px; letter-spacing: 2px; }
+        .banner-sub { color: #E0E0E0; font-size: 14px; margin-bottom: 20px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+        .banner-btn { background: linear-gradient(90deg, #E5C158, #B8860B); color: #fff; font-weight: bold; font-size: 15px; padding: 10px 30px; border-radius: 25px; border: 1px solid #FFDF73; box-shadow: 0 4px 15px rgba(229, 193, 88, 0.4); cursor: pointer; text-decoration: none; display: inline-block; }
+
+        .banner-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 4; }
+        .banner-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: 0.3s; }
+        .banner-dot.active { background: #fff; width: 16px; border-radius: 4px; }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        
+        /* 跑马灯公告 */
         .notice-bar { margin: 0 15px 20px; background: #fff; border-radius: 30px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #666; box-shadow: var(--shadow-soft); overflow: hidden; }
         .notice-dot { width: 8px; height: 8px; background: #8C52FF; border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0; }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
-        /* 复制两份内容，实现无缝滚动 */
         .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
         
@@ -64,8 +77,6 @@
         .tag-hot { position: absolute; top: 0; left: 12px; background: var(--hot-gradient); color: #fff; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(221, 36, 118, 0.4); }
         .game-logo { width: 65px; height: 65px; border-radius: 50%; margin-bottom: 15px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; font-size: 28px; }
         .card-title { font-size: 14px; font-weight: bold; margin-bottom: 15px; color: #333; }
-        
-        /* 按钮样式（改为 a 标签也能完美适配） */
         .card-btn { width: 90%; background: var(--btn-gradient); color: #fff; font-size: 13px; font-weight: bold; padding: 8px 0; border-radius: 20px; border: none; text-align: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 4px 10px rgba(108, 24, 217, 0.3); text-decoration: none; display: block; }
 
         /* 悬浮按钮 */
@@ -82,10 +93,10 @@
 
         /* 响应式 */
         @media (min-width: 768px) {
-            .app-container { padding-bottom: 20px; } /* PC/平板底部不需要那么大留白 */
-            .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 20px; }
-            .banner { height: 250px; margin: 20px; }
+            .app-container { padding-bottom: 20px; }
+            .banner-container { height: 300px; margin: 30px 20px; }
             .banner-title { font-size: 48px; }
+            .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 20px; }
             .bottom-nav { display: none; } 
             .fab { bottom: 40px; right: 40px; }
             .desktop-nav { display: flex; } 
@@ -97,11 +108,11 @@
         }
         @media (min-width: 1024px) {
             .grid { grid-template-columns: repeat(6, 1fr); gap: 25px; padding: 0 40px; }
-            .banner { height: 320px; margin: 30px 40px; }
+            .banner-container { height: 380px; margin: 30px 40px; }
+            .banner-title { font-size: 56px; }
             .notice-bar { margin: 0 40px 20px; }
             .scroll-menu-container { margin: 0 40px 40px; }
             .content-wrap { padding: 0 20px; } 
-            .card:hover { transform: translateY(-10px); }
             .scroll-menu { gap: 40px; } 
         }
     </style>
@@ -123,13 +134,11 @@
 
     <div class="app-container">
         <div class="content-wrap">
-            <div class="banner">
-                <div class="banner-title">火热公测</div>
-                <div class="banner-sub">星海国际 · 全新版本开放中！</div>
-                <div class="banner-btn">立即申请体验 >></div>
+            
+            <div class="banner-container" id="bannerContainer">
+                <div class="banner-dots" id="bannerDots"></div>
             </div>
 
-            <!-- ⭐ 跑马灯升级 -->
             <div class="notice-bar">
                 <div class="notice-dot"></div>
                 <div class="marquee-wrap">
@@ -171,24 +180,25 @@
             });
         });
 
+        let currentBannerIndex = 0;
+        let bannerInterval;
+        let totalBanners = 0;
+
         async function fetchPortalData() {
             try {
                 const res = await fetch('/api/data?t=' + new Date().getTime());
                 if(!res.ok) return;
                 const data = await res.json();
 
-                // 1. 渲染跑马灯公告
                 document.getElementById('noticeText').innerText = data.notice;
+                renderBanners(data.banners);
 
-                // 2. 渲染卡片（带跳转链接）
                 const grid = document.getElementById('cardGrid');
                 grid.innerHTML = ''; 
-
                 data.games.forEach(game => {
                     const card = document.createElement('div');
                     card.className = 'card';
                     
-                    // ⭐ 判断是否有配置 URL，如果有则渲染为 <a> 标签，否则为普通按钮
                     let btnHtml = '';
                     if (game.url) {
                         btnHtml = `<a href="${game.url}" target="_blank" class="card-btn">点击进入</a>`;
@@ -207,6 +217,82 @@
             } catch (e) {
                 document.getElementById('noticeText').innerText = "数据加载失败，请刷新重试。";
             }
+        }
+
+        function renderBanners(banners) {
+            const container = document.getElementById('bannerContainer');
+            const dotsContainer = document.getElementById('bannerDots');
+            
+            container.innerHTML = '';
+            container.appendChild(dotsContainer);
+            dotsContainer.innerHTML = '';
+
+            if (!banners || banners.length === 0) {
+                banners = [{ type: 'text', title: '欢迎光临', subtitle: '暂无活动', btnText: '了解更多', link: '' }];
+            }
+            totalBanners = banners.length;
+
+            banners.forEach((banner, index) => {
+                const slide = document.createElement('div');
+                slide.className = `banner-slide ${index === 0 ? 'active' : ''}`;
+
+                if (banner.type === 'image') {
+                    slide.classList.add('type-image');
+                    slide.innerHTML += `<img src="${banner.mediaUrl}" class="banner-media" alt="banner">`;
+                    slide.innerHTML += `<div class="banner-overlay"></div>`;
+                } else if (banner.type === 'video') {
+                    slide.classList.add('type-video');
+                    slide.innerHTML += `<video src="${banner.mediaUrl}" class="banner-media" autoplay muted loop playsinline></video>`;
+                    slide.innerHTML += `<div class="banner-overlay"></div>`;
+                } else {
+                    slide.classList.add('type-text');
+                }
+
+                const content = document.createElement('div');
+                content.className = 'banner-content';
+                let btnHtml = banner.btnText ? `<a href="${banner.link || 'javascript:void(0)'}" target="${banner.link ? '_blank' : '_self'}" class="banner-btn">${banner.btnText}</a>` : '';
+                
+                content.innerHTML = `
+                    <div class="banner-title">${banner.title || ''}</div>
+                    <div class="banner-sub">${banner.subtitle || ''}</div>
+                    ${btnHtml}
+                `;
+                slide.appendChild(content);
+                container.appendChild(slide);
+
+                const dot = document.createElement('div');
+                dot.className = `banner-dot ${index === 0 ? 'active' : ''}`;
+                dot.onclick = () => switchBanner(index);
+                dotsContainer.appendChild(dot);
+            });
+
+            if (totalBanners > 1) {
+                startBannerAutoPlay();
+                container.onmouseenter = () => clearInterval(bannerInterval);
+                container.onmouseleave = startBannerAutoPlay;
+            }
+        }
+
+        function switchBanner(index) {
+            const slides = document.querySelectorAll('.banner-slide');
+            const dots = document.querySelectorAll('.banner-dot');
+            if(slides.length === 0) return;
+            
+            slides[currentBannerIndex].classList.remove('active');
+            dots[currentBannerIndex].classList.remove('active');
+            
+            currentBannerIndex = index;
+            
+            slides[currentBannerIndex].classList.add('active');
+            dots[currentBannerIndex].classList.add('active');
+        }
+
+        function startBannerAutoPlay() {
+            clearInterval(bannerInterval);
+            bannerInterval = setInterval(() => {
+                let nextIndex = (currentBannerIndex + 1) % totalBanners;
+                switchBanner(nextIndex);
+            }, 4000); 
         }
 
         fetchPortalData();
