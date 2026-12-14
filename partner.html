@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nova 商务合作 / 招商中心</title>
+    <style>
+        :root {
+            --bg-color: #F4F5FA; --card-bg: #FFFFFF;
+            --text-main: #333333; --text-sub: #888888;
+            --hot-gradient: linear-gradient(90deg, #FF512F, #DD2476);     
+            --btn-gradient: linear-gradient(180deg, #A857FF, #6C18D9);    
+            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 25px rgba(108, 24, 217, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%); color: var(--text-main); min-height: 100vh; }
+        
+        .app-container { width: 100%; max-width: 100%; margin: 0 auto; position: relative; padding-bottom: 120px; }
+        .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff; border-radius: 0 0 20px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); position: sticky; top: 0; z-index: 100; }
+        .header-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo-group { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: #1A1A1A; font-style: italic; letter-spacing: 1px; cursor: pointer; }
+        .logo-icon { width: 40px; height: 40px; background: #222; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #E5C158; font-size: 14px; border: 2px solid #ddd; }
+        .desktop-nav { display: none; gap: 30px; font-size: 15px; font-weight: bold; color: #555; }
+        .desktop-nav a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
+        .desktop-nav a:hover { color: #8C52FF; }
+        .login-btn { background: #fff; border: 1px solid #EBEBEB; padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: bold; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; }
+
+        /* 招商顶部横幅 */
+        .partner-hero {
+            margin: 20px 15px 25px;
+            padding: 36px 24px;
+            border-radius: 22px;
+            background: radial-gradient(circle at center, #5B21B6, #1A0033);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(74, 20, 140, 0.3);
+        }
+        .partner-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(229, 193, 88, 0.25), transparent, rgba(183, 33, 255, 0.25), transparent);
+            animation: rotate 16s linear infinite;
+        }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        .partner-hero * { position: relative; z-index: 2; }
+        .hero-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; background: rgba(255,215,0,0.15); border: 1px solid rgba(255,215,0,0.4); color: #FFDF73; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+        .hero-title { font-size: 30px; font-weight: 900; color: #FFDF73; text-shadow: 0 0 15px rgba(255,215,0,0.45); margin-bottom: 10px; letter-spacing: 1px; }
+        .hero-desc { font-size: 14px; color: #E5E5E5; line-height: 1.6; max-width: 600px; margin: 0 auto 20px; }
+        .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .hero-btn-primary {
+            background: linear-gradient(90deg, #E5C158, #B8860B); color: #fff; font-weight: bold;
+            padding: 11px 26px; border-radius: 25px; border: 1px solid #FFDF73;
+            box-shadow: 0 4px 15px rgba(229,193,88,0.4); cursor: pointer; font-size: 14px;
+        }
+        .hero-btn-outline {
+            background: rgba(255,255,255,0.1); color: #fff; font-weight: bold;
+            padding: 11px 26px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.4);
+            cursor: pointer; font-size: 14px;
+        }
+
+        /* 数据亮点 */
+        .stats-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+            margin: 0 15px 30px;
+        }
+        .stat-card {
+            background: #fff; border-radius: 16px; padding: 18px 10px; text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+        .stat-num { font-size: 22px; font-weight: 900; color: #8C52FF; margin-bottom: 4px; }
+        .stat-label { font-size: 12px; color: var(--text-sub); }
+
+        /* 通用标题 */
+        .section-title { text-align: center; font-size: 22px; font-weight: 900; color: #333; margin: 25px 0 22px; position: relative; letter-spacing: 1px; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, #8C52FF, transparent); }
+
+        /* 优势卡片 */
+        .advantage-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+            padding: 0 15px; margin-bottom: 30px;
+        }
+        .adv-card {
+            background: #fff; border-radius: 18px; padding: 20px 16px;
+            box-shadow: var(--shadow-soft); border: 1px solid rgba(255,255,255,0.9);
+            transition: 0.3s;
+        }
+        .adv-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .adv-icon {
+            width: 46px; height: 46px; border-radius: 14px; display: flex;
+            justify-content: center; align-items: center; font-size: 24px;
+            background: #F4F0FF; margin-bottom: 12px;
+        }
+        .adv-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #222; }
+        .adv-desc { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+
+        /* 合作流程 */
+        .steps-box {
+            margin: 0 15px 30px; background: #fff; border-radius: 20px;
+            padding: 22px 18px; box-shadow: var(--shadow-soft);
+        }
+        .step-item {
+            display: flex; align-items: flex-start; gap: 14px; padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .step-item:last-child { border-bottom: none; }
+        .step-num {
+            width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, #A857FF, #6C18D9); color: #fff;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: bold; font-size: 14px;
+        }
+        .step-content h4 { font-size: 15px; color: #222; margin-bottom: 3px; }
+        .step-content p { font-size: 13px; color: var(--text-sub); line-height: 1.4; }
+
+        /* 联系表单/卡片 */
+        .contact-card {
+            margin: 0 15px 30px; background: linear-gradient(135deg, #FDFBFF, #F4F0FF);
+            border: 1px solid rgba(140, 82, 255, 0.2); border-radius: 20px;
+            padding: 24px 20px; text-align: center; box-shadow: var(--shadow-soft);
+        }
+        .contact-card h3 { font-size: 18px; color: #222; margin-bottom: 8px; }
+        .contact-card p { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+        .contact-btn {
+            background: var(--btn-gradient); color: #fff; border: none;
+            padding: 12px 32px; border-radius: 25px; font-size: 15px; font-weight: bold;
+            cursor: pointer; box-shadow: 0 6px 18px rgba(108,24,217,0.3);
+        }
+
+        /* 底部导航（与首页一致） */
+        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.6); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; }
+        .nav-item.active { color: #8C52FF; }
+        .nav-icon { font-size: 22px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
+        .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
+        .nav-item.active::after { content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
+
+        /* 响应式平板/PC */
+        @media (min-width: 768px) {
+            .app-container { padding-bottom: 40px; }
+            .partner-hero { padding: 50px 40px; margin: 30px 20px; }
+            .hero-title { font-size: 42px; }
+            .stats-row { margin: 0 20px 35px; }
+            .advantage-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 20px; }
+            .steps-box, .contact-card { margin: 0 20px 35px; }
+            .bottom-nav { display: none; }
+            .desktop-nav { display: flex; }
+            .header { padding: 15px 30px; }
+        }
+        @media (min-width: 1024px) {
+            .advantage-grid { padding: 0 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-inner">
+            <div class="logo-group" onclick="location.href='index.html'">
+                <div class="logo-icon">NG</div>
+                <span style="color:#999; font-weight:normal; margin: 0 5px;">×</span> PG
+            </div>
+            <div class="desktop-nav">
+                <a onclick="location.href='index.html'">首页</a>
+                <a onclick="location.href='index.html'">热门游戏</a>
+                <a style="color:#8C52FF;">招商合作</a>
+                <a onclick="location.href='index.html'">关于我们</a>
+            </div>
+            <button class="login-btn" onclick="location.href='index.html'"><span>👤</span> 返回首页</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="content-wrap">
+
+            <!-- 顶部招商横幅 -->
+            <div class="partner-hero">
+                <div class="hero-tag">✦ 平台商务合作计划 ✦</div>
+                <div class="hero-title">全球游戏发行 · 招商入驻</div>
+                <div class="hero-desc">提供合规稳定的技术架构、多端自适应门户与全天候客服支持，助力优质游戏内容与合作伙伴高效对接。</div>
+                <div class="hero-actions">
+                    <button class="hero-btn-primary" onclick="contactPartner()">立即咨询招商经理</button>
+                    <button class="hero-btn-outline" onclick="location.href='index.html'">浏览游戏大厅</button>
+                </div>
+            </div>
+
+            <!-- 数据指标 -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-num">99.9%</div>
+                    <div class="stat-label">平台稳定运行</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">三端</div>
+                    <div class="stat-label">手机/平板/PC适配</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">7×24</div>
+                    <div class="stat-label">在线客服响应</div>
+                </div>
+            </div>
+
+            <!-- 核心优势 -->
+            <div class="section-title">为什么选择与我们合作</div>
+            <div class="advantage-grid">
+                <div class="adv-card">
+                    <div class="adv-icon">🚀</div>
+                    <div class="adv-title">极速接入</div>
+                    <div class="adv-desc">标准化 API 与静态托管架构，快速完成游戏上架与页面配置。</div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">🛡️</div>
+                    <div class="adv-title">安全稳定</div>
+                    <div class="adv-desc">基于全球边缘节点分发，防缓存与高可用设计，访问流畅。</div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">📱</div>
+                    <div class="adv-title">多端体验</div>
+                    <div class="adv-desc">原生级移动端交互与 PC 宽屏布局，覆盖全设备访客。</div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">💬</div>
+                    <div class="adv-title">专属客服</div>
+                    <div class="adv-desc">内置双向图文客服系统，及时响应合作伙伴与用户需求。</div>
+                </div>
+            </div>
+
+            <!-- 合作流程 -->
+            <div class="section-title">合作入驻流程</div>
+            <div class="steps-box">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>提交合作意向</h4>
+                        <p>通过右下角客服或招商经理通道，发送您的平台资料与合作需求。</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>资质审核与方案沟通</h4>
+                        <p>双方确认内容合规性、展示位置、接入方式及上线排期。</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>配置上架与联调测试</h4>
+                        <p>后台自定义图标、链接与轮播图，多端测试无误后正式发布。</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>正式运营与持续支持</h4>
+                        <p>提供数据同步、页面维护及 7×24 在线客服对接支持。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 联系卡片 -->
+            <div class="contact-card">
+                <h3>准备好开始合作了吗？</h3>
+                <p>点击下方按钮联系招商经理，获取专属入驻方案。</p>
+                <button class="contact-btn" onclick="contactPartner()">联系招商经理</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 底部导航（开奖处于高亮激活状态） -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="location.href='partner.html'"><div class="nav-icon">🎁</div><span>开奖</span></div>
+        <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🕹️</div><span>试玩</span></div>
+        <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🏠</div><span>主页</span></div>
+        <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🧭</div><span>发现</span></div>
+        <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🎬</div><span>短视频</span></div>
+    </div>
+
+    <script>
+        let partnerTgLink = "";
+
+        // 读取后台配置的客服链接
+        async function loadContactInfo() {
+            try {
+                const res = await fetch('/api/data?t=' + new Date().getTime());
+                if (res.ok) {
+                    const data = await res.json();
+                    partnerTgLink = data.tgLink || "";
+                }
+            } catch (e) {}
+        }
+
+        function contactPartner() {
+            if (partnerTgLink) {
+                window.open(partnerTgLink, '_blank');
+            } else {
+                alert('请通过首页右下角在线客服联系我们');
+            }
+        }
+
+        loadContactInfo();
+    </script>
+</body>
+</html>
