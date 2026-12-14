@@ -3,52 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Nova 全球商务合作 · 尊享招商中心</title>
+    <title>Nova 全球招商合作中心</title>
     <style>
         :root {
-            --bg-deep: #06070C;
-            --bg-card: rgba(255, 255, 255, 0.04);
-            --border-gold: rgba(229, 193, 88, 0.35);
-            --gold-main: #F5D78E;
-            --gold-dark: #B8860B;
-            --purple-glow: #8C52FF;
-            --purple-light: #C5A3FF;
-            --text-white: #FFFFFF;
-            --text-gray: #A0A5B5;
-            --shadow-glow: 0 15px 40px rgba(140, 82, 255, 0.25);
+            --bg-page: #F6F8FC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-sub: #64748B;
+            --primary: #5B4BFF;
+            --primary-light: #EEEBFF;
+            --accent: #0EA5E9;
+            --gold: #D97706;
+            --gold-bg: #FEF3C7;
+            --border-light: rgba(15, 23, 42, 0.06);
+            --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.03);
+            --shadow-hover: 0 20px 40px -12px rgba(91, 75, 255, 0.16);
+            --radius-lg: 24px;
+            --radius-md: 16px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
-            background-color: var(--bg-deep);
-            color: var(--text-white);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
 
-        /* 星空极光背景层 */
-        .bg-aurora {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -2;
-            background: 
-                radial-gradient(circle at 15% 15%, rgba(140, 82, 255, 0.22), transparent 45%),
-                radial-gradient(circle at 85% 30%, rgba(229, 193, 88, 0.15), transparent 40%),
-                radial-gradient(circle at 50% 80%, rgba(74, 20, 140, 0.25), transparent 50%),
-                #06070C;
-        }
-        /* 细密网格纹理 */
-        .bg-grid {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+            background: linear-gradient(180deg, #EAF0FF 0%, #F6F8FC 32%, #F6F8FC 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
         .app-container {
@@ -63,180 +44,156 @@
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px 20px;
-            background: rgba(6, 7, 12, 0.75);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-light);
             position: sticky; top: 0; z-index: 100;
         }
         .logo-group {
             display: flex; align-items: center; gap: 10px;
-            font-size: 18px; font-weight: 900; color: #fff; font-style: italic;
+            font-size: 18px; font-weight: 900; color: var(--text-main); font-style: italic;
             cursor: pointer;
         }
         .logo-icon {
-            width: 38px; height: 38px; background: linear-gradient(135deg, #F5D78E, #B8860B);
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, #1E293B, #0F172A);
             border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            color: #06070C; font-size: 14px; font-weight: 900;
-            box-shadow: 0 0 15px rgba(245, 215, 142, 0.4);
+            color: #F5D78E; font-size: 14px; font-weight: 900;
         }
-        .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-gray); }
-        .desktop-nav a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
-        .desktop-nav a:hover, .desktop-nav a.active { color: var(--gold-main); text-shadow: 0 0 10px rgba(245,215,142,0.5); }
+        .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
+        .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
         
         .back-btn {
-            background: rgba(245, 215, 142, 0.12);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-main);
-            padding: 7px 16px; border-radius: 20px;
-            font-size: 13px; font-weight: bold; cursor: pointer;
-            transition: 0.3s;
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            color: var(--text-main);
+            padding: 8px 16px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: 0.25s;
         }
-        .back-btn:hover { background: var(--gold-main); color: #06070C; }
+        .back-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* 首屏英雄区 */
+        /* 首屏 Hero */
         .hero {
-            padding: 50px 20px 40px;
+            padding: 46px 20px 32px;
             text-align: center;
             position: relative;
         }
         .hero-badge {
             display: inline-flex; align-items: center; gap: 6px;
             padding: 6px 16px; border-radius: 30px;
-            background: rgba(245, 215, 142, 0.1);
-            border: 1px solid rgba(245, 215, 142, 0.35);
-            color: var(--gold-main);
-            font-size: 12px; font-weight: bold; letter-spacing: 1.5px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px; font-weight: 700; letter-spacing: 1px;
             margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(245, 215, 142, 0.15);
         }
         .hero-title {
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 900;
             line-height: 1.25;
-            margin-bottom: 18px;
-            letter-spacing: 1px;
-            background: linear-gradient(180deg, #FFFFFF 20%, #F5D78E 70%, #B8860B 100%);
+            color: var(--text-main);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .hero-title span {
+            background: linear-gradient(90deg, #5B4BFF, #9B6BFF);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 20px rgba(245, 215, 142, 0.25));
         }
         .hero-sub {
             font-size: 15px;
-            color: var(--text-gray);
-            line-height: 1.8;
-            max-width: 680px;
+            color: var(--text-sub);
+            line-height: 1.75;
+            max-width: 640px;
             margin: 0 auto 28px;
         }
         .hero-actions {
-            display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
-            margin-bottom: 45px;
+            display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+            margin-bottom: 40px;
         }
-        .btn-gold {
-            background: linear-gradient(90deg, #F5D78E, #C89B3C);
-            color: #06070C;
-            font-weight: 800;
-            padding: 14px 32px;
-            border-radius: 30px;
-            border: none;
-            font-size: 15px;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(245, 215, 142, 0.35);
-            transition: transform 0.3s, box-shadow 0.3s;
+        .btn-primary {
+            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
+            color: #fff; font-weight: 700;
+            padding: 13px 30px; border-radius: 30px;
+            border: none; font-size: 15px; cursor: pointer;
+            box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32);
+            transition: transform 0.25s, box-shadow 0.25s;
         }
-        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(245, 215, 142, 0.5); }
-        
-        .btn-ghost {
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
-            font-weight: 600;
-            padding: 14px 28px;
-            border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 15px;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            transition: 0.3s;
-        }
-        .btn-ghost:hover { border-color: var(--gold-main); color: var(--gold-main); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(91, 75, 255, 0.42); }
 
-        /* 数据亮点 */
+        .btn-secondary {
+            background: #FFFFFF;
+            color: var(--text-main); font-weight: 600;
+            padding: 13px 26px; border-radius: 30px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            font-size: 15px; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: 0.25s;
+        }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* 数据指标 */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
         }
         .stat-box {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 18px 8px;
-            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 18px 10px;
+            box-shadow: var(--shadow-card);
+        }
+        .stat-num {
+            font-size: 22px; font-weight: 900; color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .stat-label { font-size: 12px; color: var(--text-sub); }
+
+        /* 鸡汤金句卡片 */
+        .quote-card {
+            margin: 28px 20px;
+            padding: 28px 24px;
+            border-radius: var(--radius-lg);
+            background: #FFFFFF;
+            border: 1px solid rgba(91, 75, 255, 0.14);
+            box-shadow: var(--shadow-card);
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
-        .stat-box::before {
-            content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        .quote-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #5B4BFF, #9B6BFF, #38BDF8);
         }
-        .stat-num {
-            font-size: 24px; font-weight: 900; color: var(--gold-main);
-            margin-bottom: 4px;
-            text-shadow: 0 0 15px rgba(245,215,142,0.4);
+        .quote-text {
+            font-size: 17px; font-weight: 800; color: var(--text-main);
+            line-height: 1.65; margin-bottom: 10px;
         }
-        .stat-label { font-size: 11px; color: var(--text-gray); letter-spacing: 0.5px; }
+        .quote-text span { color: var(--primary); }
+        .quote-sub { font-size: 13px; color: var(--text-sub); }
 
-        /* 鸡汤语录区 */
-        .soup-banner {
-            margin: 30px 20px;
-            padding: 28px 24px;
-            border-radius: 22px;
-            background: linear-gradient(135deg, rgba(140, 82, 255, 0.18), rgba(245, 215, 142, 0.08));
-            border: 1px solid rgba(245, 215, 142, 0.25);
-            position: relative;
-            text-align: center;
-            backdrop-filter: blur(16px);
-        }
-        .quote-mark {
-            font-size: 50px; line-height: 1; color: var(--gold-main);
-            opacity: 0.35; font-family: Georgia, serif;
-            margin-bottom: -10px;
-        }
-        .soup-text {
-            font-size: 18px; font-weight: 800; color: #fff;
-            line-height: 1.6; margin-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
-        .soup-highlight {
-            color: var(--gold-main);
-            text-shadow: 0 0 12px rgba(245, 215, 142, 0.5);
-        }
-        .soup-author {
-            font-size: 12px; color: var(--text-gray); letter-spacing: 1px;
-        }
-
-        /* 通用区块标题 */
+        /* 区块标题 */
         .section-header {
             text-align: center;
-            margin: 45px 20px 28px;
+            margin: 42px 20px 24px;
         }
         .section-en {
-            font-size: 11px; color: var(--gold-main); letter-spacing: 3px;
-            text-transform: uppercase; margin-bottom: 6px; font-weight: bold;
+            font-size: 11px; color: var(--primary); letter-spacing: 2.5px;
+            text-transform: uppercase; margin-bottom: 6px; font-weight: 800;
         }
         .section-title {
-            font-size: 24px; font-weight: 900; color: #fff;
-            letter-spacing: 1px;
-        }
-        .section-line {
-            width: 50px; height: 3px; margin: 12px auto 0;
-            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-            border-radius: 2px;
+            font-size: 23px; font-weight: 900; color: var(--text-main);
         }
 
-        /* 核心优势网格 */
+        /* 核心优势 */
         .adv-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -245,151 +202,158 @@
         }
         .adv-card {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 22px 16px;
-            backdrop-filter: blur(12px);
-            transition: all 0.35s;
-            position: relative;
-            overflow: hidden;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px 16px;
+            box-shadow: var(--shadow-card);
+            transition: 0.3s;
         }
         .adv-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-gold);
-            box-shadow: 0 12px 30px rgba(140, 82, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(91, 75, 255, 0.25);
         }
         .adv-icon {
-            width: 48px; height: 48px; border-radius: 14px;
-            background: linear-gradient(135deg, rgba(245,215,142,0.2), rgba(140,82,255,0.2));
-            border: 1px solid rgba(245,215,142,0.3);
+            width: 44px; height: 44px; border-radius: 12px;
+            background: var(--primary-light);
             display: flex; justify-content: center; align-items: center;
-            font-size: 24px; margin-bottom: 14px;
+            font-size: 22px; margin-bottom: 12px;
         }
-        .adv-title { font-size: 16px; font-weight: 800; color: var(--gold-main); margin-bottom: 8px; }
-        .adv-desc { font-size: 13px; color: var(--text-gray); line-height: 1.6; }
+        .adv-title { font-size: 15px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+        .adv-desc { font-size: 13px; color: var(--text-sub); line-height: 1.55; }
 
-        /* 价值宣言双卡片（鸡汤深化） */
+        /* 格局与鸡汤宣言 */
         .vision-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 14px;
             padding: 0 20px;
         }
         .vision-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
-            border: 1px solid rgba(255,255,255,0.08);
-            border-left: 4px solid var(--gold-main);
-            border-radius: 16px;
-            padding: 22px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
         }
-        .vision-card h4 { font-size: 17px; color: #fff; margin-bottom: 8px; font-weight: 800; }
-        .vision-card p { font-size: 13.5px; color: var(--text-gray); line-height: 1.7; }
+        .vision-card h4 {
+            font-size: 16px; font-weight: 800; color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .vision-card p {
+            font-size: 13.5px; color: var(--text-sub); line-height: 1.65;
+        }
 
-        /* 合作流程时间轴 */
-        .timeline {
+        /* 合作流程 */
+        .steps-card {
             margin: 0 20px;
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 22px;
-            padding: 26px 20px;
-            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            box-shadow: var(--shadow-card);
         }
-        .time-item {
-            display: flex; gap: 16px; position: relative; padding-bottom: 24px;
+        .step-row {
+            display: flex; gap: 16px; padding-bottom: 22px;
+            position: relative;
         }
-        .time-item:last-child { padding-bottom: 0; }
-        /* 连接线 */
-        .time-item:not(:last-child)::before {
-            content: ''; position: absolute; left: 15px; top: 32px; bottom: 0;
-            width: 2px; background: linear-gradient(180deg, var(--gold-main), rgba(140,82,255,0.3));
-            opacity: 0.5;
+        .step-row:last-child { padding-bottom: 0; }
+        .step-row:not(:last-child)::before {
+            content: '';
+            position: absolute; left: 16px; top: 34px; bottom: 0;
+            width: 2px; background: #E2E8F0;
         }
-        .time-num {
-            width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
-            background: linear-gradient(135deg, #F5D78E, #B8860B);
-            color: #06070C; font-weight: 900; font-size: 14px;
+        .step-num {
+            width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+            background: var(--primary-light); color: var(--primary);
+            font-weight: 900; font-size: 14px;
             display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 0 15px rgba(245,215,142,0.4);
             z-index: 2;
         }
-        .time-content h4 { font-size: 16px; color: #fff; margin-bottom: 5px; font-weight: 800; }
-        .time-content p { font-size: 13px; color: var(--text-gray); line-height: 1.5; }
+        .step-info h4 { font-size: 15px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+        .step-info p { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
 
-        /* 终极招商 CTA 卡片 */
-        .cta-box {
-            margin: 45px 20px 20px;
-            padding: 36px 24px;
-            border-radius: 26px;
-            background: radial-gradient(circle at top right, rgba(140, 82, 255, 0.35), rgba(15, 16, 28, 0.95));
-            border: 1px solid var(--border-gold);
+        /* 底部 CTA */
+        .cta-card {
+            margin: 36px 20px 20px;
+            padding: 34px 24px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 55%, #2563EB 100%);
+            color: #fff;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.28);
         }
-        .cta-box h3 {
-            font-size: 24px; font-weight: 900; color: var(--gold-main);
-            margin-bottom: 12px; letter-spacing: 1px;
+        .cta-card h3 {
+            font-size: 24px; font-weight: 900; margin-bottom: 12px;
         }
-        .cta-box p {
-            font-size: 14px; color: #D0D5E5; line-height: 1.7;
-            max-width: 520px; margin: 0 auto 24px;
+        .cta-card p {
+            font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7;
+            max-width: 540px; margin: 0 auto 22px;
         }
         .cta-tags {
             display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
             margin-bottom: 24px;
         }
         .cta-tag {
-            font-size: 12px; padding: 4px 12px; border-radius: 20px;
-            background: rgba(255,255,255,0.08); color: #fff;
-            border: 1px solid rgba(255,255,255,0.12);
+            font-size: 12px; padding: 5px 14px; border-radius: 20px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.25);
         }
+        .btn-cta-white {
+            background: #FFFFFF;
+            color: var(--primary);
+            font-weight: 800;
+            padding: 13px 32px;
+            border-radius: 30px;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.25s;
+        }
+        .btn-cta-white:hover { transform: translateY(-2px); }
 
-        /* 底部悬浮导航（手机端） */
+        /* 底部悬浮导航（与首页风格统一） */
         .bottom-nav {
             position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
             width: 92%; max-width: 500px; height: 65px;
-            background: rgba(15, 17, 28, 0.88);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
             border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
-            border: 1px solid rgba(245, 215, 142, 0.25);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.7);
             z-index: 100;
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center; gap: 4px;
-            color: #777C8E; font-size: 11px; font-weight: bold; cursor: pointer;
-            width: 20%; position: relative; transition: 0.3s;
+            color: #888; font-size: 11px; font-weight: bold; cursor: pointer;
+            width: 20%; position: relative;
         }
-        .nav-item.active { color: var(--gold-main); }
+        .nav-item.active { color: #8C52FF; }
         .nav-icon { font-size: 21px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
         .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
         .nav-item.active::after {
-            content: ''; position: absolute; bottom: -8px; width: 26px; height: 3px;
-            background: var(--gold-main); border-radius: 2px;
-            box-shadow: 0 0 10px var(--gold-main);
+            content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px;
+            background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF;
         }
 
-        /* 响应式：平板与电脑端 */
+        /* 平板与电脑端响应式 */
         @media (min-width: 768px) {
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .hero { padding: 80px 40px 50px; }
-            .hero-title { font-size: 56px; }
+            .hero { padding: 70px 40px 45px; }
+            .hero-title { font-size: 50px; }
             .hero-sub { font-size: 17px; }
+            .stat-num { font-size: 30px; }
             .adv-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 40px; }
-            .vision-grid { grid-template-columns: repeat(2, 1fr); padding: 0 40px; }
-            .timeline, .soup-banner, .cta-box { margin-left: 40px; margin-right: 40px; }
-            .stat-num { font-size: 32px; }
+            .vision-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 40px; }
+            .quote-card, .steps-card, .cta-card { margin-left: 40px; margin-right: 40px; }
         }
     </style>
 </head>
 <body>
-
-    <!-- 背景光效与网格 -->
-    <div class="bg-aurora"></div>
-    <div class="bg-grid"></div>
 
     <!-- 顶部导航 -->
     <div class="header">
@@ -400,25 +364,25 @@
         <div class="desktop-nav">
             <a onclick="location.href='index.html'">首页</a>
             <a onclick="location.href='index.html'">热门游戏</a>
-            <a class="active">全球招商</a>
+            <a class="active">商务合作</a>
             <a onclick="location.href='index.html'">关于我们</a>
         </div>
-        <button class="back-btn" onclick="location.href='index.html'">← 返回大厅</button>
+        <button class="back-btn" onclick="location.href='index.html'">← 返回主页</button>
     </div>
 
     <div class="app-container">
 
-        <!-- 首屏英雄区 -->
+        <!-- 首屏 Hero -->
         <div class="hero">
-            <div class="hero-badge">✦ NOVA GLOBAL PARTNER PROGRAM ✦</div>
-            <h1 class="hero-title">与智者同行，与趋势共赢<br>共赴数字娱乐新蓝海</h1>
+            <div class="hero-badge">✦ GLOBAL PARTNER PROGRAM ✦</div>
+            <h1 class="hero-title">顺势而为，与远见者同行<br><span>共创数字娱乐新纪元</span></h1>
             <p class="hero-sub">
-                每一次时代的浪潮，都会奖励那些敢于先行的破局者。<br>
-                我们提供顶尖的技术底座、全球边缘加速与全天候服务，助您将流量转化为长期价值。
+                每一次时代浪潮，都会奖励敢于先行的破局者。<br>
+                我们提供成熟稳定的技术底座、全球极速分发与全天候服务，助您把流量沉淀为长期价值。
             </p>
             <div class="hero-actions">
-                <button class="btn-gold" onclick="contactPartner()">🔥 立即申请尊享入驻</button>
-                <button class="btn-ghost" onclick="location.href='index.html'">浏览官方大厅</button>
+                <button class="btn-primary" onclick="contactPartner()">立即咨询尊享入驻</button>
+                <button class="btn-secondary" onclick="location.href='index.html'">浏览官方大厅</button>
             </div>
 
             <!-- 数据指标 -->
@@ -429,137 +393,133 @@
                 </div>
                 <div class="stat-box">
                     <div class="stat-num">全终端</div>
-                    <div class="stat-label">手机/平板/PC 极速适配</div>
+                    <div class="stat-label">手机/平板/PC适配</div>
                 </div>
                 <div class="stat-box">
                     <div class="stat-num">7×24H</div>
-                    <div class="stat-label">专属管家级响应</div>
+                    <div class="stat-label">专属管家响应</div>
                 </div>
             </div>
         </div>
 
-        <!-- 鸡汤语录横幅 1 -->
-        <div class="soup-banner">
-            <div class="quote-mark">“</div>
-            <div class="soup-text">
-                星光不问赶路人，时光不负有心人。<br>
-                <span class="soup-highlight">你缺的从来不是机会，而是一个能让你全力施展的舞台。</span>
+        <!-- 鸡汤金句 -->
+        <div class="quote-card">
+            <div class="quote-text">
+                “星光不问赶路人，岁月不负有心人。<br>
+                <span>你缺的从来不是机会，而是一个能让你全力施展的舞台。</span>”
             </div>
-            <div class="soup-author">—— NOVA 全球合伙人宣言</div>
+            <div class="quote-sub">—— NOVA 全球合伙人宣言</div>
         </div>
 
         <!-- 核心优势 -->
         <div class="section-header">
             <div class="section-en">CORE ADVANTAGES</div>
             <div class="section-title">四大核心引擎 · 为您保驾护航</div>
-            <div class="section-line"></div>
         </div>
 
         <div class="adv-grid">
             <div class="adv-card">
                 <div class="adv-icon">⚡</div>
                 <div class="adv-title">极速分发架构</div>
-                <div class="adv-desc">基于全球边缘云原生网络，毫秒级响应，让全球每一位访客都享受丝滑体验。</div>
+                <div class="adv-desc">基于全球边缘云原生网络，毫秒级响应，让每位访客享受丝滑体验。</div>
             </div>
             <div class="adv-card">
                 <div class="adv-icon">🛡️</div>
                 <div class="adv-title">金融级安全防护</div>
-                <div class="adv-desc">全链路加密与高防抗压机制，保障业务全天候稳定运行，远离宕机烦恼。</div>
+                <div class="adv-desc">全链路加密与高防抗压机制，保障业务全天候稳定运行。</div>
             </div>
             <div class="adv-card">
                 <div class="adv-icon">📈</div>
                 <div class="adv-title">高转化视觉引擎</div>
-                <div class="adv-desc">影院级 UI 视觉与多端自适应布局，每一处点击都经过精心设计，最大化留资率。</div>
+                <div class="adv-desc">现代极简 UI 与多端自适应布局，每一处交互都精心打磨。</div>
             </div>
             <div class="adv-card">
                 <div class="adv-icon">🤝</div>
                 <div class="adv-title">1对1 专属商务</div>
-                <div class="adv-desc">内嵌双向图文客服系统，Telegram 实时直连，政策透明，结算高效，合作无忧。</div>
+                <div class="adv-desc">内置双向图文客服系统，政策透明、结算高效，合作无忧。</div>
             </div>
         </div>
 
-        <!-- 鸡汤价值宣言 -->
+        <!-- 格局与鸡汤 -->
         <div class="section-header">
             <div class="section-en">OUR VISION</div>
             <div class="section-title">选择大于努力 · 格局决定结局</div>
-            <div class="section-line"></div>
         </div>
 
         <div class="vision-grid">
             <div class="vision-card">
                 <h4>🌱 独行快，众行远</h4>
-                <p>单打独斗的时代已经过去。在这个流量重构的时代，只有背靠成熟的系统与生态，才能把偶然的收益变成必然的长期事业。</p>
+                <p>单打独斗的时代已经过去。背靠成熟系统与生态，才能把偶然收益变成长期事业。</p>
             </div>
             <div class="vision-card">
-                <h4>🔥 站在风口，猪都能飞</h4>
-                <p>但风停之后，只有真正有技术壁垒、有品牌沉淀、有服务保障的平台才能稳稳落地。我们不做一锤子买卖，只做长期共赢的伙伴。</p>
+                <h4>🔥 站在风口，更要深耕价值</h4>
+                <p>流量只是起点，技术壁垒、品牌沉淀与服务保障才是真正的护城河。</p>
             </div>
             <div class="vision-card">
                 <h4>💎 你的时间，值得更高溢价</h4>
-                <p>把繁琐的技术、服务器、客服系统全部交给我们。你只需要专注一件事：放大你的影响力，剩下的交给 Nova 底座。</p>
+                <p>把服务器、技术与客服全部交给我们。你只需专注核心增长，其余交给 Nova 底座。</p>
             </div>
             <div class="vision-card">
-                <h4>🚀 所有的伟大，都源于一个勇敢的开始</h4>
-                <p>种一棵树最好的时间是十年前，其次是现在。今天的一次主动咨询，或许就是未来事业腾飞的新起点。</p>
+                <h4>🚀 伟大，源于勇敢的开始</h4>
+                <p>种一棵树最好的时间是十年前，其次是现在。今天的一次咨询，或许就是腾飞的新起点。</p>
             </div>
         </div>
 
-        <!-- 合作入驻流程 -->
+        <!-- 合作流程 -->
         <div class="section-header">
             <div class="section-en">PROCESS</div>
             <div class="section-title">四步开启合作 · 极简高效</div>
-            <div class="section-line"></div>
         </div>
 
-        <div class="timeline">
-            <div class="time-item">
-                <div class="time-num">01</div>
-                <div class="time-content">
+        <div class="steps-card">
+            <div class="step-row">
+                <div class="step-num">01</div>
+                <div class="step-info">
                     <h4>一键直连商务通道</h4>
-                    <p>点击页面下方按钮，通过内置客服或专属通道发送合作意向。</p>
+                    <p>点击按钮，通过内置客服或专属通道发送合作意向。</p>
                 </div>
             </div>
-            <div class="time-item">
-                <div class="time-num">02</div>
-                <div class="time-content">
+            <div class="step-row">
+                <div class="step-num">02</div>
+                <div class="step-info">
                     <h4>量身定制合作方案</h4>
-                    <p>根据您的渠道资源与受众画像，匹配专属展示位与扶持政策。</p>
+                    <p>根据您的资源与受众，匹配专属展示位与扶持政策。</p>
                 </div>
             </div>
-            <div class="time-item">
-                <div class="time-num">03</div>
-                <div class="time-content">
+            <div class="step-row">
+                <div class="step-num">03</div>
+                <div class="step-info">
                     <h4>极速部署与联调上线</h4>
-                    <p>后台可视化配置图标、链接与轮播图，分钟级完成全球发布。</p>
+                    <p>后台可视化配置图标、链接与轮播图，分钟级完成发布。</p>
                 </div>
             </div>
-            <div class="time-item">
-                <div class="time-num">04</div>
-                <div class="time-content">
+            <div class="step-row">
+                <div class="step-num">04</div>
+                <div class="step-info">
                     <h4>长效运营与数据赋能</h4>
-                    <p>专人跟进维护，7×24 小时客服兜底，持续迭代提升转化率。</p>
+                    <p>专人跟进维护，7×24 小时客服兜底，持续提升转化率。</p>
                 </div>
             </div>
         </div>
 
-        <!-- 终极 CTA -->
-        <div class="cta-box">
+        <!-- 底部 CTA -->
+        <div class="cta-card">
             <h3>下一个传奇，由你定义</h3>
             <p>
                 不要在犹豫中错失良机，不要在观望中消耗热情。<br>
-                加入 Nova 全球招商计划，与万千先行者一起，共享时代红利。
+                加入 Nova 全球招商计划，与先行者一起共享时代红利。
             </p>
             <div class="cta-tags">
                 <span class="cta-tag">✓ 零技术门槛</span>
                 <span class="cta-tag">✓ 极速审核通道</span>
                 <span class="cta-tag">✓ 专属客服对接</span>
             </div>
-            <button class="btn-gold" onclick="contactPartner()">立即对话招商经理 →</button>
+            <button class="btn-cta-white" onclick="contactPartner()">立即对话招商经理 →</button>
         </div>
 
     </div>
 
-    <!-- 底部导航（开奖高亮） -->
+    <!-- 底部导航 -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="location.href='partner.html'"><div class="nav-icon">🎁</div><span>开奖</span></div>
         <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🕹️</div><span>试玩</span></div>
@@ -571,7 +531,6 @@
     <script>
         let partnerTgLink = "";
 
-        // 自动读取后台配置的客服链接
         async function loadContactInfo() {
             try {
                 const res = await fetch('/api/data?t=' + new Date().getTime());
@@ -586,7 +545,6 @@
             if (partnerTgLink) {
                 window.open(partnerTgLink, '_blank');
             } else {
-                // 如果后台没配 TG 链接，直接跳回首页并提示用右下角在线客服
                 alert('请返回首页，点击右下角耳机图标联系在线客服');
             }
         }
