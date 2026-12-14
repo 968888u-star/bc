@@ -29,7 +29,7 @@
         .desktop-nav a:hover { color: #8C52FF; }
         .login-btn { background: #fff; border: 1px solid #EBEBEB; padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: bold; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; }
         
-        /* Banner 轮播区 */
+        /* Banner */
         .banner-container { margin: 20px 15px 15px; height: 180px; border-radius: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(74, 20, 140, 0.2); background: #1A0033; }
         .banner-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease-in-out; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1; }
         .banner-slide.active { opacity: 1; z-index: 2; }
@@ -80,7 +80,7 @@
         .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
         .nav-item.active::after { content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
 
-        /* 客服悬浮按钮 & 聊天窗口 */
+        /* 客服 */
         .fab { position: fixed; bottom: 100px; right: 20px; width: 55px; height: 55px; border-radius: 50%; background: #fff; border: 2px solid #F0F0F0; display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.15); z-index: 99; font-size: 24px; cursor: pointer; transition: transform 0.3s; }
         .fab:hover { transform: scale(1.1) rotate(10deg); }
         
@@ -99,7 +99,6 @@
         .chat-btn { background: #8C52FF; color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 18px; flex-shrink: 0; }
         .btn-img { background: #f0f0f0; color: #333; }
 
-        /* 响应式 */
         @media (min-width: 768px) {
             .app-container { padding-bottom: 20px; }
             .banner-container { height: 300px; margin: 30px 20px; }
@@ -178,18 +177,13 @@
         </div>
         <div class="chat-body" id="chatBody"></div>
         <div class="chat-footer">
-            <!-- 隐藏的文件选择器 -->
             <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageSelect()">
-            <!-- 图片上传按钮 -->
             <button class="chat-btn btn-img" onclick="document.getElementById('imageInput').click()">🖼️</button>
-            <!-- 文本输入框 -->
             <input type="text" class="chat-input" id="chatInput" placeholder="请输入您的问题..." onkeypress="if(event.key === 'Enter') sendMessage()">
-            <!-- 发送按钮 -->
             <button class="chat-btn" onclick="sendMessage()">➤</button>
         </div>
     </div>
 
-    <!-- 悬浮客服按钮 -->
     <div class="fab" onclick="toggleChat()">🎧</div>
 
     <div class="bottom-nav">
@@ -201,7 +195,6 @@
     </div>
 
     <script>
-        // ========== 页面基础交互 ==========
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', function() {
                 document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
@@ -209,7 +202,6 @@
             });
         });
 
-        // ========== 客服系统逻辑 ==========
         let sessionId = localStorage.getItem('nova_chat_session');
         if (!sessionId) {
             sessionId = 'user_' + Math.random().toString(36).substring(2, 10);
@@ -218,7 +210,7 @@
 
         let chatInterval;
         let isChatOpen = false;
-        let selectedImageBase64 = null; // 暂存待发送的图片
+        let selectedImageBase64 = null;
 
         function toggleChat() {
             const chatBox = document.getElementById('chatContainer');
@@ -226,7 +218,7 @@
             if (isChatOpen) {
                 chatBox.classList.add('active');
                 loadChatHistory();
-                chatInterval = setInterval(loadChatHistory, 3000); // 3秒轮询
+                chatInterval = setInterval(loadChatHistory, 3000); 
                 setTimeout(scrollToBottom, 100);
             } else {
                 chatBox.classList.remove('active');
@@ -234,39 +226,48 @@
             }
         }
 
-        // 处理用户选图 (限制 1MB)
+        // ⭐ 核心：选图后自动用 Canvas 压缩成 800px JPEG，兼容所有格式并防止超时
         function handleImageSelect() {
             const file = document.getElementById('imageInput').files[0];
             if (!file) return;
-            
-            if (file.size > 1024 * 1024) {
-                alert('图片不能超过 1MB，请压缩后再传');
-                document.getElementById('imageInput').value = '';
-                return;
-            }
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                selectedImageBase64 = e.target.result;
-                sendMessage(); // 选完图自动发送
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 800;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW) {
+                        h = Math.round(h * maxW / w);
+                        w = maxW;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    selectedImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                    sendMessage();
+                };
+                img.onerror = function() { alert('图片解析失败，请换一张图'); };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-            document.getElementById('imageInput').value = ''; // 清空以便下次选择
+            document.getElementById('imageInput').value = '';
         }
 
         async function loadChatHistory() {
             if (!isChatOpen) return;
             try {
-                // 加时间戳防止浏览器缓存
                 const res = await fetch(`/api/chat/history?sessionId=${sessionId}&t=${new Date().getTime()}`);
                 const data = await res.json();
                 renderChat(data);
-            } catch (e) { console.error('拉取聊天记录失败', e); }
+            } catch (e) { console.error('拉取失败', e); }
         }
 
         function renderChat(messages) {
             const body = document.getElementById('chatBody');
-            const currentHTML = body.innerHTML;
             let newHTML = '';
             
             if (messages.length === 0) {
@@ -275,21 +276,17 @@
                 messages.forEach(msg => {
                     const isUser = msg.role === 'user';
                     let content = '';
-                    
-                    // 如果包含图片，先渲染图片
                     if (msg.image) {
                         content += `<img src="${msg.image}" onclick="window.open('${msg.image}')">`;
                     }
-                    // 如果包含文本，渲染文本
                     if (msg.text) {
                         content += `<div>${msg.text}</div>`;
                     }
-
                     newHTML += `<div class="msg-bubble ${isUser ? 'msg-user' : 'msg-admin'}">${content}</div>`;
                 });
             }
 
-            if (currentHTML !== newHTML) {
+            if (body.innerHTML !== newHTML) {
                 body.innerHTML = newHTML;
                 scrollToBottom();
             }
@@ -303,37 +300,44 @@
         async function sendMessage() {
             const input = document.getElementById('chatInput');
             const text = input.value.trim();
-            // 既没有文字也没有图片，就不发
             if (!text && !selectedImageBase64) return;
 
             const body = document.getElementById('chatBody');
             if (body.innerHTML.includes('您好，请问有什么可以帮您？')) body.innerHTML = '';
             
-            // 前端本地先行渲染
+            // 暂存要发送的数据
+            const imgToSend = selectedImageBase64;
+            const txtToSend = text;
+            selectedImageBase64 = null;
+            input.value = '';
+
+            // 本地先行显示
             let content = '';
-            if (selectedImageBase64) content += `<img src="${selectedImageBase64}">`;
-            if (text) content += `<div>${text}</div>`;
+            if (imgToSend) content += `<img src="${imgToSend}">`;
+            if (txtToSend) content += `<div>${txtToSend}</div>`;
             body.innerHTML += `<div class="msg-bubble msg-user">${content}</div>`;
             scrollToBottom();
 
-            // 发送给后端 API
             try {
-                await fetch('/api/chat/send', {
+                const res = await fetch('/api/chat/send', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
                         sessionId, 
-                        text, 
-                        imageBase64: selectedImageBase64 
+                        text: txtToSend, 
+                        imageBase64: imgToSend 
                     })
                 });
-                input.value = '';
-                selectedImageBase64 = null;
-                loadChatHistory(); // 立刻拉取真实数据对齐
-            } catch (e) { alert('发送失败，请检查网络'); }
+                if (!res.ok) {
+                    alert('发送失败，可能是图片过大或后端未更新');
+                }
+                loadChatHistory();
+            } catch (e) { 
+                alert('发送失败，请检查网络'); 
+            }
         }
 
-        // ========== 首页数据加载逻辑 ==========
+        // 首页数据
         let currentBannerIndex = 0;
         let bannerInterval;
         let totalBanners = 0;
@@ -352,10 +356,8 @@
                 data.games.forEach(game => {
                     const card = document.createElement('div');
                     card.className = 'card';
-                    
                     let btnHtml = game.url ? `<a href="${game.url}" target="_blank" class="card-btn">点击进入</a>` : `<button class="card-btn" onclick="alert('管理员暂未配置链接')">暂未开放</button>`;
                     let logoHtml = game.imageUrl ? `<div class="game-logo" style="background:#fff;"><img src="${game.imageUrl}" onerror="this.parentNode.innerHTML='${game.icon}'"></div>` : `<div class="game-logo" style="background: linear-gradient(135deg, ${game.color}, #ffffff);">${game.icon}</div>`;
-
                     card.innerHTML = `<div class="tag-hot">🔥 热门</div>${logoHtml}<div class="card-title">${game.name}</div>${btnHtml}`;
                     grid.appendChild(card);
                 });
@@ -417,7 +419,6 @@
             }, 4000); 
         }
 
-        // 初始化执行
         fetchPortalData();
     </script>
 </body>
