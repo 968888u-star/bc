@@ -1,13 +1,12 @@
-、export async function onRequestPost(context) {
+export async function onRequestPost(context) {
     const { request, env } = context;
     
     try {
         const body = await request.json();
         const message = body.message;
 
-        // 校验是否为管理员回复
         if (message && message.chat.id.toString() === env.TG_ADMIN_ID && message.reply_to_message) {
-            // 获取原消息文本（可能文本在 caption 里）
+            // 兼容图片消息的 caption
             const originalText = message.reply_to_message.text || message.reply_to_message.caption || "";
             const match = originalText.match(/\[Session:([a-zA-Z0-9_-]+)\]/);
             
@@ -18,27 +17,18 @@
                 
                 const msgObj = { role: 'admin', time: Date.now() };
                 
-                // 判断管理员发的是图片还是文字
                 if (message.photo) {
-                    // 获取图片（取最大尺寸的图）
+                    // 取最大尺寸图片，存为代理接口地址（不暴露 Token）
                     const fileId = message.photo[message.photo.length - 1].file_id;
-                    // 调用 TG API 获取文件路径
-                    const resFile = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/getFile?file_id=${fileId}`);
-                    const fileData = await resFile.json();
-                    
-                    if (fileData.ok) {
-                        const filePath = fileData.result.file_path;
-                        // 拼接图片的临时访问 URL（有效期较长，前端可直接展示）
-                        msgObj.image = `https://api.telegram.org/file/bot${env.TG_BOT_TOKEN}/${filePath}`;
-                        if (message.caption) msgObj.text = message.caption; // 如果图片带文字
-                    }
+                    msgObj.image = `/api/chat/img?fileId=${encodeURIComponent(fileId)}`;
+                    if (message.caption) msgObj.text = message.caption;
                 } else if (message.text) {
                     msgObj.text = message.text;
                 }
 
-                // 如果有内容，存入数据库
                 if (msgObj.text || msgObj.image) {
                     chatData.push(msgObj);
+                    if (chatData.length > 50) chatData = chatData.slice(-50);
                     await env.PORTAL_KV.put(key, JSON.stringify(chatData));
                 }
             }
