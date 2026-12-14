@@ -92,12 +92,49 @@
         .msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.4; word-break: break-word; }
         .msg-user { align-self: flex-end; background: #8C52FF; color: #fff; border-bottom-right-radius: 2px; }
         .msg-admin { align-self: flex-start; background: #fff; color: #333; border: 1px solid #eee; border-bottom-left-radius: 2px; }
-        .msg-bubble img { max-width: 100%; border-radius: 8px; margin-bottom: 5px; display: block; cursor: pointer; }
+        .msg-bubble img { max-width: 100%; max-height: 200px; border-radius: 8px; margin-bottom: 5px; display: block; cursor: zoom-in; object-fit: cover; }
         
         .chat-footer { display: flex; padding: 10px; background: #fff; border-top: 1px solid #eee; gap: 8px; align-items: center; }
         .chat-input { flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 10px 15px; outline: none; font-size: 14px; height: 40px; }
         .chat-btn { background: #8C52FF; color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 18px; flex-shrink: 0; }
         .btn-img { background: #f0f0f0; color: #333; }
+
+        /* ⭐ 新增：全屏图片放大预览层（灯箱） */
+        .img-preview-mask {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+        .img-preview-mask.active { display: flex; }
+        .img-preview-mask img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            object-fit: contain;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            cursor: zoom-out;
+        }
+        .img-preview-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100000;
+            line-height: 1;
+        }
 
         @media (min-width: 768px) {
             .app-container { padding-bottom: 20px; }
@@ -186,6 +223,12 @@
 
     <div class="fab" onclick="toggleChat()">🎧</div>
 
+    <!-- ⭐ 图片全屏放大预览层 -->
+    <div class="img-preview-mask" id="imgPreviewMask" onclick="closeImagePreview()">
+        <div class="img-preview-close" onclick="closeImagePreview()">×</div>
+        <img id="imgPreviewImg" src="" onclick="event.stopPropagation()">
+    </div>
+
     <div class="bottom-nav">
         <div class="nav-item"><div class="nav-icon">🎁</div><span>开奖</span></div>
         <div class="nav-item"><div class="nav-icon">🕹️</div><span>试玩</span></div>
@@ -201,6 +244,17 @@
                 this.classList.add('active');
             });
         });
+
+        // ⭐ 放大预览逻辑
+        function openImagePreview(src) {
+            const mask = document.getElementById('imgPreviewMask');
+            const img = document.getElementById('imgPreviewImg');
+            img.src = src;
+            mask.classList.add('active');
+        }
+        function closeImagePreview() {
+            document.getElementById('imgPreviewMask').classList.remove('active');
+        }
 
         let sessionId = localStorage.getItem('nova_chat_session');
         if (!sessionId) {
@@ -226,7 +280,7 @@
             }
         }
 
-        // ⭐ 核心：选图后自动用 Canvas 压缩成 800px JPEG，兼容所有格式并防止超时
+        // 选图压缩
         function handleImageSelect() {
             const file = document.getElementById('imageInput').files[0];
             if (!file) return;
@@ -276,8 +330,9 @@
                 messages.forEach(msg => {
                     const isUser = msg.role === 'user';
                     let content = '';
+                    // ⭐ 改成弹窗放大，不再 window.open 触发下载
                     if (msg.image) {
-                        content += `<img src="${msg.image}" onclick="window.open('${msg.image}')">`;
+                        content += `<img src="${msg.image}" onclick="event.stopPropagation(); openImagePreview(this.src)">`;
                     }
                     if (msg.text) {
                         content += `<div>${msg.text}</div>`;
@@ -305,15 +360,13 @@
             const body = document.getElementById('chatBody');
             if (body.innerHTML.includes('您好，请问有什么可以帮您？')) body.innerHTML = '';
             
-            // 暂存要发送的数据
             const imgToSend = selectedImageBase64;
             const txtToSend = text;
             selectedImageBase64 = null;
             input.value = '';
 
-            // 本地先行显示
             let content = '';
-            if (imgToSend) content += `<img src="${imgToSend}">`;
+            if (imgToSend) content += `<img src="${imgToSend}" onclick="event.stopPropagation(); openImagePreview(this.src)">`;
             if (txtToSend) content += `<div>${txtToSend}</div>`;
             body.innerHTML += `<div class="msg-bubble msg-user">${content}</div>`;
             scrollToBottom();
