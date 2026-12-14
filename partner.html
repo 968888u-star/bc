@@ -14,9 +14,9 @@
             --primary-light: #EEEBFF;
             --border-light: rgba(15, 23, 42, 0.06);
             --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
-            --shadow-hover: 0 18px 36px -10px rgba(91, 75, 255, 0.18);
+            --shadow-hover: 0 14px 30px -10px rgba(91, 75, 255, 0.2);
             --radius-lg: 24px;
-            --radius-md: 18px;
+            --radius-md: 16px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -73,7 +73,7 @@
         }
         .back-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* 首屏 Hero */
+        /* 首屏 Hero（恢复原样，保留双按钮） */
         .hero {
             padding: 42px 20px 24px;
             text-align: center;
@@ -107,12 +107,12 @@
             margin: 0 auto 26px;
         }
         .hero-actions {
-            display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+            display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
         }
         .btn-primary {
             background: linear-gradient(135deg, #5B4BFF, #7C3AED);
             color: #fff; font-weight: 700;
-            padding: 12px 28px; border-radius: 30px;
+            padding: 13px 28px; border-radius: 30px;
             border: none; font-size: 15px; cursor: pointer;
             box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32);
             transition: transform 0.25s, box-shadow 0.25s;
@@ -122,8 +122,8 @@
         .btn-secondary {
             background: #FFFFFF;
             color: var(--text-main); font-weight: 600;
-            padding: 12px 24px; border-radius: 30px;
-            border: 1px solid rgba(15, 23, 42, 0.12);
+            padding: 13px 24px; border-radius: 30px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
             font-size: 15px; cursor: pointer;
             box-shadow: 0 2px 8px rgba(0,0,0,0.03);
             transition: 0.25s;
@@ -133,7 +133,7 @@
         /* 区块标题 */
         .section-header {
             text-align: center;
-            margin: 26px 20px 20px;
+            margin: 26px 20px 18px;
         }
         .section-en {
             font-size: 11px; color: var(--primary); letter-spacing: 2.5px;
@@ -143,175 +143,186 @@
             font-size: 22px; font-weight: 900; color: var(--text-main);
         }
 
-        /* 卡片网格 */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+        /* ================= 长方形横条小卡片列表 ================= */
+        .strip-list {
+            max-width: 760px;
+            margin: 0 auto;
             padding: 0 16px;
-            align-items: start;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        .project-card {
+        .strip-card {
             background: var(--bg-card);
             border: 1px solid var(--border-light);
             border-radius: var(--radius-md);
-            padding: 22px 12px 14px;
             box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
         }
-        .project-card:hover {
-            transform: translateY(-4px);
+        .strip-card:hover {
+            transform: translateY(-2px);
             box-shadow: var(--shadow-hover);
             border-color: rgba(91, 75, 255, 0.22);
         }
 
-        /* 顶部胶囊标签 */
-        .project-tag {
-            position: absolute;
-            top: 10px; left: 10px;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 10px 4px 10px 4px;
-            background: linear-gradient(90deg, #FF512F, #DD2476);
-            color: #fff;
-            box-shadow: 0 2px 6px rgba(221, 36, 118, 0.28);
-        }
-        .project-tag.blue {
-            background: linear-gradient(90deg, #2563EB, #38BDF8);
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
-        }
-        .project-tag.gold {
-            background: linear-gradient(90deg, #D97706, #F59E0B);
-            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.28);
+        /* 横条主内容区 */
+        .strip-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 14px 12px;
+            position: relative;
         }
 
-        /* 图标 */
-        .project-logo {
-            width: 60px; height: 60px;
+        /* 左侧图标 */
+        .strip-logo-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .strip-logo {
+            width: 54px; height: 54px;
             border-radius: 50%;
             display: flex; justify-content: center; align-items: center;
-            font-size: 27px;
-            margin-top: 6px;
-            margin-bottom: 10px;
-            border: 3px solid #fff;
-            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.1);
+            font-size: 25px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
             overflow: hidden;
         }
-        .project-logo img {
+        .strip-logo img {
             width: 100%; height: 100%; object-fit: cover;
         }
 
-        .project-name {
-            font-size: 15px;
+        /* 中间信息区 */
+        .strip-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .strip-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+        .strip-name {
+            font-size: 15.5px;
             font-weight: 800;
             color: var(--text-main);
-            margin-bottom: 6px;
+        }
+        .strip-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #FF512F, #DD2476);
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(221, 36, 118, 0.25);
+        }
+        .strip-tag.blue {
+            background: linear-gradient(90deg, #2563EB, #38BDF8);
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+        }
+        .strip-tag.gold {
+            background: linear-gradient(90deg, #D97706, #F59E0B);
+            box-shadow: 0 2px 5px rgba(217, 119, 6, 0.25);
         }
 
-        /* 利润政策胶囊 */
-        .project-policy-pill {
-            font-size: 11px;
+        .strip-policy {
+            display: inline-block;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--primary);
             background: var(--primary-light);
             padding: 3px 10px;
             border-radius: 12px;
-            margin-bottom: 12px;
+            margin-bottom: 3px;
+        }
+        .strip-desc {
+            font-size: 12px;
+            color: var(--text-sub);
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* 立即注册按钮 */
-        .project-btn {
-            width: 100%;
-            padding: 9px 4px;
-            border-radius: 22px;
-            border: none;
+        /* 右侧注册按钮 */
+        .strip-action {
+            flex-shrink: 0;
+        }
+        .strip-btn {
+            display: inline-block;
+            padding: 9px 14px;
+            border-radius: 20px;
             background: linear-gradient(180deg, #A857FF, #6C18D9);
             color: #fff;
             font-size: 12.5px;
             font-weight: 800;
             text-decoration: none;
-            display: block;
-            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.26);
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28);
             transition: filter 0.2s, transform 0.2s;
         }
-        .project-btn:hover { filter: brightness(1.08); }
-        .project-btn:active { transform: scale(0.97); }
+        .strip-btn:hover { filter: brightness(1.08); }
+        .strip-btn:active { transform: scale(0.96); }
 
-        /* 折叠说明按钮 */
-        .toggle-detail-btn {
-            margin-top: 10px;
+        /* 横条底部折叠控制条 */
+        .strip-toggle-bar {
             width: 100%;
             background: #F8FAFC;
-            border: 1px solid rgba(15, 23, 42, 0.06);
+            border: none;
+            border-top: 1px solid rgba(15, 23, 42, 0.05);
+            padding: 7px 14px;
             color: var(--text-sub);
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
-            padding: 6px 8px;
-            border-radius: 10px;
             cursor: pointer;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            gap: 4px;
-            transition: 0.2s;
+            transition: background 0.2s, color 0.2s;
         }
-        .toggle-detail-btn:hover {
+        .strip-toggle-bar:hover {
             background: var(--primary-light);
             color: var(--primary);
         }
         .toggle-arrow {
             display: inline-block;
             transition: transform 0.25s;
-            font-size: 10px;
+            font-size: 11px;
         }
-        .project-card.expanded .toggle-arrow {
+        .strip-card.expanded .toggle-arrow {
             transform: rotate(180deg);
         }
 
-        /* 折叠内容区 */
-        .project-details {
-            width: 100%;
+        /* 折叠说明内容 */
+        .strip-details {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.35s ease, margin-top 0.35s ease, opacity 0.3s ease;
+            transition: max-height 0.35s ease, opacity 0.3s ease;
             opacity: 0;
-            text-align: left;
+            background: #FFFFFF;
         }
-        .project-card.expanded .project-details {
-            max-height: 260px;
-            margin-top: 10px;
+        .strip-card.expanded .strip-details {
+            max-height: 240px;
             opacity: 1;
         }
         .detail-inner {
-            background: #F8FAFC;
-            border: 1px solid rgba(91, 75, 255, 0.12);
-            border-radius: 12px;
-            padding: 10px;
-            font-size: 11.5px;
-            line-height: 1.55;
+            padding: 12px 14px 14px;
+            font-size: 12.5px;
+            line-height: 1.6;
             color: var(--text-sub);
+            border-top: 1px dashed rgba(15, 23, 42, 0.08);
         }
-        .detail-inner p {
-            margin-bottom: 4px;
-        }
-        .detail-inner p:last-child {
-            margin-bottom: 0;
-        }
-        .detail-inner b {
-            color: var(--text-main);
-        }
+        .detail-inner p { margin-bottom: 4px; }
+        .detail-inner p:last-child { margin-bottom: 0; }
+        .detail-inner b { color: var(--text-main); }
 
         /* 底部商务咨询 */
         .bottom-cta {
-            margin: 30px 16px 10px;
+            max-width: 760px;
+            margin: 28px auto 10px;
             padding: 24px 20px;
             border-radius: var(--radius-lg);
             background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 60%, #2563EB 100%);
@@ -357,24 +368,14 @@
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .hero { padding: 64px 40px 34px; }
-            .hero-title { font-size: 48px; }
-            .hero-sub { font-size: 17px; }
+            .hero { padding: 60px 40px 32px; }
+            .hero-title { font-size: 46px; }
+            .hero-sub { font-size: 16px; }
 
-            .project-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 18px;
-                padding: 0 40px;
-            }
-            .project-card { padding: 24px 16px 16px; }
-            .project-btn { font-size: 13.5px; }
-            .bottom-cta { margin-left: 40px; margin-right: 40px; }
-        }
-        @media (min-width: 1024px) {
-            .project-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 20px;
-            }
+            .strip-main { padding: 16px 18px 14px; gap: 16px; }
+            .strip-logo { width: 60px; height: 60px; font-size: 28px; }
+            .strip-name { font-size: 17px; }
+            .strip-btn { padding: 10px 20px; font-size: 13.5px; }
         }
     </style>
 </head>
@@ -397,7 +398,7 @@
 
     <div class="app-container">
 
-        <!-- 首屏 Hero -->
+        <!-- 首屏 Hero（标注区域恢复原样） -->
         <div class="hero">
             <div class="hero-badge">✦ GLOBAL PARTNER PROGRAM ✦</div>
             <h1 class="hero-title">顺势而为，与远见者同行<br><span>共创数字娱乐新纪元</span></h1>
@@ -411,13 +412,14 @@
             </div>
         </div>
 
-        <!-- 项目卡片展示区 -->
+        <!-- 项目列表标题 -->
         <div class="section-header">
             <div class="section-en">HOT PROJECTS</div>
             <div class="section-title">精选项目平台 · 专属注册通道</div>
         </div>
 
-        <div class="project-grid" id="projectGrid"></div>
+        <!-- 长方形横条小卡片列表 -->
+        <div class="strip-list" id="projectGrid"></div>
 
         <!-- 底部商务咨询 -->
         <div class="bottom-cta">
@@ -440,13 +442,13 @@
     <script>
         let partnerTgLink = "";
 
-        // 默认精选项目数据（含折叠说明文字，可自行修改 url 与说明）
         const defaultProjects = [
             {
                 name: "NG娱乐",
                 icon: "🎮",
                 color: "#FFDF73",
                 policy: "返点 55% · 日结",
+                desc: "旗舰主推 · 首存复存全线加码",
                 tag: "🔥 旗舰主推",
                 tagClass: "",
                 url: "https://example.com/register-ng",
@@ -461,6 +463,7 @@
                 icon: "👑",
                 color: "#C5A3FF",
                 policy: "返点 52% · 秒到",
+                desc: "高额扶持 · 专属通道秒响应",
                 tag: "💎 高额扶持",
                 tagClass: "gold",
                 url: "https://example.com/register-df",
@@ -475,6 +478,7 @@
                 icon: "🌐",
                 color: "#89F7FE",
                 policy: "返点 50% · 无限代",
+                desc: "稳定老牌 · 多级团队裂变分红",
                 tag: "⚡ 稳定老牌",
                 tagClass: "blue",
                 url: "https://example.com/register-yh",
@@ -489,6 +493,7 @@
                 icon: "⚔️",
                 color: "#E2E8F0",
                 policy: "返点 50% · 日结",
+                desc: "热门推荐 · 极速响应高转化",
                 tag: "🔥 热门推荐",
                 tagClass: "",
                 url: "https://example.com/register-ql",
@@ -503,6 +508,7 @@
                 icon: "🛡️",
                 color: "#A8EDEA",
                 policy: "返点 48% · 阶梯奖",
+                desc: "团队分红 · 管道收益持续增长",
                 tag: "🌱 团队分红",
                 tagClass: "blue",
                 url: "https://example.com/register-hf",
@@ -517,6 +523,7 @@
                 icon: "🎲",
                 color: "#FDE68A",
                 policy: "返点 48% · 极速提",
+                desc: "新客红利 · 专属通道秒级到账",
                 tag: "💎 新客红利",
                 tagClass: "gold",
                 url: "https://example.com/register-zh",
@@ -531,6 +538,7 @@
                 icon: "🚀",
                 color: "#FBCFE8",
                 policy: "内排 55% · 流量扶持",
+                desc: "内排专享 · 首页曝光优先扶持",
                 tag: "🔥 内排专享",
                 tagClass: "",
                 url: "https://example.com/register-ly",
@@ -545,6 +553,7 @@
                 icon: "🏆",
                 color: "#C7D2FE",
                 policy: "VIP 定制 · 1对1服务",
+                desc: "独立品牌包装 · 大客户专属政策",
                 tag: "👑 VIP通道",
                 tagClass: "gold",
                 url: "https://example.com/register-vip",
@@ -556,37 +565,46 @@
             }
         ];
 
-        let currentProjects = [];
-
         function renderProjects(projects) {
-            currentProjects = projects;
             const grid = document.getElementById('projectGrid');
             grid.innerHTML = '';
 
             projects.forEach((item, index) => {
                 const card = document.createElement('div');
-                card.className = 'project-card';
-                card.id = `project-card-${index}`;
+                card.className = 'strip-card';
+                card.id = `strip-card-${index}`;
 
                 const logoHtml = item.imageUrl
-                    ? `<div class="project-logo" style="background:#fff;"><img src="${item.imageUrl}" alt="${item.name}"></div>`
-                    : `<div class="project-logo" style="background: linear-gradient(135deg, ${item.color}, #ffffff);">${item.icon || '🎮'}</div>`;
+                    ? `<div class="strip-logo" style="background:#fff;"><img src="${item.imageUrl}" alt="${item.name}"></div>`
+                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color}, #ffffff);">${item.icon || '🎮'}</div>`;
 
                 const finalUrl = item.url || 'javascript:void(0)';
                 const detailsHtml = (item.details || []).map(line => `<p>${line}</p>`).join('');
 
                 card.innerHTML = `
-                    <div class="project-tag ${item.tagClass || ''}">${item.tag || '热门'}</div>
-                    ${logoHtml}
-                    <div class="project-name">${item.name}</div>
-                    <div class="project-policy-pill">${item.policy}</div>
-                    <a href="${finalUrl}" target="_blank" class="project-btn">立即注册 / 获取链接</a>
+                    <div class="strip-main">
+                        <div class="strip-logo-wrap">
+                            ${logoHtml}
+                        </div>
+                        <div class="strip-info">
+                            <div class="strip-title-row">
+                                <span class="strip-name">${item.name}</span>
+                                <span class="strip-tag ${item.tagClass || ''}">${item.tag || '热门'}</span>
+                            </div>
+                            <div class="strip-policy">${item.policy}</div>
+                            <div class="strip-desc">${item.desc || ''}</div>
+                        </div>
+                        <div class="strip-action">
+                            <a href="${finalUrl}" target="_blank" class="strip-btn">立即注册 →</a>
+                        </div>
+                    </div>
 
-                    <button class="toggle-detail-btn" onclick="toggleDetails(${index}, this)">
-                        <span>政策说明</span>
+                    <button class="strip-toggle-bar" onclick="toggleDetails(${index}, this)">
+                        <span class="toggle-label">展开政策说明</span>
                         <span class="toggle-arrow">▾</span>
                     </button>
-                    <div class="project-details">
+
+                    <div class="strip-details">
                         <div class="detail-inner">${detailsHtml}</div>
                     </div>
                 `;
@@ -594,16 +612,17 @@
             });
         }
 
-        // 折叠/展开说明
         function toggleDetails(index, btn) {
-            const card = document.getElementById(`project-card-${index}`);
+            const card = document.getElementById(`strip-card-${index}`);
             if (!card) return;
             const isExpanded = card.classList.contains('expanded');
             card.classList.toggle('expanded', !isExpanded);
-            btn.querySelector('span:first-child').innerText = isExpanded ? '政策说明' : '收起说明';
+            const label = btn.querySelector('.toggle-label');
+            if (label) {
+                label.innerText = isExpanded ? '展开政策说明' : '收起政策说明';
+            }
         }
 
-        // 读取后台配置并自动同步链接
         async function loadContactInfo() {
             try {
                 const res = await fetch('/api/data?t=' + new Date().getTime());
