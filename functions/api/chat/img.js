@@ -1,0 +1,24 @@
+export async function onRequestGet(context) {
+    const { request, env } = context;
+    const url = new URL(request.url);
+    const fileId = url.searchParams.get('fileId');
+    
+    if (!fileId) return new Response('Missing fileId', { status: 400 });
+
+    try {
+        const r1 = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/getFile?file_id=${encodeURIComponent(fileId)}`);
+        const d1 = await r1.json();
+        if (!d1.ok || !d1.result || !d1.result.file_path) {
+            return new Response('File not found', { status: 404 });
+        }
+        
+        const r2 = await fetch(`https://api.telegram.org/file/bot${env.TG_BOT_TOKEN}/${d1.result.file_path}`);
+        if (!r2.ok) return new Response('Fetch failed', { status: 502 });
+
+        const headers = new Headers(r2.headers);
+        headers.set('Cache-Control', 'public, max-age=86400');
+        return new Response(r2.body, { status: 200, headers });
+    } catch (e) {
+        return new Response('Error', { status: 500 });
+    }
+}
