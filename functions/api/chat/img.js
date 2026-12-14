@@ -12,11 +12,23 @@ export async function onRequestGet(context) {
             return new Response('File not found', { status: 404 });
         }
         
-        const r2 = await fetch(`https://api.telegram.org/file/bot${env.TG_BOT_TOKEN}/${d1.result.file_path}`);
+        const filePath = d1.result.file_path;
+        const r2 = await fetch(`https://api.telegram.org/file/bot${env.TG_BOT_TOKEN}/${filePath}`);
         if (!r2.ok) return new Response('Fetch failed', { status: 502 });
 
-        const headers = new Headers(r2.headers);
+        // 根据后缀判断 MIME 类型
+        const ext = filePath.split('.').pop().toLowerCase();
+        let mime = 'image/jpeg';
+        if (ext === 'png') mime = 'image/png';
+        else if (ext === 'gif') mime = 'image/gif';
+        else if (ext === 'webp') mime = 'image/webp';
+
+        const headers = new Headers();
+        headers.set('Content-Type', mime);
+        // ⭐ 核心：强制浏览器在线显示，绝不触发下载
+        headers.set('Content-Disposition', 'inline');
         headers.set('Cache-Control', 'public, max-age=86400');
+
         return new Response(r2.body, { status: 200, headers });
     } catch (e) {
         return new Response('Error', { status: 500 });
