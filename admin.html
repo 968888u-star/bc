@@ -14,31 +14,34 @@
         .login-box input:focus { border-color: #8C52FF; }
         .login-box button { width: 100%; padding: 12px; background: #8C52FF; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
         
-        #mainContent { display: none; max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
+        #mainContent { display: none; max-width: 860px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
         h1 { font-size: 20px; margin-top: 0; color: #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
         .logout-btn { font-size: 14px; background: #FF3B30; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
-        h2 { font-size: 18px; margin: 25px 0 15px; color: #555; border-left: 4px solid #8C52FF; padding-left: 10px; }
+        h2 { font-size: 18px; margin: 26px 0 14px; color: #555; border-left: 4px solid #8C52FF; padding-left: 10px; }
         
-        .form-group { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        label { font-weight: bold; width: 80px; font-size: 14px; flex-shrink: 0; }
-        input[type="text"], select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; }
-        input[type="text"]:focus, select:focus { border-color: #8C52FF; }
+        .form-group { margin-bottom: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        label { font-weight: bold; width: 90px; font-size: 14px; flex-shrink: 0; }
+        input[type="text"], select, textarea { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; font-family: inherit; font-size: 14px; }
+        input[type="text"]:focus, select:focus, textarea:focus { border-color: #8C52FF; }
         
-        button.save-btn { background: #8C52FF; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+        button.save-btn { background: #8C52FF; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
         button.save-btn:hover { background: #6C18D9; }
+        button.cancel-btn { background: #E2E8F0; color: #333; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; display: none; }
         button.delete { background: #FF3B30; padding: 5px 10px; font-size: 12px; border:none; border-radius: 5px; color:#fff; cursor:pointer;}
+        button.edit { background: #0EA5E9; padding: 5px 10px; font-size: 12px; border:none; border-radius: 5px; color:#fff; cursor:pointer; margin-right: 6px; }
         
-        .item-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
-        .item-box { background: #f9f9f9; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #eee; }
-        .item-top { display: flex; justify-content: space-between; align-items: center; }
+        .item-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+        .item-box { background: #f9f9f9; padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #eee; }
+        .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .item-meta { font-size: 12px; color: #666; word-break: break-all; }
         
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
 
         @media (max-width: 600px) {
-            .form-group { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .form-group { flex-direction: column; align-items: flex-start; gap: 6px; }
             label { width: 100%; }
-            input[type="text"], select { width: 100%; min-width: 100%; }
-            .color-row { display: flex; width: 100%; align-items: center; gap: 10px; }
+            input[type="text"], select, textarea { width: 100%; min-width: 100%; }
         }
     </style>
 </head>
@@ -55,7 +58,68 @@
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
-        <!-- Banner 轮播管理 -->
+        <!-- 1. 招商页卡片管理 -->
+        <h2>招商页横条卡片管理（开奖页）</h2>
+        <input type="hidden" id="editPartnerIndex" value="-1">
+
+        <div class="form-group">
+            <label>项目名称</label>
+            <input type="text" id="partnerName" placeholder="如：NG娱乐">
+        </div>
+        <div class="form-group">
+            <label>图标 Emoji</label>
+            <input type="text" id="partnerIcon" placeholder="如：🎮">
+            <label style="width:auto; margin-left:8px;">背景色</label>
+            <input type="color" id="partnerColor" value="#FFDF73" style="width:46px; height:38px; padding:0; border:none; flex:none;">
+        </div>
+        <div class="form-group">
+            <label>自定义图标图</label>
+            <input type="text" id="partnerImageUrl" placeholder="图片URL (选填，填了优先用图片)">
+        </div>
+        <div class="form-group">
+            <label>顶部标签</label>
+            <input type="text" id="partnerTag" placeholder="如：🔥 旗舰主推">
+            <select id="partnerTagClass" style="max-width: 140px;">
+                <option value="">红色默认</option>
+                <option value="gold">金色高额</option>
+                <option value="blue">蓝色稳定</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>政策胶囊</label>
+            <input type="text" id="partnerPolicy" placeholder="如：返点 55% · 日结">
+        </div>
+        <div class="form-group">
+            <label>简介描述</label>
+            <input type="text" id="partnerDesc" placeholder="如：旗舰主推 · 首存复存全线加码">
+        </div>
+        <div class="form-group">
+            <label>注册链接</label>
+            <input type="text" id="partnerUrl" placeholder="点击立即注册自动跳转的 URL (如 https://...)">
+        </div>
+        <div class="form-group">
+            <label>折叠说明</label>
+            <textarea id="partnerDetails" rows="3" placeholder="每行一条说明，用于点击“展开政策说明”时展示"></textarea>
+        </div>
+        <div class="btn-row">
+            <button class="save-btn" id="partnerSaveBtn" onclick="savePartnerCard()">添加卡片</button>
+            <button class="cancel-btn" id="partnerCancelBtn" onclick="cancelEditPartner()">取消编辑</button>
+        </div>
+        <div class="item-list" id="partnerList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+
+        <!-- 2. 客服设置 -->
+        <h2>在线客服设置</h2>
+        <div class="form-group">
+            <label>TG 链接</label>
+            <input type="text" id="tgLinkInput" placeholder="如：https://t.me/yourusername">
+        </div>
+        <button class="save-btn" onclick="saveAllData()">保存客服配置</button>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+
+        <!-- 3. Banner 轮播管理 -->
         <h2>首页 Banner 管理</h2>
         <div class="form-group">
             <label>类型</label>
@@ -88,9 +152,9 @@
         <button class="save-btn" onclick="addBanner()">添加 Banner</button>
         <div class="item-list" id="bannerList"></div>
 
-        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 30px 0;">
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 公告管理 -->
+        <!-- 4. 公告管理 -->
         <h2>首页跑马灯公告</h2>
         <div class="form-group">
             <label>公告内容</label>
@@ -98,10 +162,10 @@
         </div>
         <button class="save-btn" onclick="saveAllData()">保存公告</button>
 
-        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 30px 0;">
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 游戏管理 -->
-        <h2>添加新游戏</h2>
+        <!-- 5. 首页游戏管理 -->
+        <h2>首页添加新游戏</h2>
         <div class="form-group">
             <label>游戏名称</label>
             <input type="text" id="gameName" placeholder="如：星海纪元">
@@ -110,9 +174,9 @@
             <label>图标 (Emoji)</label>
             <input type="text" id="gameIcon" placeholder="如：🚀">
         </div>
-        <div class="form-group color-row">
+        <div class="form-group">
             <label>背景色</label>
-            <input type="color" id="gameColor" value="#89F7FE" style="width: 50px; height: 40px; padding: 0; border: none;">
+            <input type="color" id="gameColor" value="#89F7FE" style="width:46px; height:38px; padding:0; border:none; flex:none;">
         </div>
         <div class="form-group">
             <label>图片外链</label>
@@ -124,14 +188,14 @@
         </div>
         <button class="save-btn" onclick="addGame()">添加游戏</button>
 
-        <h2>当前游戏列表</h2>
+        <h2>首页当前游戏列表</h2>
         <div class="item-list" id="gameList"></div>
     </div>
     
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", banners: [], games: [] };
+        let currentData = { notice: "", tgLink: "", banners: [], games: [], partners: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -160,15 +224,122 @@
 
         async function loadData() {
             try {
-                const res = await fetch('/api/data');
+                const res = await fetch('/api/data?t=' + new Date().getTime());
                 currentData = await res.json();
                 if (!currentData.banners) currentData.banners = [];
                 if (!currentData.games) currentData.games = [];
+                if (!currentData.partners) currentData.partners = [];
+                if (!currentData.tgLink) currentData.tgLink = "";
                 
                 document.getElementById('noticeInput').value = currentData.notice || "";
+                document.getElementById('tgLinkInput').value = currentData.tgLink || "";
+                renderPartners();
                 renderBanners();
                 renderGames();
             } catch(e) { alert('获取数据失败'); }
+        }
+
+        function renderPartners() {
+            const list = document.getElementById('partnerList');
+            list.innerHTML = '';
+            if (currentData.partners.length === 0) {
+                list.innerHTML = '<div class="item-meta">暂无招商卡片，请在上方添加。</div>';
+                return;
+            }
+            currentData.partners.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-box';
+                div.innerHTML = `
+                    <div class="item-top">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="font-size:20px;">${item.icon || '🎮'}</span>
+                            <b>${item.name}</b>
+                            <span style="font-size:11px; color:#8C52FF;">[${item.policy || ''}]</span>
+                        </div>
+                        <div>
+                            <button class="edit" onclick="editPartnerCard(${index})">编辑</button>
+                            <button class="delete" onclick="deletePartnerCard(${index})">删除</button>
+                        </div>
+                    </div>
+                    <div class="item-meta">注册链接：${item.url || '未配置'}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function savePartnerCard() {
+            const editIndex = parseInt(document.getElementById('editPartnerIndex').value);
+            const name = document.getElementById('partnerName').value.trim();
+            const icon = document.getElementById('partnerIcon').value.trim() || '🎮';
+            const color = document.getElementById('partnerColor').value;
+            const imageUrl = document.getElementById('partnerImageUrl').value.trim();
+            const tag = document.getElementById('partnerTag').value.trim();
+            const tagClass = document.getElementById('partnerTagClass').value;
+            const policy = document.getElementById('partnerPolicy').value.trim();
+            const desc = document.getElementById('partnerDesc').value.trim();
+            const url = document.getElementById('partnerUrl').value.trim();
+            const details = document.getElementById('partnerDetails').value.trim();
+
+            if (!name) return alert('请输入项目名称');
+
+            const cardObj = {
+                id: editIndex >= 0 ? currentData.partners[editIndex].id : Date.now(),
+                name, icon, color, imageUrl, tag, tagClass, policy, desc, url, details
+            };
+
+            if (editIndex >= 0) {
+                currentData.partners[editIndex] = cardObj;
+            } else {
+                currentData.partners.push(cardObj);
+            }
+
+            cancelEditPartner();
+            renderPartners();
+            saveAllData();
+        }
+
+        function editPartnerCard(index) {
+            const item = currentData.partners[index];
+            if (!item) return;
+            document.getElementById('editPartnerIndex').value = index;
+            document.getElementById('partnerName').value = item.name || '';
+            document.getElementById('partnerIcon').value = item.icon || '🎮';
+            document.getElementById('partnerColor').value = item.color || '#FFDF73';
+            document.getElementById('partnerImageUrl').value = item.imageUrl || '';
+            document.getElementById('partnerTag').value = item.tag || '';
+            document.getElementById('partnerTagClass').value = item.tagClass || '';
+            document.getElementById('partnerPolicy').value = item.policy || '';
+            document.getElementById('partnerDesc').value = item.desc || '';
+            document.getElementById('partnerUrl').value = item.url || '';
+            document.getElementById('partnerDetails').value = item.details || '';
+
+            document.getElementById('partnerSaveBtn').innerText = '保存修改';
+            document.getElementById('partnerCancelBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditPartner() {
+            document.getElementById('editPartnerIndex').value = '-1';
+            document.getElementById('partnerName').value = '';
+            document.getElementById('partnerIcon').value = '';
+            document.getElementById('partnerColor').value = '#FFDF73';
+            document.getElementById('partnerImageUrl').value = '';
+            document.getElementById('partnerTag').value = '';
+            document.getElementById('partnerTagClass').value = '';
+            document.getElementById('partnerPolicy').value = '';
+            document.getElementById('partnerDesc').value = '';
+            document.getElementById('partnerUrl').value = '';
+            document.getElementById('partnerDetails').value = '';
+
+            document.getElementById('partnerSaveBtn').innerText = '添加卡片';
+            document.getElementById('partnerCancelBtn').style.display = 'none';
+        }
+
+        function deletePartnerCard(index) {
+            if (!confirm('确定要删除这张招商卡片吗？')) return;
+            currentData.partners.splice(index, 1);
+            renderPartners();
+            saveAllData();
         }
 
         function renderBanners() {
@@ -262,6 +433,7 @@
 
         async function saveAllData() {
             currentData.notice = document.getElementById('noticeInput').value;
+            currentData.tgLink = document.getElementById('tgLinkInput').value;
             try {
                 const res = await fetch('/api/data', {
                     method: 'POST',
