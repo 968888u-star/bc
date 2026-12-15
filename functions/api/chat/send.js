@@ -16,7 +16,6 @@ export async function onRequestPost(context) {
     if (imageBase64) msgObj.image = imageBase64;
 
     chatData.push(msgObj);
-    // 只保留最近 50 条，防止 KV 体积超限
     if (chatData.length > 50) chatData = chatData.slice(-50);
     await env.PORTAL_KV.put(key, JSON.stringify(chatData));
 
@@ -28,15 +27,12 @@ export async function onRequestPost(context) {
             const binaryString = atob(base64Data);
             const len = binaryString.length;
             const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
+            for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);
             const blob = new Blob([bytes], { type: 'image/jpeg' });
             const formData = new FormData();
             formData.append('chat_id', env.TG_ADMIN_ID);
             formData.append('photo', blob, 'image.jpg');
             formData.append('caption', `📩 收到图片消息\n[Session:${sessionId}]\n${text ? '附言：' + text : ''}\n👉 请长按【回复】本条消息即可作答。`);
-            
             await fetch(`${tgUrl}/sendPhoto`, { method: 'POST', body: formData });
         } catch (e) {
             console.error("TG 图片发送失败:", e);
