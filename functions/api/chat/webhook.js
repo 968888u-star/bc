@@ -6,7 +6,6 @@ export async function onRequestPost(context) {
         const message = body.message;
 
         if (message && message.chat.id.toString() === env.TG_ADMIN_ID && message.reply_to_message) {
-            // 兼容图片消息的 caption
             const originalText = message.reply_to_message.text || message.reply_to_message.caption || "";
             const match = originalText.match(/\[Session:([a-zA-Z0-9_-]+)\]/);
             
@@ -18,7 +17,6 @@ export async function onRequestPost(context) {
                 const msgObj = { role: 'admin', time: Date.now() };
                 
                 if (message.photo) {
-                    // 取最大尺寸图片，存为代理接口地址（不暴露 Token）
                     const fileId = message.photo[message.photo.length - 1].file_id;
                     msgObj.image = `/api/chat/img?fileId=${encodeURIComponent(fileId)}`;
                     if (message.caption) msgObj.text = message.caption;
