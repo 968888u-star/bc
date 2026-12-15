@@ -6,7 +6,6 @@
     <title>Nova 全球招商合作中心</title>
     <style>
         :root {
-            --bg-page: #F6F8FC;
             --bg-card: #FFFFFF;
             --text-main: #0F172A;
             --text-sub: #64748B;
@@ -18,9 +17,7 @@
             --radius-lg: 24px;
             --radius-md: 16px;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
             background: linear-gradient(180deg, #EAF0FF 0%, #F6F8FC 30%, #F6F8FC 100%);
@@ -28,14 +25,7 @@
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
-
-        .app-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-bottom: 120px;
-            position: relative;
-        }
+        .app-container { width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: 120px; position: relative; }
 
         /* 顶部导航 */
         .header {
@@ -47,328 +37,74 @@
             border-bottom: 1px solid var(--border-light);
             position: sticky; top: 0; z-index: 100;
         }
-        .logo-group {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 18px; font-weight: 900; color: var(--text-main); font-style: italic;
-            cursor: pointer;
-        }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, #1E293B, #0F172A);
-            border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            color: #F5D78E; font-size: 14px; font-weight: 900;
-        }
+        .logo-group { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: var(--text-main); font-style: italic; cursor: pointer; }
+        .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #1E293B, #0F172A); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #F5D78E; font-size: 14px; font-weight: 900; }
         .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
-        
-        .back-btn {
-            background: #FFFFFF;
-            border: 1px solid rgba(15, 23, 42, 0.12);
-            color: var(--text-main);
-            padding: 8px 16px; border-radius: 20px;
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-            transition: 0.25s;
-        }
-        .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: 0.25s; }
 
-        /* 首屏 Hero（保留双按钮左右并排） */
-        .hero {
-            padding: 42px 20px 24px;
-            text-align: center;
-        }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 6px 16px; border-radius: 30px;
-            background: var(--primary-light);
-            color: var(--primary);
-            font-size: 12px; font-weight: 700; letter-spacing: 1px;
-            margin-bottom: 18px;
-        }
-        .hero-title {
-            font-size: 34px;
-            font-weight: 900;
-            line-height: 1.25;
-            color: var(--text-main);
-            margin-bottom: 14px;
-            letter-spacing: -0.5px;
-        }
-        .hero-title span {
-            background: linear-gradient(90deg, #5B4BFF, #9B6BFF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero-sub {
-            font-size: 15px;
-            color: var(--text-sub);
-            line-height: 1.75;
-            max-width: 640px;
-            margin: 0 auto 26px;
-        }
-        .hero-actions {
-            display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
-            color: #fff; font-weight: 700;
-            padding: 13px 28px; border-radius: 30px;
-            border: none; font-size: 15px; cursor: pointer;
-            box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32);
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(91, 75, 255, 0.42); }
-
-        .btn-secondary {
-            background: #FFFFFF;
-            color: var(--text-main); font-weight: 600;
-            padding: 13px 24px; border-radius: 30px;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            font-size: 15px; cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            transition: 0.25s;
-        }
-        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+        /* 首屏 Hero */
+        .hero { padding: 42px 20px 24px; text-align: center; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 30px; background: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 18px; }
+        .hero-title { font-size: 34px; font-weight: 900; line-height: 1.25; color: var(--text-main); margin-bottom: 14px; letter-spacing: -0.5px; }
+        .hero-title span { background: linear-gradient(90deg, #5B4BFF, #9B6BFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-sub { font-size: 15px; color: var(--text-sub); line-height: 1.75; max-width: 640px; margin: 0 auto 26px; }
+        .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .btn-primary { background: linear-gradient(135deg, #5B4BFF, #7C3AED); color: #fff; font-weight: 700; padding: 13px 28px; border-radius: 30px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32); }
+        .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
 
         /* 区块标题 */
-        .section-header {
-            text-align: center;
-            margin: 26px 20px 18px;
-        }
-        .section-en {
-            font-size: 11px; color: var(--primary); letter-spacing: 2.5px;
-            text-transform: uppercase; margin-bottom: 5px; font-weight: 800;
-        }
-        .section-title {
-            font-size: 22px; font-weight: 900; color: var(--text-main);
-        }
+        .section-header { text-align: center; margin: 26px 20px 18px; }
+        .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
+        .section-title { font-size: 22px; font-weight: 900; color: var(--text-main); }
 
-        /* 长方形横条小卡片列表 */
-        .strip-list {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 0 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .strip-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-        }
-        .strip-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-            border-color: rgba(91, 75, 255, 0.22);
-        }
-
-        .strip-main {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 14px 12px;
-            position: relative;
-        }
-
-        .strip-logo-wrap {
-            position: relative;
-            flex-shrink: 0;
-        }
-        .strip-logo {
-            width: 54px; height: 54px;
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 25px;
-            border: 2px solid #fff;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
-            overflow: hidden;
-        }
-        .strip-logo img {
-            width: 100%; height: 100%; object-fit: cover;
-        }
-
-        .strip-info {
-            flex: 1;
-            min-width: 0;
-        }
-        .strip-title-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 5px;
-            flex-wrap: wrap;
-        }
-        .strip-name {
-            font-size: 15.5px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-        .strip-tag {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 8px;
-            background: linear-gradient(90deg, #FF512F, #DD2476);
-            color: #fff;
-            box-shadow: 0 2px 5px rgba(221, 36, 118, 0.25);
-        }
-        .strip-tag.blue {
-            background: linear-gradient(90deg, #2563EB, #38BDF8);
-            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
-        }
-        .strip-tag.gold {
-            background: linear-gradient(90deg, #D97706, #F59E0B);
-            box-shadow: 0 2px 5px rgba(217, 119, 6, 0.25);
-        }
-
-        .strip-policy {
-            display: inline-block;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--primary-light);
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-bottom: 3px;
-        }
-        .strip-desc {
-            font-size: 12px;
-            color: var(--text-sub);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .strip-action {
-            flex-shrink: 0;
-        }
-        .strip-btn {
-            display: inline-block;
-            padding: 9px 14px;
-            border-radius: 20px;
-            background: linear-gradient(180deg, #A857FF, #6C18D9);
-            color: #fff;
-            font-size: 12.5px;
-            font-weight: 800;
-            text-decoration: none;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28);
-            transition: filter 0.2s, transform 0.2s;
-        }
-        .strip-btn:hover { filter: brightness(1.08); }
-        .strip-btn:active { transform: scale(0.96); }
-
-        /* 折叠控制条 */
-        .strip-toggle-bar {
-            width: 100%;
-            background: #F8FAFC;
-            border: none;
-            border-top: 1px solid rgba(15, 23, 42, 0.05);
-            padding: 7px 14px;
-            color: var(--text-sub);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s, color 0.2s;
-        }
-        .strip-toggle-bar:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-        .toggle-arrow {
-            display: inline-block;
-            transition: transform 0.25s;
-            font-size: 11px;
-        }
-        .strip-card.expanded .toggle-arrow {
-            transform: rotate(180deg);
-        }
-
-        /* 折叠说明内容 */
-        .strip-details {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease, opacity 0.3s ease;
-            opacity: 0;
-            background: #FFFFFF;
-        }
-        .strip-card.expanded .strip-details {
-            max-height: 240px;
-            opacity: 1;
-        }
-        .detail-inner {
-            padding: 12px 14px 14px;
-            font-size: 12.5px;
-            line-height: 1.6;
-            color: var(--text-sub);
-            border-top: 1px dashed rgba(15, 23, 42, 0.08);
-        }
+        /* 横条卡片列表 */
+        .strip-list { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+        .strip-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(91, 75, 255, 0.22); }
+        .strip-main { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; }
+        .strip-logo { width: 54px; height: 54px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 25px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1); overflow: hidden; flex-shrink: 0; }
+        .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .strip-info { flex: 1; min-width: 0; }
+        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+        .strip-name { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
+        .strip-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px; background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff; }
+        .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
+        .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
+        .strip-policy { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 3px 10px; border-radius: 12px; margin-bottom: 3px; }
+        .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .strip-action { flex-shrink: 0; }
+        .strip-btn { display: inline-block; padding: 9px 14px; border-radius: 20px; background: linear-gradient(180deg, #A857FF, #6C18D9); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28); border: none; cursor: pointer; }
+        
+        .strip-toggle-bar { width: 100%; background: #F8FAFC; border: none; border-top: 1px solid rgba(15, 23, 42, 0.05); padding: 7px 14px; color: var(--text-sub); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
+        .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
+        .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
+        .strip-card.expanded .strip-details { max-height: 280px; opacity: 1; }
+        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); }
         .detail-inner p { margin-bottom: 4px; }
-        .detail-inner p:last-child { margin-bottom: 0; }
-        .detail-inner b { color: var(--text-main); }
 
         /* 底部商务咨询 */
-        .bottom-cta {
-            max-width: 760px;
-            margin: 28px auto 10px;
-            padding: 24px 20px;
-            border-radius: var(--radius-lg);
-            background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 60%, #2563EB 100%);
-            color: #fff;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.24);
-        }
+        .bottom-cta { max-width: 760px; margin: 28px auto 10px; padding: 24px 20px; border-radius: var(--radius-lg); background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 60%, #2563EB 100%); color: #fff; text-align: center; box-shadow: 0 15px 35px rgba(79, 70, 229, 0.24); }
         .bottom-cta h3 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
         .bottom-cta p { font-size: 13px; color: rgba(255,255,255,0.88); margin-bottom: 18px; line-height: 1.6; }
-        .btn-white {
-            background: #fff; color: var(--primary);
-            font-weight: 800; font-size: 14px;
-            padding: 11px 28px; border-radius: 25px; border: none;
-            cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-        }
+        .btn-white { background: #fff; color: var(--primary); font-weight: 800; font-size: 14px; padding: 11px 28px; border-radius: 25px; border: none; cursor: pointer; }
 
-        /* 底部悬浮导航 */
-        .bottom-nav {
-            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
-            width: 92%; max-width: 500px; height: 65px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            border: 1px solid rgba(255,255,255,0.7);
-            z-index: 100;
-        }
-        .nav-item {
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            color: #888; font-size: 11px; font-weight: bold; cursor: pointer;
-            width: 20%; position: relative;
-        }
+        /* 底部导航 */
+        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.7); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; }
         .nav-item.active { color: #8C52FF; }
         .nav-icon { font-size: 21px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
         .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
-        .nav-item.active::after {
-            content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px;
-            background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF;
-        }
+        .nav-item.active::after { content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
 
-        /* 平板与电脑端响应式 */
         @media (min-width: 768px) {
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
             .hero { padding: 60px 40px 32px; }
             .hero-title { font-size: 46px; }
-            .hero-sub { font-size: 16px; }
-
-            .strip-main { padding: 16px 18px 14px; gap: 16px; }
             .strip-logo { width: 60px; height: 60px; font-size: 28px; }
             .strip-name { font-size: 17px; }
             .strip-btn { padding: 10px 20px; font-size: 13.5px; }
@@ -377,7 +113,6 @@
 </head>
 <body>
 
-    <!-- 顶部导航 -->
     <div class="header">
         <div class="logo-group" onclick="location.href='index.html'">
             <div class="logo-icon">NG</div>
@@ -393,8 +128,6 @@
     </div>
 
     <div class="app-container">
-
-        <!-- 首屏 Hero -->
         <div class="hero">
             <div class="hero-badge">✦ GLOBAL PARTNER PROGRAM ✦</div>
             <h1 class="hero-title">顺势而为，与远见者同行<br><span>共创数字娱乐新纪元</span></h1>
@@ -408,25 +141,20 @@
             </div>
         </div>
 
-        <!-- 项目列表标题 -->
         <div class="section-header">
             <div class="section-en">HOT PROJECTS</div>
             <div class="section-title">精选项目平台 · 专属注册通道</div>
         </div>
 
-        <!-- 长方形横条小卡片列表 -->
         <div class="strip-list" id="projectGrid"></div>
 
-        <!-- 底部商务咨询 -->
         <div class="bottom-cta">
             <h3>想要获取更高定制政策？</h3>
             <p>支持专属品牌包装、独立注册链接生成与 7×24 小时专属客服对接。</p>
             <button class="btn-white" onclick="contactPartner()">联系招商经理定制方案 →</button>
         </div>
-
     </div>
 
-    <!-- 底部导航 -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="location.href='partner.html'"><div class="nav-icon">🎁</div><span>开奖</span></div>
         <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🕹️</div><span>试玩</span></div>
@@ -438,132 +166,14 @@
     <script>
         let partnerTgLink = "";
 
-        const defaultProjects = [
-            {
-                name: "NG娱乐",
-                icon: "🎮",
-                color: "#FFDF73",
-                policy: "返点 55% · 日结",
-                desc: "旗舰主推 · 首存复存全线加码",
-                tag: "🔥 旗舰主推",
-                tagClass: "",
-                url: "https://example.com/register-ng",
-                details: [
-                    "<b>核心政策：</b>最高返点 55%，T+0 每日自动结算。",
-                    "<b>福利加码：</b>首存尊享高额加码，复存周周回馈。",
-                    "<b>渠道支持：</b>提供独立专属注册链接与实时数据统计。"
-                ]
-            },
-            {
-                name: "鼎峰国际",
-                icon: "👑",
-                color: "#C5A3FF",
-                policy: "返点 52% · 秒到",
-                desc: "高额扶持 · 专属通道秒响应",
-                tag: "💎 高额扶持",
-                tagClass: "gold",
-                url: "https://example.com/register-df",
-                details: [
-                    "<b>核心政策：</b>阶梯返点最高 52%，支持多渠道秒级到账。",
-                    "<b>扶持计划：</b>新渠道享流量扶持与专属活动预算补贴。",
-                    "<b>安全保障：</b>资金透明核算，无隐藏门槛。"
-                ]
-            },
-            {
-                name: "永恒国际",
-                icon: "🌐",
-                color: "#89F7FE",
-                policy: "返点 50% · 无限代",
-                desc: "稳定老牌 · 多级团队裂变分红",
-                tag: "⚡ 稳定老牌",
-                tagClass: "blue",
-                url: "https://example.com/register-yh",
-                details: [
-                    "<b>核心政策：</b>稳定老牌平台，返点 50% 起。",
-                    "<b>裂变模式：</b>支持多级团队分红，下级流水同样计入业绩。",
-                    "<b>运营支持：</b>全天候管家级客服对接。"
-                ]
-            },
-            {
-                name: "青龙国际",
-                icon: "⚔️",
-                color: "#E2E8F0",
-                policy: "返点 50% · 日结",
-                desc: "热门推荐 · 极速响应高转化",
-                tag: "🔥 热门推荐",
-                tagClass: "",
-                url: "https://example.com/register-ql",
-                details: [
-                    "<b>核心政策：</b>热门推荐项目，返点 50% 每日结算。",
-                    "<b>转化优势：</b>高转化落地页与极速响应线路。",
-                    "<b>新客红利：</b>首存礼包全线加码。"
-                ]
-            },
-            {
-                name: "汇富国际",
-                icon: "🛡️",
-                color: "#A8EDEA",
-                policy: "返点 48% · 阶梯奖",
-                desc: "团队分红 · 管道收益持续增长",
-                tag: "🌱 团队分红",
-                tagClass: "blue",
-                url: "https://example.com/register-hf",
-                details: [
-                    "<b>核心政策：</b>基础返点 48% + 团队业绩阶梯奖金。",
-                    "<b>管道收益：</b>长期累积团队分红，上不封顶。",
-                    "<b>独立后台：</b>清晰查看每一位推广访客数据。"
-                ]
-            },
-            {
-                name: "纵横国际",
-                icon: "🎲",
-                color: "#FDE68A",
-                policy: "返点 48% · 极速提",
-                desc: "新客红利 · 专属通道秒级到账",
-                tag: "💎 新客红利",
-                tagClass: "gold",
-                url: "https://example.com/register-zh",
-                details: [
-                    "<b>核心政策：</b>返点 48%，极速结算通道。",
-                    "<b>新客红利：</b>高额新客体验礼遇，留存率高。",
-                    "<b>专属通道：</b>支持定制独立推广域名。"
-                ]
-            },
-            {
-                name: "凌云国际",
-                icon: "🚀",
-                color: "#FBCFE8",
-                policy: "内排 55% · 流量扶持",
-                desc: "内排专享 · 首页曝光优先扶持",
-                tag: "🔥 内排专享",
-                tagClass: "",
-                url: "https://example.com/register-ly",
-                details: [
-                    "<b>核心政策：</b>内排期最高 55% 顶级政策。",
-                    "<b>流量赋能：</b>优先获取首页 Banner 轮播曝光位。",
-                    "<b>一对一服务：</b>招商经理全程协助配置上线。"
-                ]
-            },
-            {
-                name: "尊享国际",
-                icon: "🏆",
-                color: "#C7D2FE",
-                policy: "VIP 定制 · 1对1服务",
-                desc: "独立品牌包装 · 大客户专属政策",
-                tag: "👑 VIP通道",
-                tagClass: "gold",
-                url: "https://example.com/register-vip",
-                details: [
-                    "<b>核心政策：</b>大客户专属定制点位，政策面议。",
-                    "<b>品牌定制：</b>支持独立品牌包装与专属页面搭建。",
-                    "<b>结算保障：</b>专属绿色通道，秒级响应。"
-                ]
-            }
-        ];
-
         function renderProjects(projects) {
             const grid = document.getElementById('projectGrid');
             grid.innerHTML = '';
+
+            if (!projects || projects.length === 0) {
+                grid.innerHTML = '<div style="text-align:center; color:#94A3B8; padding:30px;">暂无可展示项目</div>';
+                return;
+            }
 
             projects.forEach((item, index) => {
                 const card = document.createElement('div');
@@ -572,26 +182,38 @@
 
                 const logoHtml = item.imageUrl
                     ? `<div class="strip-logo" style="background:#fff;"><img src="${item.imageUrl}" alt="${item.name}"></div>`
-                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color}, #ffffff);">${item.icon || '🎮'}</div>`;
+                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color || '#FFDF73'}, #ffffff);">${item.icon || '🎮'}</div>`;
 
-                const finalUrl = item.url || 'javascript:void(0)';
-                const detailsHtml = (item.details || []).map(line => `<p>${line}</p>`).join('');
+                const finalUrl = item.url && item.url.trim() ? item.url.trim() : '';
+
+                let detailsHtml = '';
+                if (Array.isArray(item.details)) {
+                    detailsHtml = item.details.map(line => `<p>${line}</p>`).join('');
+                } else if (typeof item.details === 'string' && item.details.trim()) {
+                    detailsHtml = item.details.trim().split('\n').filter(l => l.trim()).map(line => `<p>${line}</p>`).join('');
+                } else {
+                    detailsHtml = '<p>暂无详细说明</p>';
+                }
+
+                const tagHtml = item.tag ? `<span class="strip-tag ${item.tagClass || ''}">${item.tag}</span>` : '';
+                const policyHtml = item.policy ? `<div class="strip-policy">${item.policy}</div>` : '';
 
                 card.innerHTML = `
                     <div class="strip-main">
-                        <div class="strip-logo-wrap">
-                            ${logoHtml}
-                        </div>
+                        <div class="strip-logo-wrap">${logoHtml}</div>
                         <div class="strip-info">
                             <div class="strip-title-row">
                                 <span class="strip-name">${item.name}</span>
-                                <span class="strip-tag ${item.tagClass || ''}">${item.tag || '热门'}</span>
+                                ${tagHtml}
                             </div>
-                            <div class="strip-policy">${item.policy}</div>
+                            ${policyHtml}
                             <div class="strip-desc">${item.desc || ''}</div>
                         </div>
                         <div class="strip-action">
-                            <a href="${finalUrl}" target="_blank" class="strip-btn">立即注册 →</a>
+                            ${finalUrl
+                                ? `<a href="${finalUrl}" target="_blank" rel="noopener noreferrer" class="strip-btn">立即注册 →</a>`
+                                : `<button onclick="alert('暂未配置注册链接，请联系客服')" class="strip-btn">立即注册 →</button>`
+                            }
                         </div>
                     </div>
 
@@ -614,34 +236,29 @@
             const isExpanded = card.classList.contains('expanded');
             card.classList.toggle('expanded', !isExpanded);
             const label = btn.querySelector('.toggle-label');
-            if (label) {
-                label.innerText = isExpanded ? '展开政策说明' : '收起政策说明';
-            }
+            if (label) label.innerText = isExpanded ? '展开政策说明' : '收起政策说明';
         }
 
-        async function loadContactInfo() {
+        async function loadPartnerData() {
             try {
                 const res = await fetch('/api/data?t=' + new Date().getTime());
                 if (res.ok) {
                     const data = await res.json();
                     partnerTgLink = data.tgLink || "";
-
-                    const merged = defaultProjects.map(p => {
-                        const backendGame = (data.games || []).find(g => g.name === p.name);
-                        if (backendGame) {
-                            return {
-                                ...p,
-                                url: backendGame.url || p.url,
-                                imageUrl: backendGame.imageUrl || ""
-                            };
-                        }
-                        return p;
-                    });
-                    renderProjects(merged);
-                    return;
+                    if (data.partners && Array.isArray(data.partners)) {
+                        renderProjects(data.partners);
+                        return;
+                    }
                 }
             } catch (e) {}
-            renderProjects(defaultProjects);
+            renderProjects([
+                {
+                    name: "NG娱乐", icon: "🎮", color: "#FFDF73", tag: "🔥 旗舰主推", tagClass: "",
+                    policy: "返点 55% · 日结", desc: "旗舰主推 · 首存复存全线加码",
+                    url: "https://example.com/register-ng",
+                    details: "核心政策：最高返点 55%，T+0 每日自动结算。\n福利加码：首存尊享高额加码，复存周周回馈。"
+                }
+            ]);
         }
 
         function contactPartner() {
@@ -652,7 +269,7 @@
             }
         }
 
-        loadContactInfo();
+        loadPartnerData();
     </script>
 </body>
 </html>
