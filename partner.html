@@ -27,7 +27,6 @@
         }
         .app-container { width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: 120px; position: relative; }
 
-        /* 顶部导航 */
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px 20px;
@@ -42,9 +41,8 @@
         .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
-        .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: 0.25s; }
+        .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
 
-        /* 首屏 Hero */
         .hero { padding: 42px 20px 24px; text-align: center; }
         .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 30px; background: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 18px; }
         .hero-title { font-size: 34px; font-weight: 900; line-height: 1.25; color: var(--text-main); margin-bottom: 14px; letter-spacing: -0.5px; }
@@ -54,12 +52,10 @@
         .btn-primary { background: linear-gradient(135deg, #5B4BFF, #7C3AED); color: #fff; font-weight: 700; padding: 13px 28px; border-radius: 30px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32); }
         .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
 
-        /* 区块标题 */
         .section-header { text-align: center; margin: 26px 20px 18px; }
         .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
         .section-title { font-size: 22px; font-weight: 900; color: var(--text-main); }
 
-        /* 横条卡片列表 */
         .strip-list { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
         .strip-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
         .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(91, 75, 255, 0.22); }
@@ -85,13 +81,6 @@
         .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); }
         .detail-inner p { margin-bottom: 4px; }
 
-        /* 底部商务咨询 */
-        .bottom-cta { max-width: 760px; margin: 28px auto 10px; padding: 24px 20px; border-radius: var(--radius-lg); background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 60%, #2563EB 100%); color: #fff; text-align: center; box-shadow: 0 15px 35px rgba(79, 70, 229, 0.24); }
-        .bottom-cta h3 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
-        .bottom-cta p { font-size: 13px; color: rgba(255,255,255,0.88); margin-bottom: 18px; line-height: 1.6; }
-        .btn-white { background: #fff; color: var(--primary); font-weight: 800; font-size: 14px; padding: 11px 28px; border-radius: 25px; border: none; cursor: pointer; }
-
-        /* 底部导航 */
         .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.7); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; }
         .nav-item.active { color: #8C52FF; }
@@ -122,7 +111,7 @@
             <a onclick="location.href='index.html'">首页</a>
             <a onclick="location.href='index.html'">热门游戏</a>
             <a class="active">商务合作</a>
-            <a onclick="location.href='index.html'">关于我们</a>
+            <a onclick="location.href='pay.html'">支付招商</a>
         </div>
         <button class="back-btn" onclick="location.href='index.html'">← 返回主页</button>
     </div>
@@ -147,17 +136,11 @@
         </div>
 
         <div class="strip-list" id="projectGrid"></div>
-
-        <div class="bottom-cta">
-            <h3>想要获取更高定制政策？</h3>
-            <p>支持专属品牌包装、独立注册链接生成与 7×24 小时专属客服对接。</p>
-            <button class="btn-white" onclick="contactPartner()">联系招商经理定制方案 →</button>
-        </div>
     </div>
 
     <div class="bottom-nav">
         <div class="nav-item active" onclick="location.href='partner.html'"><div class="nav-icon">🎁</div><span>开奖</span></div>
-        <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🕹️</div><span>试玩</span></div>
+        <div class="nav-item" onclick="location.href='pay.html'"><div class="nav-icon">🕹️</div><span>试玩</span></div>
         <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🏠</div><span>主页</span></div>
         <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🧭</div><span>发现</span></div>
         <div class="nav-item" onclick="location.href='index.html'"><div class="nav-icon">🎬</div><span>短视频</span></div>
