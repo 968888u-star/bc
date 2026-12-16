@@ -58,7 +58,62 @@
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
-        <!-- 1. 招商页卡片管理 -->
+        <!-- ⭐ 1. 支付招商卡片管理（试玩页） -->
+        <h2>支付招商卡片管理（试玩页）</h2>
+        <input type="hidden" id="editPayIndex" value="-1">
+
+        <div class="form-group">
+            <label>方案名称</label>
+            <input type="text" id="payName" placeholder="如：微信支付宝银行卡收单">
+        </div>
+        <div class="form-group">
+            <label>图标 Emoji</label>
+            <input type="text" id="payIcon" placeholder="如：💳">
+            <label style="width:auto; margin-left:8px;">背景色</label>
+            <input type="color" id="payColor" value="#FEE2E2" style="width:46px; height:38px; padding:0; border:none; flex:none;">
+        </div>
+        <div class="form-group">
+            <label>自定义图标图</label>
+            <input type="text" id="payImageUrl" placeholder="图片URL (选填，填了优先用图片)">
+        </div>
+        <div class="form-group">
+            <label>顶部标签</label>
+            <input type="text" id="payTag" placeholder="如：🔥 官方直连">
+            <select id="payTagClass" style="max-width: 140px;">
+                <option value="">红色默认</option>
+                <option value="gold">金色高额</option>
+                <option value="blue">蓝色稳定</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>政策胶囊</label>
+            <input type="text" id="payPolicy" placeholder="如：高成功率 · 极速开户">
+        </div>
+        <div class="form-group">
+            <label>简介描述</label>
+            <input type="text" id="payDesc" placeholder="如：支持微信、支付宝、银联银行卡全场景收单">
+        </div>
+        <div class="form-group">
+            <label>按钮文字</label>
+            <input type="text" id="payBtnText" placeholder="默认：立即申请 →">
+        </div>
+        <div class="form-group">
+            <label>接入网址</label>
+            <input type="text" id="payUrl" placeholder="点击按钮自动跳转的 URL (如 https://...)">
+        </div>
+        <div class="form-group">
+            <label>折叠说明</label>
+            <textarea id="payDetails" rows="3" placeholder="每行一条说明，用于点击“展开政策说明”时展示"></textarea>
+        </div>
+        <div class="btn-row">
+            <button class="save-btn" id="paySaveBtn" onclick="savePayCard()">添加支付卡片</button>
+            <button class="cancel-btn" id="payCancelBtn" onclick="cancelEditPay()">取消编辑</button>
+        </div>
+        <div class="item-list" id="payList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+
+        <!-- 2. 招商页卡片管理（开奖页） -->
         <h2>招商页横条卡片管理（开奖页）</h2>
         <input type="hidden" id="editPartnerIndex" value="-1">
 
@@ -74,7 +129,7 @@
         </div>
         <div class="form-group">
             <label>自定义图标图</label>
-            <input type="text" id="partnerImageUrl" placeholder="图片URL (选填，填了优先用图片)">
+            <input type="text" id="partnerImageUrl" placeholder="图片URL (选填)">
         </div>
         <div class="form-group">
             <label>顶部标签</label>
@@ -95,11 +150,11 @@
         </div>
         <div class="form-group">
             <label>注册链接</label>
-            <input type="text" id="partnerUrl" placeholder="点击立即注册自动跳转的 URL (如 https://...)">
+            <input type="text" id="partnerUrl" placeholder="点击立即注册跳转的 URL">
         </div>
         <div class="form-group">
             <label>折叠说明</label>
-            <textarea id="partnerDetails" rows="3" placeholder="每行一条说明，用于点击“展开政策说明”时展示"></textarea>
+            <textarea id="partnerDetails" rows="3" placeholder="每行一条说明"></textarea>
         </div>
         <div class="btn-row">
             <button class="save-btn" id="partnerSaveBtn" onclick="savePartnerCard()">添加卡片</button>
@@ -109,7 +164,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 2. 客服设置 -->
+        <!-- 3. 客服设置 -->
         <h2>在线客服设置</h2>
         <div class="form-group">
             <label>TG 链接</label>
@@ -119,7 +174,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 3. Banner 轮播管理 -->
+        <!-- 4. Banner 轮播管理 -->
         <h2>首页 Banner 管理</h2>
         <div class="form-group">
             <label>类型</label>
@@ -154,7 +209,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 4. 公告管理 -->
+        <!-- 5. 公告管理 -->
         <h2>首页跑马灯公告</h2>
         <div class="form-group">
             <label>公告内容</label>
@@ -164,7 +219,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 5. 首页游戏管理 -->
+        <!-- 6. 首页游戏管理 -->
         <h2>首页添加新游戏</h2>
         <div class="form-group">
             <label>游戏名称</label>
@@ -195,7 +250,7 @@
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", tgLink: "", banners: [], games: [], partners: [] };
+        let currentData = { notice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -229,16 +284,126 @@
                 if (!currentData.banners) currentData.banners = [];
                 if (!currentData.games) currentData.games = [];
                 if (!currentData.partners) currentData.partners = [];
+                if (!currentData.payCards) currentData.payCards = [];
                 if (!currentData.tgLink) currentData.tgLink = "";
                 
                 document.getElementById('noticeInput').value = currentData.notice || "";
                 document.getElementById('tgLinkInput').value = currentData.tgLink || "";
+                renderPayCards();
                 renderPartners();
                 renderBanners();
                 renderGames();
             } catch(e) { alert('获取数据失败'); }
         }
 
+        // ========== 支付招商卡片 CRUD ==========
+        function renderPayCards() {
+            const list = document.getElementById('payList');
+            list.innerHTML = '';
+            if (currentData.payCards.length === 0) {
+                list.innerHTML = '<div class="item-meta">暂无支付卡片，请在上方添加。</div>';
+                return;
+            }
+            currentData.payCards.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-box';
+                div.innerHTML = `
+                    <div class="item-top">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="font-size:20px;">${item.icon || '💳'}</span>
+                            <b>${item.name}</b>
+                            <span style="font-size:11px; color:#DC2626;">[${item.policy || ''}]</span>
+                        </div>
+                        <div>
+                            <button class="edit" onclick="editPayCard(${index})">编辑</button>
+                            <button class="delete" onclick="deletePayCard(${index})">删除</button>
+                        </div>
+                    </div>
+                    <div class="item-meta">接入网址：${item.url || '未配置'}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function savePayCard() {
+            const editIndex = parseInt(document.getElementById('editPayIndex').value);
+            const name = document.getElementById('payName').value.trim();
+            const icon = document.getElementById('payIcon').value.trim() || '💳';
+            const color = document.getElementById('payColor').value;
+            const imageUrl = document.getElementById('payImageUrl').value.trim();
+            const tag = document.getElementById('payTag').value.trim();
+            const tagClass = document.getElementById('payTagClass').value;
+            const policy = document.getElementById('payPolicy').value.trim();
+            const desc = document.getElementById('payDesc').value.trim();
+            const btnText = document.getElementById('payBtnText').value.trim();
+            const url = document.getElementById('payUrl').value.trim();
+            const details = document.getElementById('payDetails').value.trim();
+
+            if (!name) return alert('请输入方案名称');
+
+            const cardObj = {
+                id: editIndex >= 0 ? currentData.payCards[editIndex].id : Date.now(),
+                name, icon, color, imageUrl, tag, tagClass, policy, desc, btnText, url, details
+            };
+
+            if (editIndex >= 0) {
+                currentData.payCards[editIndex] = cardObj;
+            } else {
+                currentData.payCards.push(cardObj);
+            }
+
+            cancelEditPay();
+            renderPayCards();
+            saveAllData();
+        }
+
+        function editPayCard(index) {
+            const item = currentData.payCards[index];
+            if (!item) return;
+            document.getElementById('editPayIndex').value = index;
+            document.getElementById('payName').value = item.name || '';
+            document.getElementById('payIcon').value = item.icon || '💳';
+            document.getElementById('payColor').value = item.color || '#FEE2E2';
+            document.getElementById('payImageUrl').value = item.imageUrl || '';
+            document.getElementById('payTag').value = item.tag || '';
+            document.getElementById('payTagClass').value = item.tagClass || '';
+            document.getElementById('payPolicy').value = item.policy || '';
+            document.getElementById('payDesc').value = item.desc || '';
+            document.getElementById('payBtnText').value = item.btnText || '';
+            document.getElementById('payUrl').value = item.url || '';
+            document.getElementById('payDetails').value = item.details || '';
+
+            document.getElementById('paySaveBtn').innerText = '保存修改';
+            document.getElementById('payCancelBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditPay() {
+            document.getElementById('editPayIndex').value = '-1';
+            document.getElementById('payName').value = '';
+            document.getElementById('payIcon').value = '';
+            document.getElementById('payColor').value = '#FEE2E2';
+            document.getElementById('payImageUrl').value = '';
+            document.getElementById('payTag').value = '';
+            document.getElementById('payTagClass').value = '';
+            document.getElementById('payPolicy').value = '';
+            document.getElementById('payDesc').value = '';
+            document.getElementById('payBtnText').value = '';
+            document.getElementById('payUrl').value = '';
+            document.getElementById('payDetails').value = '';
+
+            document.getElementById('paySaveBtn').innerText = '添加支付卡片';
+            document.getElementById('payCancelBtn').style.display = 'none';
+        }
+
+        function deletePayCard(index) {
+            if (!confirm('确定要删除这张支付卡片吗？')) return;
+            currentData.payCards.splice(index, 1);
+            renderPayCards();
+            saveAllData();
+        }
+
+        // ========== 招商卡片 CRUD ==========
         function renderPartners() {
             const list = document.getElementById('partnerList');
             list.innerHTML = '';
@@ -342,6 +507,7 @@
             saveAllData();
         }
 
+        // ========== Banner / 游戏原有逻辑 ==========
         function renderBanners() {
             const list = document.getElementById('bannerList');
             list.innerHTML = '';
