@@ -73,8 +73,8 @@
         .card-btn { width: 90%; background: var(--btn-gradient); color: #fff; font-size: 13px; font-weight: bold; padding: 8px 0; border-radius: 20px; border: none; text-align: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 4px 10px rgba(108, 24, 217, 0.3); text-decoration: none; display: block; }
 
         /* 底部导航 */
-        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.6); z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; }
+        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.7); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
         .nav-item.active { color: #8C52FF; }
         .nav-icon { font-size: 22px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
         .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
@@ -140,7 +140,10 @@
                 <span style="color:#999; font-weight:normal; margin: 0 5px;">×</span> PG
             </div>
             <div class="desktop-nav">
-                <a>首页</a><a>热门游戏</a><a onclick="location.href='partner.html'">活动中心</a><a>关于我们</a>
+                <a href="index.html">首页</a>
+                <a href="index.html">热门游戏</a>
+                <a href="partner.html">活动中心</a>
+                <a href="pay.html">内排支付</a>
             </div>
             <button class="login-btn"><span class="login-icon">👤</span> 登录/注册</button>
         </div>
@@ -197,23 +200,16 @@
         <img id="imgPreviewImg" src="" onclick="event.stopPropagation()">
     </div>
 
+    <!-- ⭐ 底部导航：全部采用原生 a 标签 href 跳转，彻底解决点试玩无反应 -->
     <div class="bottom-nav">
-        <div class="nav-item" onclick="location.href='partner.html'"><div class="nav-icon">🎁</div><span>开奖</span></div>
-        <div class="nav-item"><div class="nav-icon">🕹️</div><span>试玩</span></div>
-        <div class="nav-item active"><div class="nav-icon">🏠</div><span>主页</span></div>
-        <div class="nav-item"><div class="nav-icon">🧭</div><span>发现</span></div>
-        <div class="nav-item"><div class="nav-icon">🎬</div><span>短视频</span></div>
+        <a class="nav-item" href="partner.html"><div class="nav-icon">🎁</div><span>开奖</span></a>
+        <a class="nav-item" href="pay.html"><div class="nav-icon">🕹️</div><span>试玩</span></a>
+        <a class="nav-item active" href="index.html"><div class="nav-icon">🏠</div><span>主页</span></a>
+        <a class="nav-item" href="index.html"><div class="nav-icon">🧭</div><span>发现</span></a>
+        <a class="nav-item" href="index.html"><div class="nav-icon">🎬</div><span>短视频</span></a>
     </div>
 
     <script>
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', function() {
-                if (this.getAttribute('onclick')) return;
-                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
-
         function openImagePreview(src) {
             const mask = document.getElementById('imgPreviewMask');
             const img = document.getElementById('imgPreviewImg');
