@@ -3,49 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Nova 聚合支付 · 招商合作中心</title>
+    <title>Nova 棋牌娱乐 · 聚合支付招商中心</title>
     <style>
         :root {
             --bg-card: #FFFFFF;
-            --text-main: #0F172A;
-            --text-sub: #64748B;
-            --primary: #DC2626;
-            --primary-light: #FEE2E2;
-            --border-light: rgba(15, 23, 42, 0.06);
-            --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
-            --shadow-hover: 0 14px 30px -10px rgba(220, 38, 38, 0.2);
+            --bg-ivory: #FBF8F0;
+            --text-main: #1C1917;
+            --text-sub: #78716C;
+            --jade-dark: #064E3B;
+            --jade-main: #0F766E;
+            --jade-light: #ECFDF5;
+            --gold-main: #D4AF37;
+            --gold-deep: #B45309;
+            --gold-light: #FEF3C7;
+            --border-gold: rgba(180, 140, 50, 0.24);
+            --shadow-card: 0 8px 24px -6px rgba(6, 78, 59, 0.08), 0 2px 8px -2px rgba(180, 140, 50, 0.08);
+            --shadow-hover: 0 14px 30px -10px rgba(15, 118, 110, 0.22);
             --radius-md: 16px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
-            background: linear-gradient(180deg, #FFF1F2 0%, #F6F8FC 32%, #F6F8FC 100%);
+            background:
+                radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.14), transparent 34%),
+                radial-gradient(circle at 88% 20%, rgba(15, 118, 110, 0.12), transparent 36%),
+                linear-gradient(180deg, #E9F3EE 0%, #FAF7EE 34%, #F4F7F2 100%);
+            background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
         .app-container { width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: 120px; position: relative; }
 
+        /* 顶部导航 */
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.88);
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(251,248,240,0.92) 100%);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-gold);
             position: sticky; top: 0; z-index: 100;
         }
-        .logo-group { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: var(--text-main); font-style: italic; cursor: pointer; }
-        .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #991B1B, #450A0A); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #FDE68A; font-size: 14px; font-weight: 900; }
+        .logo-group { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: var(--jade-dark); font-style: italic; cursor: pointer; }
+        .logo-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, #064E3B 0%, #0F766E 55%, #B45309 100%);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            color: #FDE68A; font-size: 14px; font-weight: 900;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55);
+        }
         .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
-        .desktop-nav a:hover, .desktop-nav a.active { color: #DC2626; }
-        .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--jade-main); }
+        .back-btn {
+            background: #FFFFFF; border: 1px solid var(--border-gold);
+            color: var(--jade-dark); padding: 8px 16px; border-radius: 20px;
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            box-shadow: 0 2px 6px rgba(180, 140, 50, 0.08);
+        }
 
         /* 首屏区域 */
         .hero { padding: 18px 16px 20px; text-align: center; }
 
-        /* ⭐ 图一：紧凑化红色招商海报（严格贴合标注区域比例） */
+        /* 棋牌风格招商海报（保持标注区域紧凑比例） */
         .red-poster {
             position: relative;
             max-width: 760px;
@@ -53,42 +74,42 @@
             padding: 22px 18px 20px;
             border-radius: 20px;
             background:
-                radial-gradient(circle at 85% 15%, rgba(253, 224, 71, 0.30), transparent 38%),
-                radial-gradient(circle at 15% 85%, rgba(255, 120, 120, 0.32), transparent 42%),
-                linear-gradient(135deg, #7F1D1D 0%, #DC2626 48%, #B91C1C 100%);
+                radial-gradient(circle at 88% 12%, rgba(253, 224, 71, 0.34), transparent 36%),
+                radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.28), transparent 42%),
+                linear-gradient(135deg, #042F2E 0%, #065F46 48%, #0F766E 100%);
             color: #fff;
             overflow: hidden;
-            box-shadow: 0 12px 28px rgba(185, 28, 28, 0.30), 0 0 0 1px rgba(254, 226, 226, 0.3) inset;
+            box-shadow: 0 12px 28px rgba(6, 78, 59, 0.32), 0 0 0 1.5px rgba(212, 175, 55, 0.65) inset;
             text-align: left;
         }
+        /* 棋牌花色暗纹装饰 */
         .red-poster::before {
-            content: '';
+            content: '♠ ♥ ♣ ♦ 🀄';
             position: absolute;
-            top: -60%; right: -20%;
-            width: 240px; height: 240px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 68%);
+            top: 8px; right: 14px;
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: rgba(253, 230, 138, 0.45);
             pointer-events: none;
+            z-index: 2;
         }
         .red-poster::after {
-            content: 'PAY';
+            content: '🀄';
             position: absolute;
-            right: 14px; bottom: -16px;
+            right: 14px; bottom: -14px;
             font-size: 82px;
-            font-weight: 900;
-            font-style: italic;
-            color: rgba(255, 255, 255, 0.07);
-            letter-spacing: 4px;
+            opacity: 0.08;
+            transform: rotate(-12deg);
             pointer-events: none;
         }
         .poster-top {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 3px 10px;
+            gap: 6px;
+            padding: 3px 11px;
             border-radius: 16px;
-            background: rgba(0, 0, 0, 0.22);
-            border: 1px solid rgba(253, 224, 71, 0.55);
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(253, 224, 71, 0.6);
             color: #FDE68A;
             font-size: 10.5px;
             font-weight: 800;
@@ -105,14 +126,14 @@
             margin-bottom: 8px;
             position: relative;
             z-index: 2;
-            background: linear-gradient(180deg, #FFFFFF 20%, #FEF08A 100%);
+            background: linear-gradient(180deg, #FFFDF0 15%, #FDE68A 62%, #D4AF37 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.28));
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
         }
         .poster-sub {
             font-size: 12.5px;
-            color: rgba(255, 245, 245, 0.92);
+            color: rgba(236, 253, 245, 0.92);
             line-height: 1.55;
             margin-bottom: 0;
             position: relative;
@@ -121,43 +142,108 @@
 
         /* 按钮 */
         .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .btn-primary { background: linear-gradient(135deg, #DC2626, #991B1B); color: #fff; font-weight: 700; padding: 12px 26px; border-radius: 30px; border: none; font-size: 14.5px; cursor: pointer; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28); }
-        .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 12px 22px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 14.5px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .btn-primary {
+            background: linear-gradient(135deg, #D4AF37 0%, #B45309 100%);
+            color: #fff; font-weight: 800; padding: 12px 26px; border-radius: 30px;
+            border: 1px solid rgba(254, 243, 199, 0.65); font-size: 14.5px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(180, 83, 9, 0.28);
+        }
+        .btn-secondary {
+            background: #FFFFFF; color: var(--jade-dark); font-weight: 700;
+            padding: 12px 22px; border-radius: 30px;
+            border: 1px solid var(--border-gold); font-size: 14.5px; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
 
         /* 区块标题 */
         .section-header { text-align: center; margin: 24px 20px 18px; }
-        .section-en { font-size: 11px; color: #DC2626; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
-        .section-title { font-size: 21px; font-weight: 900; color: var(--text-main); }
+        .section-en { font-size: 11px; color: var(--gold-deep); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
+        .section-title { font-size: 21px; font-weight: 900; color: var(--jade-dark); }
 
-        /* 横条小卡片列表（与招商页统一，带折叠说明） */
+        /* 横条小卡片列表（结构不变，玉金棋牌配色） */
         .strip-list { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
-        .strip-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
-        .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(220, 38, 38, 0.22); }
-        .strip-main { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; }
-        .strip-logo { width: 54px; height: 54px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 25px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1); overflow: hidden; flex-shrink: 0; }
+        .strip-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            position: relative;
+        }
+        .strip-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #064E3B, #D4AF37, #0F766E);
+        }
+        .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .strip-main { display: flex; align-items: center; gap: 12px; padding: 16px 14px 12px; }
+        .strip-logo {
+            width: 54px; height: 54px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 25px; border: 2px solid #FDE68A;
+            box-shadow: 0 4px 12px rgba(180, 140, 50, 0.18);
+            overflow: hidden; flex-shrink: 0;
+        }
         .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
         .strip-info { flex: 1; min-width: 0; }
         .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
         .strip-name { font-size: 15px; font-weight: 800; color: var(--text-main); }
-        .strip-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px; background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff; }
-        .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
-        .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
-        .strip-policy { display: inline-block; font-size: 11.5px; font-weight: 700; color: #DC2626; background: #FEE2E2; padding: 3px 10px; border-radius: 12px; margin-bottom: 3px; }
+        .strip-tag {
+            font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px;
+            background: linear-gradient(90deg, #B45309, #D4AF37); color: #fff;
+        }
+        .strip-tag.blue { background: linear-gradient(90deg, #0F766E, #10B981); }
+        .strip-tag.gold { background: linear-gradient(90deg, #92400E, #F59E0B); }
+        .strip-policy {
+            display: inline-block; font-size: 11.5px; font-weight: 700;
+            color: var(--jade-dark); background: var(--jade-light);
+            border: 1px solid rgba(15, 118, 110, 0.18);
+            padding: 2px 10px; border-radius: 12px; margin-bottom: 3px;
+        }
         .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-action { flex-shrink: 0; }
-        .strip-btn { display: inline-block; padding: 9px 14px; border-radius: 20px; background: linear-gradient(180deg, #EF4444, #B91C1C); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25); border: none; cursor: pointer; }
+        .strip-btn {
+            display: inline-block; padding: 9px 14px; border-radius: 20px;
+            background: linear-gradient(180deg, #0F766E 0%, #064E3B 100%);
+            color: #FEF3C7; font-size: 12.5px; font-weight: 800;
+            text-decoration: none; white-space: nowrap;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+            cursor: pointer;
+        }
 
         /* 折叠控制条与内容 */
-        .strip-toggle-bar { width: 100%; background: #F8FAFC; border: none; border-top: 1px solid rgba(15, 23, 42, 0.05); padding: 7px 14px; color: var(--text-sub); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .strip-toggle-bar {
+            width: 100%; background: #FAF6EA;
+            border: none; border-top: 1px solid rgba(180, 140, 50, 0.14);
+            padding: 7px 14px; color: var(--gold-deep);
+            font-size: 12px; font-weight: 700; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
         .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
         .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
         .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
         .strip-card.expanded .strip-details { max-height: 280px; opacity: 1; }
-        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); }
+        .detail-inner {
+            padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6;
+            color: var(--text-sub); border-top: 1px dashed rgba(180, 140, 50, 0.22);
+            background: #FFFDF9;
+        }
         .detail-inner p { margin-bottom: 4px; }
 
         /* 底部悬浮导航 */
-        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.7); z-index: 100; }
+        .bottom-nav {
+            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 500px; height: 65px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(15px);
+            border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 8px 30px rgba(6, 78, 59, 0.12);
+            border: 1px solid var(--border-gold);
+            z-index: 100;
+        }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; }
         .nav-item.active { color: #8C52FF; }
         .nav-icon { font-size: 21px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
@@ -179,41 +265,41 @@
     <div class="header">
         <div class="logo-group" onclick="location.href='index.html'">
             <div class="logo-icon">NG</div>
-            <span>NOVA PAY</span>
+            <span>NOVA 棋牌 · PAY</span>
         </div>
         <div class="desktop-nav">
             <a onclick="location.href='index.html'">首页</a>
             <a onclick="location.href='partner.html'">商务合作</a>
-            <a class="active">支付招商</a>
+            <a class="active">棋牌支付招商</a>
             <a onclick="location.href='index.html'">关于我们</a>
         </div>
         <button class="back-btn" onclick="location.href='index.html'">← 返回主页</button>
     </div>
 
     <div class="app-container">
-        <!-- 首屏：紧凑红色海报 + 双按钮 -->
+        <!-- 首屏：棋牌风格玉金招商海报 + 双按钮 -->
         <div class="hero">
             <div class="red-poster">
-                <div class="poster-top">✦ 全球招募支付通道 ✦</div>
-                <div class="poster-title">全球招募支付通道<br>高分成 · 极速结算</div>
+                <div class="poster-top">♠ 棋牌娱乐 · 全球招募支付通道 ♥</div>
+                <div class="poster-title">国粹棋牌电玩城<br>高分成 · 极速结算通道</div>
                 <div class="poster-sub">
-                    面向全球招募优质支付通道与渠道合作伙伴，提供高并发稳定接口、智能路由调度、T+0 灵活清结算与全天候运维支持。
+                    面向全球招募棋牌、电玩、街机及线上娱乐城合作伙伴，提供高并发聚合收单、智能路由调度、T+0 灵活清结算与全天候风控运维支持。
                 </div>
             </div>
 
             <div class="hero-actions">
-                <button class="btn-primary" onclick="contactPayManager()">立即咨询支付接入</button>
+                <button class="btn-primary" onclick="contactPayManager()">🀄 立即咨询棋牌支付接入</button>
                 <button class="btn-secondary" onclick="location.href='partner.html'">查看项目合作</button>
             </div>
         </div>
 
         <!-- 支付招商合作方案 -->
         <div class="section-header">
-            <div class="section-en">PAYMENT PLANS</div>
-            <div class="section-title">支付招商合作方案</div>
+            <div class="section-en">CASINO & BOARD GAME PLANS</div>
+            <div class="section-title">棋牌馆支付招商合作方案</div>
         </div>
 
-        <!-- 动态横条卡片（默认只保留微信支付宝银行卡收单） -->
+        <!-- 动态横条卡片（结构与后台完全一致） -->
         <div class="strip-list" id="payCardGrid"></div>
     </div>
 
@@ -230,15 +316,15 @@
         const fallbackCards = [
             {
                 name: "微信支付宝银行卡收单",
-                icon: "💳",
-                color: "#FEE2E2",
+                icon: "🀄",
+                color: "#ECFDF5",
                 imageUrl: "",
-                tag: "🔥 官方直连",
+                tag: "♠ 棋牌官方直连",
                 tagClass: "",
                 policy: "高成功率 · 极速开户",
-                desc: "支持微信、支付宝、银联银行卡全场景收单",
+                desc: "支持棋牌馆、电玩城、微信/支付宝/银行卡全场景收单",
                 url: "https://example.com/pay-register",
-                details: "支持微信、支付宝、银行卡多通道聚合收款。\n高并发稳定接口，极速开户，T+0 灵活结算。\n提供独立商户管理后台与实时对账明细。"
+                details: "专为棋牌电玩/线上娱乐城打造的高并发收单通道。\n支持微信、支付宝、银联银行卡多通道智能轮询。\n极速开户，T+0 灵活结算，独立商户后台实时对账。"
             }
         ];
 
@@ -247,7 +333,7 @@
             grid.innerHTML = '';
 
             if (!cards || cards.length === 0) {
-                grid.innerHTML = '<div style="text-align:center; color:#94A3B8; padding:24px;">暂无支付合作方案</div>';
+                grid.innerHTML = '<div style="text-align:center; color:#94A3B8; padding:24px;">暂无棋牌支付合作方案</div>';
                 return;
             }
 
@@ -258,7 +344,7 @@
 
                 const logoHtml = item.imageUrl
                     ? `<div class="strip-logo" style="background:#fff;"><img src="${item.imageUrl}" alt="${item.name}"></div>`
-                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color || '#FEE2E2'}, #ffffff);">${item.icon || '💳'}</div>`;
+                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color || '#ECFDF5'}, #FEF3C7);">${item.icon || '🀄'}</div>`;
 
                 const finalUrl = item.url && item.url.trim() ? item.url.trim() : '';
                 const btnText = item.btnText || '立即申请 →';
@@ -295,7 +381,7 @@
                     </div>
 
                     <button class="strip-toggle-bar" onclick="togglePayDetails(${index}, this)">
-                        <span class="toggle-label">展开政策说明</span>
+                        <span class="toggle-label">展开棋牌支付政策说明</span>
                         <span class="toggle-arrow">▾</span>
                     </button>
 
@@ -313,7 +399,7 @@
             const isExpanded = card.classList.contains('expanded');
             card.classList.toggle('expanded', !isExpanded);
             const label = btn.querySelector('.toggle-label');
-            if (label) label.innerText = isExpanded ? '展开政策说明' : '收起政策说明';
+            if (label) label.innerText = isExpanded ? '展开棋牌支付政策说明' : '收起棋牌支付政策说明';
         }
 
         async function loadPayData() {
@@ -322,7 +408,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     tgLink = data.tgLink || "";
-                    if (data.payCards && Array.isArray(data.payCards)) {
+                    if (data.payCards && Array.isArray(data.payCards) && data.payCards.length > 0) {
                         renderPayCards(data.payCards);
                         return;
                     }
