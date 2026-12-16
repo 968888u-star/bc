@@ -2,6 +2,22 @@ export async function onRequest(context) {
     const { request, env } = context;
     const method = request.method;
 
+    const defaultPayCards = [
+        {
+            id: 1,
+            name: "微信支付宝银行卡收单",
+            icon: "💳",
+            color: "#FEE2E2",
+            imageUrl: "",
+            tag: "🔥 官方直连",
+            tagClass: "",
+            policy: "高成功率 · 极速开户",
+            desc: "支持微信、支付宝、银联银行卡全场景收单",
+            url: "https://example.com/pay-register",
+            details: "支持微信、支付宝、银行卡多通道聚合收款。\n高并发稳定接口，极速开户，T+0 灵活结算。\n提供独立商户管理后台与实时对账明细。"
+        }
+    ];
+
     const defaultData = {
         notice: "Nova 官方平台，建议收藏本页，方便下次访问。",
         tgLink: "https://t.me/telegram",
@@ -64,7 +80,8 @@ export async function onRequest(context) {
                 url: "https://example.com/register-yh",
                 details: "核心政策：稳定老牌平台，返点 50% 起。\n裂变模式：支持多级团队分红，下级流水同样计入业绩。\n运营支持：全天候管家级客服对接。"
             }
-        ]
+        ],
+        payCards: defaultPayCards
     };
 
     if (method === 'GET') {
@@ -76,8 +93,11 @@ export async function onRequest(context) {
                 const parsed = JSON.parse(data);
                 if (!parsed.partners || !Array.isArray(parsed.partners)) {
                     parsed.partners = defaultData.partners;
-                    data = JSON.stringify(parsed);
                 }
+                if (!parsed.payCards || !Array.isArray(parsed.payCards)) {
+                    parsed.payCards = defaultPayCards;
+                }
+                data = JSON.stringify(parsed);
             }
             return new Response(data, {
                 headers: {
