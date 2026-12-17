@@ -43,20 +43,20 @@
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
         .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); text-decoration: none; }
 
-        /* ⭐ 首屏 Hero 区域：收窄左右留白，让轮播卡片更宽 */
-        .hero { padding: 12px 10px 14px; text-align: center; }
+        /* 首屏 Hero 区域 */
+        .hero { padding: 12px 12px 14px; text-align: center; }
 
-        /* ⭐ 放大宽度并匹配标注区域比例的轮播卡片 */
+        /* ⭐ 按框选区域比例设计：大宽度、高挑饱满的长方形轮播卡片 */
         .partner-carousel {
             position: relative;
             width: 100%;
-            max-width: 760px;
-            height: 156px;
-            margin: 0 auto 14px;
+            max-width: 780px;
+            height: 196px;
+            margin: 0 auto 18px;
             border-radius: 20px;
             overflow: hidden;
             background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 50%, #EDE9FE 100%);
-            box-shadow: 0 10px 26px -8px rgba(91, 75, 255, 0.24);
+            box-shadow: 0 12px 28px -8px rgba(91, 75, 255, 0.24);
             border: 1px solid rgba(91, 75, 255, 0.16);
         }
         .carousel-slide {
@@ -69,7 +69,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 16px 18px;
+            padding: 18px 20px 26px;
             z-index: 1;
             text-decoration: none;
             color: inherit;
@@ -98,20 +98,20 @@
             max-width: 94%;
         }
         .carousel-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 4px 14px; border-radius: 20px;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 15px; border-radius: 20px;
             background: rgba(91, 75, 255, 0.12);
             color: var(--primary);
-            font-size: 11px; font-weight: 800; letter-spacing: 1px;
-            margin-bottom: 8px;
+            font-size: 11.5px; font-weight: 800; letter-spacing: 1px;
+            margin-bottom: 10px;
         }
         .carousel-title {
-            font-size: 23px; font-weight: 900; line-height: 1.22; margin-bottom: 5px;
+            font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 7px;
             background: linear-gradient(90deg, #1E1B4B 0%, #5B4BFF 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .carousel-sub {
-            font-size: 13px; font-weight: 600; color: #4F46E5;
+            font-size: 13.5px; font-weight: 600; color: #4F46E5;
         }
         .carousel-slide.has-img .carousel-title {
             background: none;
@@ -129,7 +129,7 @@
             border: 1px solid rgba(254, 240, 138, 0.45);
         }
         .carousel-dots {
-            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
             display: flex; gap: 6px; z-index: 5;
         }
         .carousel-dot {
@@ -191,9 +191,9 @@
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
             .hero { padding: 28px 32px 20px; }
-            .partner-carousel { height: 220px; }
-            .carousel-title { font-size: 30px; }
-            .carousel-sub { font-size: 15px; }
+            .partner-carousel { height: 260px; }
+            .carousel-title { font-size: 32px; }
+            .carousel-sub { font-size: 15.5px; }
             .strip-main { padding: 16px 18px 14px; gap: 16px; }
             .strip-logo { width: 60px; height: 60px; font-size: 28px; }
             .strip-name { font-size: 17px; }
@@ -219,7 +219,7 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 轮播图区域：加宽并适配标注区域比例 -->
+            <!-- 长方形高挑轮播卡片 -->
             <div class="partner-carousel" id="partnerCarousel">
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
