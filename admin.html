@@ -35,7 +35,9 @@
         .item-box { background: #f9f9f9; padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #eee; }
         .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .item-meta { font-size: 12px; color: #666; word-break: break-all; }
-        .thumb-preview { width: 64px; height: 36px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        .thumb-preview { width: 84px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        .upload-preview-box { width: 100%; max-width: 360px; height: 144px; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+        .upload-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
 
@@ -59,25 +61,28 @@
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
-        <!-- ⭐ 0. 招商页活动轮播图管理 -->
+        <!-- 0. 招商页活动轮播图管理 -->
         <h2>招商页活动轮播图管理（开奖页顶部）</h2>
         <input type="hidden" id="editPBannerIndex" value="-1">
 
         <div class="form-group">
-            <label>活动标题</label>
-            <input type="text" id="pbTitle" placeholder="如：全球合作伙伴火热招募中">
-        </div>
-        <div class="form-group">
-            <label>副标题</label>
-            <input type="text" id="pbSub" placeholder="如：资源优先 · 高额扶持">
-        </div>
-        <div class="form-group">
             <label>上传活动图</label>
             <input type="file" id="pbFile" accept="image/*" onchange="handlePBFile(this)" style="flex:1;">
         </div>
+        <div class="upload-preview-box" id="pbPreviewBox">
+            <img id="pbPreviewImg" src="" alt="预览">
+        </div>
+        <div class="form-group">
+            <label>活动标题</label>
+            <input type="text" id="pbTitle" placeholder="如：全球合作伙伴火热招募中（纯海报可留空）">
+        </div>
+        <div class="form-group">
+            <label>副标题</label>
+            <input type="text" id="pbSub" placeholder="如：资源优先 · 高额扶持（纯海报可留空）">
+        </div>
         <div class="form-group">
             <label>或图片链接</label>
-            <input type="text" id="pbImageUrl" placeholder="图片 URL（上传本地图或填外链均可，留空显示纯文本轮播）">
+            <input type="text" id="pbImageUrl" placeholder="可填写外链，或由上方本地图片自动生成适配图" oninput="syncPBPreview(this.value)">
         </div>
         <div class="form-group">
             <label>点击跳转链接</label>
@@ -331,35 +336,67 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        // ========== 招商页轮播图 CRUD ==========
-        function compressImageFile(file, maxW, quality, callback) {
+        // ========== 招商页轮播图：自动裁剪适配卡片比例 ==========
+        function syncPBPreview(url) {
+            const box = document.getElementById('pbPreviewBox');
+            const img = document.getElementById('pbPreviewImg');
+            if (url && url.trim()) {
+                img.src = url.trim();
+                box.style.display = 'flex';
+            } else {
+                img.src = '';
+                box.style.display = 'none';
+            }
+        }
+
+        // ⭐ 自动居中裁剪适配卡片横幅比例 (900 x 360) 并压缩
+        function handlePBFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width, h = img.height;
-                    if (w > maxW) {
-                        h = Math.round(h * maxW / w);
-                        w = maxW;
+                    // 目标比例 2.5:1 (900x360)，与卡片长方形比例一致
+                    const targetW = 900;
+                    const targetH = 360;
+                    const targetRatio = targetW / targetH;
+                    const srcRatio = img.width / img.height;
+
+                    let cropW = img.width;
+                    let cropH = img.height;
+                    let cropX = 0;
+                    let cropY = 0;
+
+                    if (srcRatio > targetRatio) {
+                        // 原图更宽，裁左右
+                        cropW = img.height * targetRatio;
+                        cropH = img.height;
+                        cropX = (img.width - cropW) / 2;
+                    } else {
+                        // 原图更高，裁上下
+                        cropW = img.width;
+                        cropH = img.width / targetRatio;
+                        cropY = (img.height - cropH) / 2;
                     }
-                    canvas.width = w;
-                    canvas.height = h;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
                     const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-                    callback(canvas.toDataURL('image/jpeg', quality));
+                    ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
+
+                    const adaptedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('pbImageUrl').value = adaptedBase64;
+                    syncPBPreview(adaptedBase64);
+                };
+                img.onerror = function() {
+                    alert('图片解析失败，请更换 JPG/PNG 格式图片');
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-        }
-
-        function handlePBFile(input) {
-            const file = input.files[0];
-            if (!file) return;
-            compressImageFile(file, 1000, 0.78, (base64) => {
-                document.getElementById('pbImageUrl').value = base64;
-            });
         }
 
         function renderPartnerBanners() {
@@ -378,7 +415,7 @@
                         <div style="display:flex; align-items:center; gap:10px;">
                             ${imgHtml}
                             <div>
-                                <b>${item.title || '无标题轮播图'}</b>
+                                <b>${item.title || (item.imageUrl ? '纯图片海报' : '无标题轮播图')}</b>
                                 <div class="item-meta">${item.subtitle || ''}</div>
                             </div>
                         </div>
@@ -400,7 +437,7 @@
             const imageUrl = document.getElementById('pbImageUrl').value.trim();
             const link = document.getElementById('pbLink').value.trim();
 
-            if (!title && !subtitle && !imageUrl) return alert('请至少填写标题、副标题或上传活动图片');
+            if (!title && !subtitle && !imageUrl) return alert('请至少上传活动图片或填写标题');
 
             const obj = {
                 id: editIndex >= 0 ? currentData.partnerBanners[editIndex].id : Date.now(),
@@ -426,6 +463,7 @@
             document.getElementById('pbSub').value = item.subtitle || '';
             document.getElementById('pbImageUrl').value = item.imageUrl || '';
             document.getElementById('pbLink').value = item.link || '';
+            syncPBPreview(item.imageUrl || '');
             document.getElementById('pbSaveBtn').innerText = '保存修改';
             document.getElementById('pbCancelBtn').style.display = 'inline-block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -438,6 +476,7 @@
             document.getElementById('pbImageUrl').value = '';
             document.getElementById('pbLink').value = '';
             document.getElementById('pbFile').value = '';
+            syncPBPreview('');
             document.getElementById('pbSaveBtn').innerText = '添加轮播图';
             document.getElementById('pbCancelBtn').style.display = 'none';
         }
