@@ -35,8 +35,8 @@
         .item-box { background: #f9f9f9; padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #eee; }
         .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .item-meta { font-size: 12px; color: #666; word-break: break-all; }
-        .thumb-preview { width: 84px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
-        .upload-preview-box { width: 100%; max-width: 360px; height: 144px; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+        .thumb-preview { width: 96px; height: 36px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        .upload-preview-box { width: 100%; max-width: 420px; aspect-ratio: 8 / 3; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
         .upload-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
@@ -74,19 +74,19 @@
         </div>
         <div class="form-group">
             <label>活动标题</label>
-            <input type="text" id="pbTitle" placeholder="如：全球合作伙伴火热招募中（纯海报可留空）">
+            <input type="text" id="pbTitle" placeholder="纯海报图请留空；需要叠加文字再填写">
         </div>
         <div class="form-group">
             <label>副标题</label>
-            <input type="text" id="pbSub" placeholder="如：资源优先 · 高额扶持（纯海报可留空）">
+            <input type="text" id="pbSub" placeholder="纯海报图请留空">
         </div>
         <div class="form-group">
             <label>或图片链接</label>
-            <input type="text" id="pbImageUrl" placeholder="可填写外链，或由上方本地图片自动生成适配图" oninput="syncPBPreview(this.value)">
+            <input type="text" id="pbImageUrl" placeholder="外链或上传后自动填充" oninput="syncPBPreview(this.value)">
         </div>
         <div class="form-group">
             <label>点击跳转链接</label>
-            <input type="text" id="pbLink" placeholder="点击轮播图跳转的 URL（可留空）">
+            <input type="text" id="pbLink" placeholder="点击海报（如立即申请内排资格）跳转的 URL">
         </div>
         <div class="btn-row">
             <button class="save-btn" id="pbSaveBtn" onclick="savePartnerBanner()">添加轮播图</button>
@@ -336,7 +336,6 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        // ========== 招商页轮播图：自动裁剪适配卡片比例 ==========
         function syncPBPreview(url) {
             const box = document.getElementById('pbPreviewBox');
             const img = document.getElementById('pbPreviewImg');
@@ -349,7 +348,7 @@
             }
         }
 
-        // ⭐ 自动居中裁剪适配卡片横幅比例 (900 x 360) 并压缩
+        // ⭐ 严格按 8:3 (1000x375) 比例缩放适配，保留整张海报不裁切皇冠与底部按钮
         function handlePBFile(input) {
             const file = input.files[0];
             if (!file) return;
@@ -358,9 +357,8 @@
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    // 目标比例 2.5:1 (900x360)，与卡片长方形比例一致
-                    const targetW = 900;
-                    const targetH = 360;
+                    const targetW = 1000;
+                    const targetH = 375; // 8:3 匹配 2048x768 原图
                     const targetRatio = targetW / targetH;
                     const srcRatio = img.width / img.height;
 
@@ -370,12 +368,10 @@
                     let cropY = 0;
 
                     if (srcRatio > targetRatio) {
-                        // 原图更宽，裁左右
                         cropW = img.height * targetRatio;
                         cropH = img.height;
                         cropX = (img.width - cropW) / 2;
                     } else {
-                        // 原图更高，裁上下
                         cropW = img.width;
                         cropH = img.width / targetRatio;
                         cropY = (img.height - cropH) / 2;
@@ -387,7 +383,7 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
 
-                    const adaptedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    const adaptedBase64 = canvas.toDataURL('image/jpeg', 0.82);
                     document.getElementById('pbImageUrl').value = adaptedBase64;
                     syncPBPreview(adaptedBase64);
                 };
@@ -488,7 +484,7 @@
             saveAllData();
         }
 
-        // ========== 支付招商卡片 CRUD ==========
+        // 支付招商卡片
         function renderPayCards() {
             const list = document.getElementById('payList');
             list.innerHTML = '';
@@ -584,7 +580,7 @@
             saveAllData();
         }
 
-        // ========== 招商卡片 CRUD ==========
+        // 招商卡片
         function renderPartners() {
             const list = document.getElementById('partnerList');
             list.innerHTML = '';
@@ -677,7 +673,6 @@
             saveAllData();
         }
 
-        // ========== Banner / 游戏原有逻辑 ==========
         function renderBanners() {
             const list = document.getElementById('bannerList');
             list.innerHTML = '';
