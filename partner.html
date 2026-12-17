@@ -43,20 +43,20 @@
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
         .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); text-decoration: none; }
 
-        /* 首屏 Hero 区域 */
-        .hero { padding: 12px 12px 14px; text-align: center; }
+        /* ⭐ 首屏 Hero 区域：与 pay.html 保持一致的内边距 */
+        .hero { padding: 14px 16px 14px; text-align: center; }
 
-        /* ⭐ 按框选区域比例设计：大宽度、高挑饱满的长方形轮播卡片 */
+        /* ⭐ 轮播卡片尺寸与试玩页面(pay.html)的 .hero-banner 完全一致 */
         .partner-carousel {
             position: relative;
             width: 100%;
-            max-width: 780px;
-            height: 196px;
-            margin: 0 auto 18px;
-            border-radius: 20px;
+            max-width: 900px;
+            height: 170px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
             overflow: hidden;
             background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 50%, #EDE9FE 100%);
-            box-shadow: 0 12px 28px -8px rgba(91, 75, 255, 0.24);
+            box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08), 0 2px 8px -2px rgba(91, 75, 255, 0.06);
             border: 1px solid rgba(91, 75, 255, 0.16);
         }
         .carousel-slide {
@@ -69,7 +69,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 18px 20px 26px;
+            padding: 16px 18px 24px;
             z-index: 1;
             text-decoration: none;
             color: inherit;
@@ -98,20 +98,22 @@
             max-width: 94%;
         }
         .carousel-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 4px 15px; border-radius: 20px;
-            background: rgba(91, 75, 255, 0.12);
-            color: var(--primary);
-            font-size: 11.5px; font-weight: 800; letter-spacing: 1px;
-            margin-bottom: 10px;
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 12px; border-radius: 14px;
+            background: #EEF2FF;
+            border: 1px solid rgba(91, 75, 255, 0.22);
+            color: #4F46E5;
+            font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px;
+            margin-bottom: 8px;
         }
         .carousel-title {
-            font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 7px;
-            background: linear-gradient(90deg, #1E1B4B 0%, #5B4BFF 100%);
+            font-size: 23px; font-weight: 900; line-height: 1.2; margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .carousel-sub {
-            font-size: 13.5px; font-weight: 600; color: #4F46E5;
+            font-size: 12px; font-weight: 600; color: #475569;
         }
         .carousel-slide.has-img .carousel-title {
             background: none;
@@ -129,16 +131,16 @@
             border: 1px solid rgba(254, 240, 138, 0.45);
         }
         .carousel-dots {
-            position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
             display: flex; gap: 6px; z-index: 5;
         }
         .carousel-dot {
-            width: 7px; height: 7px; border-radius: 50%;
+            width: 6px; height: 6px; border-radius: 50%;
             background: rgba(91, 75, 255, 0.35);
             cursor: pointer; transition: 0.3s;
         }
         .carousel-dot.active {
-            width: 18px; border-radius: 4px;
+            width: 16px; border-radius: 4px;
             background: var(--primary);
         }
 
@@ -148,9 +150,9 @@
         .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); text-decoration: none; display: inline-block; }
 
         /* 区块标题 */
-        .section-header { text-align: center; margin: 26px 20px 18px; }
+        .section-header { text-align: center; margin: 22px 20px 16px; }
         .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
-        .section-title { font-size: 22px; font-weight: 900; color: var(--text-main); }
+        .section-title { font-size: 21px; font-weight: 900; color: var(--text-main); }
 
         /* 横条卡片列表 */
         .strip-list { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -190,10 +192,11 @@
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .hero { padding: 28px 32px 20px; }
-            .partner-carousel { height: 260px; }
-            .carousel-title { font-size: 32px; }
-            .carousel-sub { font-size: 15.5px; }
+            .hero { padding: 24px 30px 18px; }
+            .partner-carousel { height: 220px; }
+            .carousel-badge { font-size: 11px; padding: 4px 14px; }
+            .carousel-title { font-size: 28px; }
+            .carousel-sub { font-size: 13.5px; }
             .strip-main { padding: 16px 18px 14px; gap: 16px; }
             .strip-logo { width: 60px; height: 60px; font-size: 28px; }
             .strip-name { font-size: 17px; }
@@ -219,7 +222,7 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 长方形高挑轮播卡片 -->
+            <!-- 轮播卡片：尺寸与试玩页面卡片一致 -->
             <div class="partner-carousel" id="partnerCarousel">
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
