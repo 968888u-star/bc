@@ -18,6 +18,23 @@ export async function onRequest(context) {
         }
     ];
 
+    const defaultPartnerBanners = [
+        {
+            id: 1,
+            title: "全球合作伙伴火热招募中",
+            subtitle: "资源优先 · 高额扶持 · 稳定保障",
+            imageUrl: "",
+            link: "partner.html"
+        },
+        {
+            id: 2,
+            title: "共创数字娱乐新纪元",
+            subtitle: "独立注册通道 · 专属推广方案",
+            imageUrl: "",
+            link: ""
+        }
+    ];
+
     const defaultData = {
         notice: "Nova 官方平台，建议收藏本页，方便下次访问。",
         tgLink: "https://t.me/telegram",
@@ -81,7 +98,8 @@ export async function onRequest(context) {
                 details: "核心政策：稳定老牌平台，返点 50% 起。\n裂变模式：支持多级团队分红，下级流水同样计入业绩。\n运营支持：全天候管家级客服对接。"
             }
         ],
-        payCards: defaultPayCards
+        payCards: defaultPayCards,
+        partnerBanners: defaultPartnerBanners
     };
 
     if (method === 'GET') {
@@ -91,12 +109,9 @@ export async function onRequest(context) {
                 data = JSON.stringify(defaultData);
             } else {
                 const parsed = JSON.parse(data);
-                if (!parsed.partners || !Array.isArray(parsed.partners)) {
-                    parsed.partners = defaultData.partners;
-                }
-                if (!parsed.payCards || !Array.isArray(parsed.payCards)) {
-                    parsed.payCards = defaultPayCards;
-                }
+                if (!parsed.partners || !Array.isArray(parsed.partners)) parsed.partners = defaultData.partners;
+                if (!parsed.payCards || !Array.isArray(parsed.payCards)) parsed.payCards = defaultPayCards;
+                if (!parsed.partnerBanners || !Array.isArray(parsed.partnerBanners)) parsed.partnerBanners = defaultPartnerBanners;
                 data = JSON.stringify(parsed);
             }
             return new Response(data, {
