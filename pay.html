@@ -157,7 +157,7 @@
         .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
         .section-title { font-size: 22px; font-weight: 900; color: var(--text-main); }
 
-        /* ⭐ 卡片尺寸、圆角、内边距、字号与 partner.html 完全一致 */
+        /* ⭐ 卡片尺寸与 partner.html 100% 一致 */
         .strip-list {
             max-width: 760px;
             margin: 0 auto;
@@ -184,6 +184,7 @@
             align-items: center;
             gap: 12px;
             padding: 14px 14px 12px;
+            min-height: 80px;
         }
         .strip-logo {
             width: 54px; height: 54px;
@@ -197,18 +198,39 @@
         }
         .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
         .strip-info { flex: 1; min-width: 0; }
-        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
-        .strip-name { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
+
+        /* ⭐ 强制标题单行不换行，保证卡片高度与招商页完全一致 */
+        .strip-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+            flex-wrap: nowrap;
+            overflow: hidden;
+        }
+        .strip-name {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-shrink: 1;
+        }
         .strip-tag {
             font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px;
             background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
         .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
+
         .strip-policy {
             display: inline-block; font-size: 11.5px; font-weight: 700;
             color: var(--primary); background: var(--primary-light);
             padding: 3px 10px; border-radius: 12px; margin-bottom: 3px;
+            white-space: nowrap;
         }
         .strip-desc {
             font-size: 12px; color: var(--text-sub);
@@ -331,7 +353,7 @@
             <div class="section-title">支付通道招募合作方案</div>
         </div>
 
-        <!-- 动态横条卡片（尺寸与招商页完全一致） -->
+        <!-- 动态横条卡片（高度、宽度、圆角与招商页完全一致） -->
         <div class="strip-list" id="payCardGrid"></div>
     </div>
 
@@ -348,14 +370,14 @@
         let tgLink = "";
         const fallbackCards = [
             {
-                name: "微信支付宝银行卡收单",
+                name: "微信支付宝收单",
                 icon: "💳",
                 color: "#EFF6FF",
                 imageUrl: "",
-                tag: "官方直连",
-                tagClass: "blue",
+                tag: "🔥 官方直连",
+                tagClass: "",
                 policy: "高成功率 · 极速开户",
-                desc: "支持微信、支付宝、银联银行卡全场景聚合收单",
+                desc: "支持微信、支付宝、银行卡全场景收单",
                 url: "https://example.com/pay-register",
                 details: "支持微信、支付宝、银行卡多通道聚合收款。\n高并发稳定接口，极速开户，T+0 灵活结算。\n提供独立商户管理后台与实时对账明细。"
             }
