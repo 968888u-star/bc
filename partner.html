@@ -43,10 +43,10 @@
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
         .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); text-decoration: none; }
 
-        /* ⭐ 首屏 Hero 区域：与 pay.html 保持一致的内边距 */
+        /* 首屏 Hero 区域 */
         .hero { padding: 14px 16px 14px; text-align: center; }
 
-        /* ⭐ 轮播卡片尺寸与试玩页面(pay.html)的 .hero-banner 完全一致 */
+        /* 轮播卡片：尺寸与试玩页面一致，图片自适应 cover 铺满 */
         .partner-carousel {
             position: relative;
             width: 100%;
@@ -84,6 +84,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            display: block;
             z-index: 1;
         }
         .carousel-overlay {
@@ -222,7 +224,6 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 轮播卡片：尺寸与试玩页面卡片一致 -->
             <div class="partner-carousel" id="partnerCarousel">
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
@@ -275,23 +276,28 @@
             partnerBannerIndex = 0;
 
             banners.forEach((item, index) => {
+                const hasImg = !!(item.imageUrl && item.imageUrl.trim());
+                const hasText = !!(item.title || item.subtitle);
                 const slide = document.createElement('div');
-                slide.className = `carousel-slide ${index === 0 ? 'active' : ''} ${item.imageUrl ? 'has-img' : ''}`;
+                slide.className = `carousel-slide ${index === 0 ? 'active' : ''} ${hasImg ? 'has-img' : ''}`;
                 slide.id = `p-slide-${index}`;
 
-                if (item.imageUrl) {
-                    slide.innerHTML += `<img src="${item.imageUrl}" alt="${item.title || '活动图'}">`;
-                    slide.innerHTML += `<div class="carousel-overlay"></div>`;
+                if (hasImg) {
+                    slide.innerHTML += `<img src="${item.imageUrl.trim()}" alt="${item.title || '活动图'}">`;
+                    if (hasText) {
+                        slide.innerHTML += `<div class="carousel-overlay"></div>`;
+                    }
                 }
 
-                const hasText = item.title || item.subtitle;
-                slide.innerHTML += `
-                    <div class="carousel-content">
-                        <div class="carousel-badge">✦ GLOBAL PARTNER PROGRAM ✦</div>
-                        ${hasText ? `<div class="carousel-title">${item.title || ''}</div>` : ''}
-                        ${item.subtitle ? `<div class="carousel-sub">${item.subtitle}</div>` : ''}
-                    </div>
-                `;
+                if (hasText) {
+                    slide.innerHTML += `
+                        <div class="carousel-content">
+                            <div class="carousel-badge">✦ GLOBAL PARTNER PROGRAM ✦</div>
+                            ${item.title ? `<div class="carousel-title">${item.title}</div>` : ''}
+                            ${item.subtitle ? `<div class="carousel-sub">${item.subtitle}</div>` : ''}
+                        </div>
+                    `;
+                }
 
                 if (item.link && item.link.trim()) {
                     slide.style.cursor = 'pointer';
