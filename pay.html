@@ -79,48 +79,100 @@
             padding: 14px 16px 14px;
         }
 
-        /* ⭐ 进一步压缩高度的蓝色海报卡片 */
+        /* ⭐ 仅替换背景风格：紫金烈焰奢华风，前景原内容不变 */
         .hero-banner {
             position: relative;
             max-width: 900px;
             margin: 0 auto 14px;
-            padding: 14px 14px 14px;
+            padding: 16px 14px;
             border-radius: 18px;
             background:
-                radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.28), transparent 40%),
-                radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.28), transparent 42%),
-                linear-gradient(135deg, #0B1B3F 0%, #17347A 52%, #1D4ED8 100%);
+                radial-gradient(circle at 16% 28%, rgba(255, 200, 40, 0.42), transparent 38%),
+                radial-gradient(circle at 84% 26%, rgba(255, 61, 0, 0.48), transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(180, 70, 255, 0.35), transparent 52%),
+                linear-gradient(135deg, #140326 0%, #2D0854 42%, #4A0D4F 72%, #1A042E 100%);
+            border: 1.5px solid rgba(245, 197, 66, 0.72);
             color: #FFFFFF;
             overflow: hidden;
-            box-shadow: 0 10px 24px rgba(15, 38, 92, 0.25);
+            box-shadow:
+                0 12px 28px rgba(20, 3, 38, 0.55),
+                0 0 22px rgba(245, 197, 66, 0.25),
+                inset 0 0 24px rgba(255, 196, 0, 0.16);
             text-align: center;
         }
+
+        /* 背景烈焰流光层 */
         .hero-banner::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
-            background-size: 26px 26px;
+            background:
+                conic-gradient(from 120deg at 80% 30%, transparent 0deg, rgba(255, 152, 0, 0.28) 40deg, transparent 90deg),
+                conic-gradient(from 220deg at 18% 35%, transparent 0deg, rgba(190, 90, 255, 0.3) 45deg, transparent 95deg);
             pointer-events: none;
+            z-index: 0;
         }
+
+        /* 背景金色光晕边框高光 */
         .hero-banner::after {
             content: '';
             position: absolute;
-            right: -50px; bottom: -50px;
-            width: 150px; height: 150px;
-            border-radius: 50%;
-            border: 1px solid rgba(147, 197, 253, 0.25);
-            box-shadow: 0 0 0 20px rgba(147, 197, 253, 0.06);
+            inset: 4px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 236, 150, 0.28);
             pointer-events: none;
+            z-index: 1;
         }
+
+        /* 纯背景奢华装饰元素（皇冠/扑克/777/金币，无框选文字模块） */
+        .bg-decor {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-decor .deco-left {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.32;
+            filter: drop-shadow(0 0 8px rgba(255, 200, 50, 0.8));
+            font-size: 26px;
+            user-select: none;
+        }
+        .bg-decor .deco-right {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.28;
+            filter: drop-shadow(0 0 8px rgba(255, 80, 0, 0.85));
+            font-size: 24px;
+            user-select: none;
+        }
+        .bg-decor .deco-777 {
+            font-size: 17px;
+            font-weight: 900;
+            font-style: italic;
+            color: #FFD54F;
+            text-shadow: 0 0 8px #FF3D00;
+            margin: 0 2px;
+        }
+
         .banner-badge {
             display: inline-flex; align-items: center; justify-content: center; gap: 4px;
             padding: 3px 11px; border-radius: 14px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(147, 197, 253, 0.38);
-            color: #BAE6FD;
+            background: rgba(20, 4, 38, 0.55);
+            border: 1px solid rgba(245, 197, 66, 0.6);
+            color: #FFE89E;
             font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px;
             margin-bottom: 6px;
             position: relative; z-index: 2;
@@ -132,17 +184,19 @@
             line-height: 1.18;
             margin-bottom: 6px;
             position: relative; z-index: 2;
-            background: linear-gradient(180deg, #FFFFFF 25%, #BFDBFE 100%);
+            background: linear-gradient(180deg, #FFFFFF 15%, #FFE680 65%, #FFB300 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
         }
         .banner-sub {
             font-size: 11.5px;
-            color: rgba(226, 232, 240, 0.92);
+            color: rgba(248, 240, 255, 0.95);
             line-height: 1.45;
             max-width: 540px;
             margin: 0 auto 8px;
             position: relative; z-index: 2;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
         }
         .banner-million {
             display: inline-flex;
@@ -150,15 +204,15 @@
             justify-content: center;
             padding: 3px 12px;
             border-radius: 16px;
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.22), rgba(56, 189, 248, 0.22));
-            border: 1px solid rgba(250, 204, 21, 0.55);
-            color: #FEF08A;
+            background: linear-gradient(90deg, rgba(183, 28, 28, 0.85), rgba(255, 111, 0, 0.85));
+            border: 1px solid #FFD54F;
+            color: #FFF8DC;
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.4px;
             position: relative; z-index: 2;
             white-space: nowrap;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 3px 12px rgba(255, 61, 0, 0.45);
         }
 
         /* 双按钮 */
@@ -309,11 +363,13 @@
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
             .hero { padding: 24px 30px 18px; }
-            .hero-banner { padding: 20px 28px; }
+            .hero-banner { padding: 22px 28px; }
             .banner-badge { font-size: 11px; padding: 4px 14px; }
             .banner-title { font-size: 28px; }
             .banner-sub { font-size: 13.5px; }
             .banner-million { font-size: 12px; padding: 4px 16px; }
+            .bg-decor .deco-left { font-size: 36px; left: 22px; opacity: 0.38; }
+            .bg-decor .deco-right { font-size: 34px; right: 22px; opacity: 0.34; }
         }
     </style>
 </head>
@@ -334,9 +390,24 @@
     </div>
 
     <div class="app-container">
-        <!-- 首屏：更紧凑海报卡片，保留图二框选内容与模板文案 -->
+        <!-- 首屏：紫金奢华背景，前景内容与文案完全不变 -->
         <div class="hero">
             <div class="hero-banner">
+                <!-- 纯背景暗纹装饰（皇冠/扑克/777/金币/火箭，不含框选文字与特权模块） -->
+                <div class="bg-decor">
+                    <div class="deco-left">
+                        <span>👑</span>
+                        <span>♠️</span>
+                        <span>♥️</span>
+                        <span class="deco-777">777</span>
+                    </div>
+                    <div class="deco-right">
+                        <span>🪙</span>
+                        <span>🚀</span>
+                        <span>🪙</span>
+                    </div>
+                </div>
+
                 <div class="banner-badge">✦ GLOBAL PAYMENT CHANNEL RECRUITMENT ✦</div>
                 <div class="banner-title">全球招募支付通道</div>
                 <div class="banner-sub">
