@@ -46,7 +46,7 @@
         /* 首屏 Hero 区域 */
         .hero { padding: 14px 16px 14px; text-align: center; }
 
-        /* 轮播卡片：尺寸与试玩页面一致 */
+        /* 轮播卡片：保持原尺寸，改为完整展示+模糊背景填充 */
         .partner-carousel {
             position: relative;
             width: 100%;
@@ -55,8 +55,8 @@
             margin: 0 auto 14px;
             border-radius: 18px;
             overflow: hidden;
-            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 50%, #EDE9FE 100%);
-            box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08), 0 2px 8px -2px rgba(91, 75, 255, 0.06);
+            background: #120426;
+            box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.16), 0 2px 8px -2px rgba(91, 75, 255, 0.08);
             border: 1px solid rgba(91, 75, 255, 0.16);
         }
         .carousel-slide {
@@ -69,21 +69,36 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 16px 18px 24px;
+            padding: 0;
             z-index: 1;
             text-decoration: none;
             color: inherit;
+            overflow: hidden;
         }
         .carousel-slide.active {
             opacity: 1;
             z-index: 2;
         }
-        .carousel-slide img {
+
+        /* ⭐ 模糊底图：自动填充左右或上下空余，颜色与海报一致 */
+        .carousel-bg {
+            position: absolute;
+            inset: -16px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(16px) brightness(0.62);
+            transform: scale(1.12);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ⭐ 主图：contain 完整显示，绝不裁切皇冠、文字和按钮 */
+        .carousel-slide img.carousel-main-img {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             display: block;
             z-index: 1;
@@ -98,6 +113,7 @@
             position: relative;
             z-index: 3;
             max-width: 94%;
+            padding: 16px 18px;
         }
         .carousel-badge {
             display: inline-flex; align-items: center; gap: 5px;
@@ -133,17 +149,18 @@
             border: 1px solid rgba(254, 240, 138, 0.45);
         }
         .carousel-dots {
-            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
             display: flex; gap: 6px; z-index: 5;
         }
         .carousel-dot {
             width: 6px; height: 6px; border-radius: 50%;
-            background: rgba(91, 75, 255, 0.35);
+            background: rgba(255, 255, 255, 0.45);
             cursor: pointer; transition: 0.3s;
         }
         .carousel-dot.active {
             width: 16px; border-radius: 4px;
-            background: var(--primary);
+            background: #FDE047;
+            box-shadow: 0 0 8px rgba(253, 224, 71, 0.8);
         }
 
         .hero-sub { font-size: 14.5px; color: var(--text-sub); line-height: 1.7; max-width: 640px; margin: 0 auto 22px; }
@@ -224,7 +241,6 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 轮播卡片：尺寸与试玩页面卡片一致 -->
             <div class="partner-carousel" id="partnerCarousel">
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
@@ -277,14 +293,17 @@
             partnerBannerIndex = 0;
 
             banners.forEach((item, index) => {
-                const hasImg = !!(item.imageUrl && item.imageUrl.trim());
+                const imgSrc = item.imageUrl && item.imageUrl.trim() ? item.imageUrl.trim() : '';
+                const hasImg = !!imgSrc;
                 const hasText = !!(item.title || item.subtitle);
                 const slide = document.createElement('div');
                 slide.className = `carousel-slide ${index === 0 ? 'active' : ''} ${hasImg ? 'has-img' : ''}`;
                 slide.id = `p-slide-${index}`;
 
                 if (hasImg) {
-                    slide.innerHTML += `<img src="${item.imageUrl.trim()}" alt="${item.title || '活动图'}">`;
+                    // 模糊背景层 + contain 主图（完整显示不裁切）
+                    slide.innerHTML += `<div class="carousel-bg" style="background-image:url('${imgSrc}')"></div>`;
+                    slide.innerHTML += `<img class="carousel-main-img" src="${imgSrc}" alt="${item.title || '活动图'}">`;
                     if (hasText) {
                         slide.innerHTML += `<div class="carousel-overlay"></div>`;
                     }
