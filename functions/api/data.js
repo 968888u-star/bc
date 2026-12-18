@@ -48,6 +48,8 @@ export async function onRequest(context) {
 
     const defaultData = {
         notice: "Nova 官方平台，建议收藏本页，方便下次访问。",
+        partnerNotice: "开奖页专属公告：全球合作伙伴火热招募中，资源优先、高额扶持！",
+        payNotice: "试玩页专属公告：诚寻全球优质支付通道合作，年入百万不是梦！",
         tgLink: "https://t.me/telegram",
         banners: [
             {
@@ -125,6 +127,8 @@ export async function onRequest(context) {
                 if (!parsed.payCards || !Array.isArray(parsed.payCards)) parsed.payCards = defaultPayCards;
                 if (!parsed.partnerBanners || !Array.isArray(parsed.partnerBanners)) parsed.partnerBanners = defaultPartnerBanners;
                 if (!parsed.payBanners || !Array.isArray(parsed.payBanners)) parsed.payBanners = defaultPayBanners;
+                if (!parsed.partnerNotice) parsed.partnerNotice = defaultData.partnerNotice;
+                if (!parsed.payNotice) parsed.payNotice = defaultData.payNotice;
                 data = JSON.stringify(parsed);
             }
             return new Response(data, {
