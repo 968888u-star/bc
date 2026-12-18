@@ -35,8 +35,8 @@
         .item-box { background: #f9f9f9; padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #eee; }
         .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .item-meta { font-size: 12px; color: #666; word-break: break-all; }
-        .thumb-preview { width: 96px; height: 36px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
-        .upload-preview-box { width: 100%; max-width: 420px; aspect-ratio: 8 / 3; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+        .thumb-preview { width: 84px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        .upload-preview-box { width: 100%; max-width: 360px; height: 144px; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
         .upload-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
@@ -74,19 +74,19 @@
         </div>
         <div class="form-group">
             <label>活动标题</label>
-            <input type="text" id="pbTitle" placeholder="纯海报图请留空；需要叠加文字再填写">
+            <input type="text" id="pbTitle" placeholder="如：全球合作伙伴火热招募中（纯海报可留空）">
         </div>
         <div class="form-group">
             <label>副标题</label>
-            <input type="text" id="pbSub" placeholder="纯海报图请留空">
+            <input type="text" id="pbSub" placeholder="如：资源优先 · 高额扶持（纯海报可留空）">
         </div>
         <div class="form-group">
             <label>或图片链接</label>
-            <input type="text" id="pbImageUrl" placeholder="外链或上传后自动填充" oninput="syncPBPreview(this.value)">
+            <input type="text" id="pbImageUrl" placeholder="可填写外链，或由上方本地图片自动生成适配图" oninput="syncPBPreview(this.value)">
         </div>
         <div class="form-group">
             <label>点击跳转链接</label>
-            <input type="text" id="pbLink" placeholder="点击海报（如立即申请内排资格）跳转的 URL">
+            <input type="text" id="pbLink" placeholder="点击轮播图跳转的 URL（可留空）">
         </div>
         <div class="btn-row">
             <button class="save-btn" id="pbSaveBtn" onclick="savePartnerBanner()">添加轮播图</button>
@@ -96,8 +96,47 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
+        <!-- ⭐ 0.5 试玩页活动轮播图管理 -->
+        <h2>试玩页活动轮播图管理（支付页顶部）</h2>
+        <input type="hidden" id="editPayBannerIndex" value="-1">
+
+        <div class="form-group">
+            <label>上传活动图</label>
+            <input type="file" id="payBFile" accept="image/*" onchange="handlePayBFile(this)" style="flex:1;">
+        </div>
+        <div class="upload-preview-box" id="payBPreviewBox">
+            <img id="payBPreviewImg" src="" alt="预览">
+        </div>
+        <div class="form-group">
+            <label>活动标题</label>
+            <input type="text" id="payBTitle" placeholder="如：全球招募支付通道（纯海报可留空）">
+        </div>
+        <div class="form-group">
+            <label>副标题</label>
+            <input type="text" id="payBSub" placeholder="支付通道说明文案（纯海报可留空）">
+        </div>
+        <div class="form-group">
+            <label>高亮胶囊</label>
+            <input type="text" id="payBHighlight" placeholder="如：🔥 诚寻通道合作 · 年入百万不是梦">
+        </div>
+        <div class="form-group">
+            <label>或图片链接</label>
+            <input type="text" id="payBImageUrl" placeholder="可填写外链，或由上方本地图片自动生成" oninput="syncPayBPreview(this.value)">
+        </div>
+        <div class="form-group">
+            <label>点击跳转链接</label>
+            <input type="text" id="payBLink" placeholder="点击轮播图跳转的 URL（可留空）">
+        </div>
+        <div class="btn-row">
+            <button class="save-btn" id="payBSaveBtn" onclick="savePayBanner()">添加轮播图</button>
+            <button class="cancel-btn" id="payBCancelBtn" onclick="cancelEditPayBanner()">取消编辑</button>
+        </div>
+        <div class="item-list" id="payBList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+
         <!-- 1. 支付招商卡片管理 -->
-        <h2>支付招商卡片管理（试玩页）</h2>
+        <h2>支付招商卡片管理（试玩页下方）</h2>
         <input type="hidden" id="editPayIndex" value="-1">
 
         <div class="form-group">
@@ -152,7 +191,7 @@
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 2. 招商页卡片管理 -->
-        <h2>招商页横条卡片管理（开奖页）</h2>
+        <h2>招商页横条卡片管理（开奖页下方）</h2>
         <input type="hidden" id="editPartnerIndex" value="-1">
 
         <div class="form-group">
@@ -288,7 +327,7 @@
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [] };
+        let currentData = { notice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -324,11 +363,13 @@
                 if (!currentData.partners) currentData.partners = [];
                 if (!currentData.payCards) currentData.payCards = [];
                 if (!currentData.partnerBanners) currentData.partnerBanners = [];
+                if (!currentData.payBanners) currentData.payBanners = [];
                 if (!currentData.tgLink) currentData.tgLink = "";
                 
                 document.getElementById('noticeInput').value = currentData.notice || "";
                 document.getElementById('tgLinkInput').value = currentData.tgLink || "";
                 renderPartnerBanners();
+                renderPayBanners();
                 renderPayCards();
                 renderPartners();
                 renderBanners();
@@ -336,63 +377,50 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        function syncPBPreview(url) {
-            const box = document.getElementById('pbPreviewBox');
-            const img = document.getElementById('pbPreviewImg');
-            if (url && url.trim()) {
-                img.src = url.trim();
-                box.style.display = 'flex';
-            } else {
-                img.src = '';
-                box.style.display = 'none';
-            }
-        }
-
-        // ⭐ 严格按 8:3 (1000x375) 比例缩放适配，保留整张海报不裁切皇冠与底部按钮
-        function handlePBFile(input) {
-            const file = input.files[0];
-            if (!file) return;
-
+        // 通用图片裁剪适配 (900x360 居中铺满)
+        function cropAdaptImage(file, targetW, targetH, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    const targetW = 1000;
-                    const targetH = 375; // 8:3 匹配 2048x768 原图
                     const targetRatio = targetW / targetH;
                     const srcRatio = img.width / img.height;
-
-                    let cropW = img.width;
-                    let cropH = img.height;
-                    let cropX = 0;
-                    let cropY = 0;
-
+                    let cropW = img.width, cropH = img.height, cropX = 0, cropY = 0;
                     if (srcRatio > targetRatio) {
                         cropW = img.height * targetRatio;
-                        cropH = img.height;
                         cropX = (img.width - cropW) / 2;
                     } else {
-                        cropW = img.width;
                         cropH = img.width / targetRatio;
                         cropY = (img.height - cropH) / 2;
                     }
-
                     const canvas = document.createElement('canvas');
                     canvas.width = targetW;
                     canvas.height = targetH;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
-
-                    const adaptedBase64 = canvas.toDataURL('image/jpeg', 0.82);
-                    document.getElementById('pbImageUrl').value = adaptedBase64;
-                    syncPBPreview(adaptedBase64);
+                    callback(canvas.toDataURL('image/jpeg', quality));
                 };
-                img.onerror = function() {
-                    alert('图片解析失败，请更换 JPG/PNG 格式图片');
-                };
+                img.onerror = function() { alert('图片解析失败，请更换 JPG/PNG 图片'); };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        // ========== 招商页轮播图 ==========
+        function syncPBPreview(url) {
+            const box = document.getElementById('pbPreviewBox');
+            const img = document.getElementById('pbPreviewImg');
+            if (url && url.trim()) { img.src = url.trim(); box.style.display = 'flex'; }
+            else { img.src = ''; box.style.display = 'none'; }
+        }
+
+        function handlePBFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+            cropAdaptImage(file, 900, 360, 0.8, (base64) => {
+                document.getElementById('pbImageUrl').value = base64;
+                syncPBPreview(base64);
+            });
         }
 
         function renderPartnerBanners() {
@@ -432,20 +460,10 @@
             const subtitle = document.getElementById('pbSub').value.trim();
             const imageUrl = document.getElementById('pbImageUrl').value.trim();
             const link = document.getElementById('pbLink').value.trim();
-
             if (!title && !subtitle && !imageUrl) return alert('请至少上传活动图片或填写标题');
-
-            const obj = {
-                id: editIndex >= 0 ? currentData.partnerBanners[editIndex].id : Date.now(),
-                title, subtitle, imageUrl, link
-            };
-
-            if (editIndex >= 0) {
-                currentData.partnerBanners[editIndex] = obj;
-            } else {
-                currentData.partnerBanners.push(obj);
-            }
-
+            const obj = { id: editIndex >= 0 ? currentData.partnerBanners[editIndex].id : Date.now(), title, subtitle, imageUrl, link };
+            if (editIndex >= 0) currentData.partnerBanners[editIndex] = obj;
+            else currentData.partnerBanners.push(obj);
             cancelEditPBanner();
             renderPartnerBanners();
             saveAllData();
@@ -484,7 +502,106 @@
             saveAllData();
         }
 
-        // 支付招商卡片
+        // ========== 试玩页轮播图 ==========
+        function syncPayBPreview(url) {
+            const box = document.getElementById('payBPreviewBox');
+            const img = document.getElementById('payBPreviewImg');
+            if (url && url.trim()) { img.src = url.trim(); box.style.display = 'flex'; }
+            else { img.src = ''; box.style.display = 'none'; }
+        }
+
+        function handlePayBFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+            cropAdaptImage(file, 900, 360, 0.8, (base64) => {
+                document.getElementById('payBImageUrl').value = base64;
+                syncPayBPreview(base64);
+            });
+        }
+
+        function renderPayBanners() {
+            const list = document.getElementById('payBList');
+            list.innerHTML = '';
+            if (currentData.payBanners.length === 0) {
+                list.innerHTML = '<div class="item-meta">暂无轮播图，请在上方添加。</div>';
+                return;
+            }
+            currentData.payBanners.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-box';
+                const imgHtml = item.imageUrl ? `<img src="${item.imageUrl}" class="thumb-preview">` : `<span style="font-size:20px;">🖼️</span>`;
+                div.innerHTML = `
+                    <div class="item-top">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            ${imgHtml}
+                            <div>
+                                <b>${item.title || (item.imageUrl ? '纯图片海报' : '无标题轮播图')}</b>
+                                <div class="item-meta">${item.subtitle || ''}</div>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="edit" onclick="editPayBanner(${index})">编辑</button>
+                            <button class="delete" onclick="deletePayBanner(${index})">删除</button>
+                        </div>
+                    </div>
+                    <div class="item-meta">高亮：${item.highlight || '无'} ｜ 跳转：${item.link || '无跳转'}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function savePayBanner() {
+            const editIndex = parseInt(document.getElementById('editPayBannerIndex').value);
+            const title = document.getElementById('payBTitle').value.trim();
+            const subtitle = document.getElementById('payBSub').value.trim();
+            const highlight = document.getElementById('payBHighlight').value.trim();
+            const imageUrl = document.getElementById('payBImageUrl').value.trim();
+            const link = document.getElementById('payBLink').value.trim();
+            if (!title && !subtitle && !highlight && !imageUrl) return alert('请至少上传活动图片或填写标题');
+            const obj = { id: editIndex >= 0 ? currentData.payBanners[editIndex].id : Date.now(), title, subtitle, highlight, imageUrl, link };
+            if (editIndex >= 0) currentData.payBanners[editIndex] = obj;
+            else currentData.payBanners.push(obj);
+            cancelEditPayBanner();
+            renderPayBanners();
+            saveAllData();
+        }
+
+        function editPayBanner(index) {
+            const item = currentData.payBanners[index];
+            if (!item) return;
+            document.getElementById('editPayBannerIndex').value = index;
+            document.getElementById('payBTitle').value = item.title || '';
+            document.getElementById('payBSub').value = item.subtitle || '';
+            document.getElementById('payBHighlight').value = item.highlight || '';
+            document.getElementById('payBImageUrl').value = item.imageUrl || '';
+            document.getElementById('payBLink').value = item.link || '';
+            syncPayBPreview(item.imageUrl || '');
+            document.getElementById('payBSaveBtn').innerText = '保存修改';
+            document.getElementById('payBCancelBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditPayBanner() {
+            document.getElementById('editPayBannerIndex').value = '-1';
+            document.getElementById('payBTitle').value = '';
+            document.getElementById('payBSub').value = '';
+            document.getElementById('payBHighlight').value = '';
+            document.getElementById('payBImageUrl').value = '';
+            document.getElementById('payBLink').value = '';
+            document.getElementById('payBFile').value = '';
+            syncPayBPreview('');
+            document.getElementById('payBSaveBtn').innerText = '添加轮播图';
+            document.getElementById('payBCancelBtn').style.display = 'none';
+        }
+
+        function deletePayBanner(index) {
+            if (!confirm('确定要删除这张轮播图吗？')) return;
+            currentData.payBanners.splice(index, 1);
+            renderPayBanners();
+            saveAllData();
+        }
+
+        // ========== 支付招商卡片 CRUD ==========
         function renderPayCards() {
             const list = document.getElementById('payList');
             list.innerHTML = '';
@@ -525,12 +642,10 @@
             const btnText = document.getElementById('payBtnText').value.trim();
             const url = document.getElementById('payUrl').value.trim();
             const details = document.getElementById('payDetails').value.trim();
-
             if (!name) return alert('请输入方案名称');
             const cardObj = { id: editIndex >= 0 ? currentData.payCards[editIndex].id : Date.now(), name, icon, color, imageUrl, tag, tagClass, policy, desc, btnText, url, details };
             if (editIndex >= 0) currentData.payCards[editIndex] = cardObj;
             else currentData.payCards.push(cardObj);
-
             cancelEditPay();
             renderPayCards();
             saveAllData();
@@ -580,7 +695,7 @@
             saveAllData();
         }
 
-        // 招商卡片
+        // ========== 招商卡片 CRUD ==========
         function renderPartners() {
             const list = document.getElementById('partnerList');
             list.innerHTML = '';
@@ -620,12 +735,10 @@
             const desc = document.getElementById('partnerDesc').value.trim();
             const url = document.getElementById('partnerUrl').value.trim();
             const details = document.getElementById('partnerDetails').value.trim();
-
             if (!name) return alert('请输入项目名称');
             const cardObj = { id: editIndex >= 0 ? currentData.partners[editIndex].id : Date.now(), name, icon, color, imageUrl, tag, tagClass, policy, desc, url, details };
             if (editIndex >= 0) currentData.partners[editIndex] = cardObj;
             else currentData.partners.push(cardObj);
-
             cancelEditPartner();
             renderPartners();
             saveAllData();
@@ -673,6 +786,7 @@
             saveAllData();
         }
 
+        // ========== Banner / 游戏原有逻辑 ==========
         function renderBanners() {
             const list = document.getElementById('bannerList');
             list.innerHTML = '';
