@@ -44,9 +44,9 @@
         .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); text-decoration: none; }
 
         /* 首屏 Hero 区域 */
-        .hero { padding: 14px 16px 14px; text-align: center; }
+        .hero { padding: 14px 16px 10px; text-align: center; }
 
-        /* 轮播卡片：尺寸与试玩页面一致 */
+        /* 轮播卡片 */
         .partner-carousel {
             position: relative;
             width: 100%;
@@ -74,82 +74,52 @@
             text-decoration: none;
             color: inherit;
         }
-        .carousel-slide.active {
-            opacity: 1;
-            z-index: 2;
-        }
-        .carousel-slide img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            z-index: 1;
-        }
-        .carousel-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%);
-            z-index: 2;
-        }
-        .carousel-content {
-            position: relative;
-            z-index: 3;
-            max-width: 94%;
-        }
-        .carousel-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 3px 12px; border-radius: 14px;
-            background: #EEF2FF;
-            border: 1px solid rgba(91, 75, 255, 0.22);
-            color: #4F46E5;
-            font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-        .carousel-title {
-            font-size: 23px; font-weight: 900; line-height: 1.2; margin-bottom: 6px;
-            letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .carousel-sub {
-            font-size: 12px; font-weight: 600; color: #475569;
-        }
-        .carousel-slide.has-img .carousel-title {
-            background: none;
-            -webkit-text-fill-color: #FFFFFF;
-            color: #FFFFFF;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.55);
-        }
-        .carousel-slide.has-img .carousel-sub {
-            color: rgba(255,255,255,0.92);
-            text-shadow: 0 1px 4px rgba(0,0,0,0.65);
-        }
-        .carousel-slide.has-img .carousel-badge {
-            background: rgba(0,0,0,0.35);
-            color: #FEF08A;
-            border: 1px solid rgba(254, 240, 138, 0.45);
-        }
-        .carousel-dots {
-            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-            display: flex; gap: 6px; z-index: 5;
-        }
-        .carousel-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: rgba(91, 75, 255, 0.35);
-            cursor: pointer; transition: 0.3s;
-        }
-        .carousel-dot.active {
-            width: 16px; border-radius: 4px;
-            background: var(--primary);
-        }
+        .carousel-slide.active { opacity: 1; z-index: 2; }
+        .carousel-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 1; }
+        .carousel-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%); z-index: 2; }
+        .carousel-content { position: relative; z-index: 3; max-width: 94%; }
+        .carousel-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px; border-radius: 14px; background: #EEF2FF; border: 1px solid rgba(91, 75, 255, 0.22); color: #4F46E5; font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .carousel-title { font-size: 23px; font-weight: 900; line-height: 1.2; margin-bottom: 6px; letter-spacing: 0.5px; background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .carousel-sub { font-size: 12px; font-weight: 600; color: #475569; }
+        .carousel-slide.has-img .carousel-title { background: none; -webkit-text-fill-color: #FFFFFF; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
+        .carousel-slide.has-img .carousel-sub { color: rgba(255,255,255,0.92); text-shadow: 0 1px 4px rgba(0,0,0,0.65); }
+        .carousel-slide.has-img .carousel-badge { background: rgba(0,0,0,0.35); color: #FEF08A; border: 1px solid rgba(254, 240, 138, 0.45); }
+        .carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+        .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(91, 75, 255, 0.35); cursor: pointer; transition: 0.3s; }
+        .carousel-dot.active { width: 16px; border-radius: 4px; background: var(--primary); }
 
         .hero-sub { font-size: 14.5px; color: var(--text-sub); line-height: 1.7; max-width: 640px; margin: 0 auto 22px; }
         .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
         .btn-primary { background: linear-gradient(135deg, #5B4BFF, #7C3AED); color: #fff; font-weight: 700; padding: 13px 28px; border-radius: 30px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32); }
         .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); text-decoration: none; display: inline-block; }
+
+        /* ⭐ 新增：与主页一致的跑马灯公告栏 */
+        .notice-bar {
+            margin: 16px auto 4px;
+            max-width: 900px;
+            background: #fff;
+            border-radius: 30px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #666;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(91, 75, 255, 0.12);
+            overflow: hidden;
+            text-align: left;
+        }
+        .notice-dot {
+            width: 8px; height: 8px;
+            background: linear-gradient(135deg, #8C52FF, #38BDF8);
+            border-radius: 50%;
+            box-shadow: 0 0 5px #8C52FF;
+            flex-shrink: 0;
+        }
+        .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+        .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
         /* 区块标题 */
         .section-header { text-align: center; margin: 22px 20px 16px; }
@@ -194,7 +164,7 @@
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .hero { padding: 24px 30px 18px; }
+            .hero { padding: 24px 30px 14px; }
             .partner-carousel { height: 220px; }
             .carousel-badge { font-size: 11px; padding: 4px 14px; }
             .carousel-title { font-size: 28px; }
@@ -224,7 +194,6 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 轮播卡片：尺寸与试玩页面卡片一致 -->
             <div class="partner-carousel" id="partnerCarousel">
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
@@ -236,6 +205,14 @@
             <div class="hero-actions">
                 <button class="btn-primary" onclick="contactPartner()">立即咨询尊享入驻</button>
                 <a class="btn-secondary" href="index.html">浏览官方大厅</a>
+            </div>
+
+            <!-- ⭐ 标注区域新增：跑马灯公告栏 -->
+            <div class="notice-bar">
+                <div class="notice-dot"></div>
+                <div class="marquee-wrap">
+                    <div class="marquee-content" id="noticeText">加载中...</div>
+                </div>
             </div>
         </div>
 
@@ -285,9 +262,7 @@
 
                 if (hasImg) {
                     slide.innerHTML += `<img src="${item.imageUrl.trim()}" alt="${item.title || '活动图'}">`;
-                    if (hasText) {
-                        slide.innerHTML += `<div class="carousel-overlay"></div>`;
-                    }
+                    if (hasText) slide.innerHTML += `<div class="carousel-overlay"></div>`;
                 }
 
                 if (hasText) {
@@ -316,9 +291,7 @@
                 dotsContainer.appendChild(dot);
             });
 
-            if (partnerBannerTotal > 1) {
-                startPartnerBannerAuto();
-            }
+            if (partnerBannerTotal > 1) startPartnerBannerAuto();
         }
 
         function switchPartnerBanner(index) {
@@ -420,6 +393,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     partnerTgLink = data.tgLink || "";
+                    document.getElementById('noticeText').innerText = data.notice || "Nova 官方平台，建议收藏本页，方便下次访问。";
                     renderPartnerCarousel(data.partnerBanners);
                     if (data.partners && Array.isArray(data.partners)) {
                         renderProjects(data.partners);
@@ -427,6 +401,7 @@
                     }
                 }
             } catch (e) {}
+            document.getElementById('noticeText').innerText = "Nova 官方平台，建议收藏本页，方便下次访问。";
             renderPartnerCarousel([]);
             renderProjects([
                 {
