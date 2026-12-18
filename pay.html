@@ -44,9 +44,9 @@
         .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
 
         /* 首屏 Hero 区域 */
-        .hero { padding: 14px 16px 14px; text-align: center; }
+        .hero { padding: 14px 16px 10px; text-align: center; }
 
-        /* ⭐ 与开奖页一致的轮播卡片尺寸 */
+        /* 轮播卡片 */
         .partner-carousel {
             position: relative;
             width: 100%;
@@ -59,118 +59,55 @@
             box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08), 0 2px 8px -2px rgba(91, 75, 255, 0.06);
             border: 1px solid rgba(91, 75, 255, 0.16);
         }
-        .carousel-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.55s ease-in-out;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 14px 16px 22px;
-            z-index: 1;
-            text-decoration: none;
-            color: inherit;
-        }
-        .carousel-slide.active {
-            opacity: 1;
-            z-index: 2;
-        }
-        .carousel-slide img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            z-index: 1;
-        }
-        .carousel-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%);
-            z-index: 2;
-        }
-        .carousel-content {
-            position: relative;
-            z-index: 3;
-            max-width: 94%;
-        }
-        .carousel-badge {
-            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-            padding: 3px 12px; border-radius: 14px;
-            background: #EEF2FF;
-            border: 1px solid rgba(91, 75, 255, 0.22);
-            color: #4F46E5;
-            font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            white-space: nowrap;
-        }
-        .carousel-title {
-            font-size: 22px; font-weight: 900; line-height: 1.2; margin-bottom: 5px;
-            letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .carousel-sub {
-            font-size: 11.5px; font-weight: 500; color: #475569; line-height: 1.45;
-            max-width: 560px; margin: 0 auto 7px;
-        }
-        .carousel-highlight {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 3px 12px;
-            border-radius: 16px;
-            background: linear-gradient(90deg, #FEF3C7 0%, #FFEDD5 100%);
-            border: 1px solid rgba(217, 119, 6, 0.32);
-            color: #B45309;
-            font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-            white-space: nowrap;
-        }
-        .carousel-slide.has-img .carousel-title {
-            background: none;
-            -webkit-text-fill-color: #FFFFFF;
-            color: #FFFFFF;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.55);
-        }
-        .carousel-slide.has-img .carousel-sub {
-            color: rgba(255,255,255,0.94);
-            text-shadow: 0 1px 4px rgba(0,0,0,0.65);
-        }
-        .carousel-slide.has-img .carousel-badge {
-            background: rgba(0,0,0,0.35);
-            color: #FEF08A;
-            border: 1px solid rgba(254, 240, 138, 0.45);
-        }
-        .carousel-slide.has-img .carousel-highlight {
-            background: rgba(0,0,0,0.42);
-            color: #FEF08A;
-            border: 1px solid rgba(254, 240, 138, 0.55);
-        }
-        .carousel-dots {
-            position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
-            display: flex; gap: 6px; z-index: 5;
-        }
-        .carousel-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: rgba(91, 75, 255, 0.35);
-            cursor: pointer; transition: 0.3s;
-        }
-        .carousel-dot.active {
-            width: 16px; border-radius: 4px;
-            background: var(--primary);
-        }
+        .carousel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s ease-in-out; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 14px 16px 22px; z-index: 1; text-decoration: none; color: inherit; }
+        .carousel-slide.active { opacity: 1; z-index: 2; }
+        .carousel-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 1; }
+        .carousel-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%); z-index: 2; }
+        .carousel-content { position: relative; z-index: 3; max-width: 94%; }
+        .carousel-badge { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 12px; border-radius: 14px; background: #EEF2FF; border: 1px solid rgba(91, 75, 255, 0.22); color: #4F46E5; font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 6px; white-space: nowrap; }
+        .carousel-title { font-size: 22px; font-weight: 900; line-height: 1.2; margin-bottom: 5px; letter-spacing: 0.5px; background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .carousel-sub { font-size: 11.5px; font-weight: 500; color: #475569; line-height: 1.45; max-width: 560px; margin: 0 auto 7px; }
+        .carousel-highlight { display: inline-flex; align-items: center; justify-content: center; padding: 3px 12px; border-radius: 16px; background: linear-gradient(90deg, #FEF3C7 0%, #FFEDD5 100%); border: 1px solid rgba(217, 119, 6, 0.32); color: #B45309; font-size: 10.5px; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; }
+        .carousel-slide.has-img .carousel-title { background: none; -webkit-text-fill-color: #FFFFFF; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
+        .carousel-slide.has-img .carousel-sub { color: rgba(255,255,255,0.94); text-shadow: 0 1px 4px rgba(0,0,0,0.65); }
+        .carousel-slide.has-img .carousel-badge { background: rgba(0,0,0,0.35); color: #FEF08A; border: 1px solid rgba(254, 240, 138, 0.45); }
+        .carousel-slide.has-img .carousel-highlight { background: rgba(0,0,0,0.42); color: #FEF08A; border: 1px solid rgba(254, 240, 138, 0.55); }
+        .carousel-dots { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+        .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(91, 75, 255, 0.35); cursor: pointer; transition: 0.3s; }
+        .carousel-dot.active { width: 16px; border-radius: 4px; background: var(--primary); }
 
         /* 双按钮 */
         .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
         .btn-primary { background: linear-gradient(135deg, #5B4BFF, #7C3AED); color: #fff; font-weight: 700; padding: 13px 28px; border-radius: 30px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32); }
         .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); text-decoration: none; display: inline-block; }
+
+        /* ⭐ 新增：与主页一致的跑马灯公告栏 */
+        .notice-bar {
+            margin: 16px auto 4px;
+            max-width: 900px;
+            background: #fff;
+            border-radius: 30px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #666;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(91, 75, 255, 0.12);
+            overflow: hidden;
+            text-align: left;
+        }
+        .notice-dot {
+            width: 8px; height: 8px;
+            background: linear-gradient(135deg, #8C52FF, #38BDF8);
+            border-radius: 50%;
+            box-shadow: 0 0 5px #8C52FF;
+            flex-shrink: 0;
+        }
+        .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+        .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
         /* 区块标题 */
         .section-header { text-align: center; margin: 22px 20px 16px; }
@@ -215,7 +152,7 @@
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .hero { padding: 24px 30px 18px; }
+            .hero { padding: 24px 30px 14px; }
             .partner-carousel { height: 220px; }
             .carousel-badge { font-size: 11px; padding: 4px 14px; }
             .carousel-title { font-size: 28px; }
@@ -245,7 +182,6 @@
     </div>
 
     <div class="app-container">
-        <!-- 首屏：与开奖页一致的轮播组件 -->
         <div class="hero">
             <div class="partner-carousel" id="payCarousel">
                 <div class="carousel-dots" id="payCarouselDots"></div>
@@ -255,19 +191,24 @@
                 <button class="btn-primary" onclick="contactPayManager()">立即咨询尊享入驻</button>
                 <a class="btn-secondary" href="partner.html">浏览官方大厅</a>
             </div>
+
+            <!-- ⭐ 标注区域新增：跑马灯公告栏 -->
+            <div class="notice-bar">
+                <div class="notice-dot"></div>
+                <div class="marquee-wrap">
+                    <div class="marquee-content" id="noticeText">加载中...</div>
+                </div>
+            </div>
         </div>
 
-        <!-- 支付招商合作方案 -->
         <div class="section-header">
             <div class="section-en">PAYMENT SOLUTIONS</div>
             <div class="section-title">支付通道招募合作方案</div>
         </div>
 
-        <!-- 动态横条卡片 -->
         <div class="strip-list" id="payCardGrid"></div>
     </div>
 
-    <!-- 底部导航 -->
     <div class="bottom-nav">
         <a class="nav-item" href="partner.html"><div class="nav-icon">🎁</div><span>开奖</span></a>
         <a class="nav-item active" href="pay.html"><div class="nav-icon">🕹️</div><span>试玩</span></a>
@@ -307,7 +248,6 @@
             }
         ];
 
-        // 渲染轮播
         function renderPayCarousel(banners) {
             const container = document.getElementById('payCarousel');
             const dotsContainer = document.getElementById('payCarouselDots');
@@ -315,9 +255,7 @@
             container.appendChild(dotsContainer);
             dotsContainer.innerHTML = '';
 
-            if (!banners || banners.length === 0) {
-                banners = fallbackBanners;
-            }
+            if (!banners || banners.length === 0) banners = fallbackBanners;
             payBannerTotal = banners.length;
             payBannerIndex = 0;
 
@@ -330,9 +268,7 @@
 
                 if (hasImg) {
                     slide.innerHTML += `<img src="${item.imageUrl.trim()}" alt="${item.title || '活动图'}">`;
-                    if (hasText) {
-                        slide.innerHTML += `<div class="carousel-overlay"></div>`;
-                    }
+                    if (hasText) slide.innerHTML += `<div class="carousel-overlay"></div>`;
                 }
 
                 if (hasText) {
@@ -362,9 +298,7 @@
                 dotsContainer.appendChild(dot);
             });
 
-            if (payBannerTotal > 1) {
-                startPayBannerAuto();
-            }
+            if (payBannerTotal > 1) startPayBannerAuto();
         }
 
         function switchPayBanner(index) {
@@ -381,13 +315,10 @@
         function startPayBannerAuto() {
             clearInterval(payBannerTimer);
             payBannerTimer = setInterval(() => {
-                if (payBannerTotal > 1) {
-                    switchPayBanner((payBannerIndex + 1) % payBannerTotal);
-                }
+                if (payBannerTotal > 1) switchPayBanner((payBannerIndex + 1) % payBannerTotal);
             }, 3500);
         }
 
-        // 渲染支付方案卡片
         function renderPayCards(cards) {
             const grid = document.getElementById('payCardGrid');
             grid.innerHTML = '';
@@ -468,11 +399,13 @@
                 if (res.ok) {
                     const data = await res.json();
                     tgLink = data.tgLink || "";
+                    document.getElementById('noticeText').innerText = data.notice || "Nova 官方平台，建议收藏本页，方便下次访问。";
                     renderPayCarousel(data.payBanners && data.payBanners.length ? data.payBanners : fallbackBanners);
                     renderPayCards(data.payCards && data.payCards.length ? data.payCards : fallbackCards);
                     return;
                 }
             } catch (e) {}
+            document.getElementById('noticeText').innerText = "Nova 官方平台，建议收藏本页，方便下次访问。";
             renderPayCarousel(fallbackBanners);
             renderPayCards(fallbackCards);
         }
