@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Nova 游戏大厅</title>
     <style>
         :root {
@@ -14,81 +14,117 @@
             --shadow-hover: 0 10px 25px rgba(108, 24, 217, 0.15);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%); color: var(--text-main); min-height: 100vh; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
         
-        .app-container { width: 100%; max-width: 100%; margin: 0 auto; position: relative; padding-bottom: 120px; }
-        .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .app-container {
+            width: 100%; max-width: 100%; margin: 0 auto; position: relative;
+            padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
+        }
+        .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 14px; }
         
         /* Header */
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff; border-radius: 0 0 20px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); position: sticky; top: 0; z-index: 100; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+            background: #fff; border-radius: 0 0 20px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            position: sticky; top: 0; z-index: 100;
+        }
         .header-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
-        .logo-group { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: #1A1A1A; font-style: italic; letter-spacing: 1px; }
-        .logo-icon { width: 40px; height: 40px; background: #222; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #E5C158; font-size: 14px; border: 2px solid #ddd; }
+        .logo-group { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: #1A1A1A; font-style: italic; letter-spacing: 1px; }
+        .logo-icon { width: 36px; height: 36px; background: #222; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #E5C158; font-size: 13px; border: 2px solid #ddd; }
         .desktop-nav { display: none; gap: 30px; font-size: 15px; font-weight: bold; color: #555; }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
         .desktop-nav a:hover { color: #8C52FF; }
-        .login-btn { background: #fff; border: 1px solid #EBEBEB; padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: bold; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; }
+        .login-btn { background: #fff; border: 1px solid #EBEBEB; padding: 7px 14px; border-radius: 20px; display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: bold; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; white-space: nowrap; }
         
         /* Banner */
-        .banner-container { margin: 20px 15px 15px; height: 180px; border-radius: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(74, 20, 140, 0.2); background: #1A0033; }
+        .banner-container { margin: 16px 12px 12px; height: 180px; border-radius: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(74, 20, 140, 0.2); background: #1A0033; }
         .banner-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease-in-out; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1; }
         .banner-slide.active { opacity: 1; z-index: 2; }
         .banner-slide.type-text { background: radial-gradient(circle at center, #4A148C, #1A0033); }
         .banner-slide.type-text::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, rgba(229, 193, 88, 0.3), transparent, rgba(183, 33, 255, 0.3), transparent); animation: rotate 15s linear infinite; }
         .banner-media { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; }
         .banner-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 2; }
-        .banner-content { position: relative; z-index: 3; text-align: center; padding: 0 20px; }
-        .banner-title { font-size: 36px; font-weight: 900; color: #FFDF73; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 10px; letter-spacing: 2px; }
-        .banner-sub { color: #E0E0E0; font-size: 14px; margin-bottom: 20px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-        .banner-btn { background: linear-gradient(90deg, #E5C158, #B8860B); color: #fff; font-weight: bold; font-size: 15px; padding: 10px 30px; border-radius: 25px; border: 1px solid #FFDF73; box-shadow: 0 4px 15px rgba(229, 193, 88, 0.4); cursor: pointer; text-decoration: none; display: inline-block; }
+        .banner-content { position: relative; z-index: 3; text-align: center; padding: 0 18px; }
+        .banner-title { font-size: 32px; font-weight: 900; color: #FFDF73; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 8px; letter-spacing: 2px; }
+        .banner-sub { color: #E0E0E0; font-size: 13px; margin-bottom: 16px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+        .banner-btn { background: linear-gradient(90deg, #E5C158, #B8860B); color: #fff; font-weight: bold; font-size: 14px; padding: 9px 26px; border-radius: 25px; border: 1px solid #FFDF73; box-shadow: 0 4px 15px rgba(229, 193, 88, 0.4); cursor: pointer; text-decoration: none; display: inline-block; }
         .banner-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 4; }
         .banner-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: 0.3s; }
         .banner-dot.active { background: #fff; width: 16px; border-radius: 4px; }
         @keyframes rotate { 100% { transform: rotate(360deg); } }
         
         /* 跑马灯 */
-        .notice-bar { margin: 0 15px 20px; background: #fff; border-radius: 30px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #666; box-shadow: var(--shadow-soft); overflow: hidden; }
+        .notice-bar { margin: 0 12px 18px; background: #fff; border-radius: 30px; padding: 11px 18px; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #666; box-shadow: var(--shadow-soft); overflow: hidden; }
         .notice-dot { width: 8px; height: 8px; background: #8C52FF; border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0; }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
         .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
         
         /* 滑动图标 */
-        .scroll-menu-container { margin: 0 15px 25px; background: #fff; border-radius: 20px; padding: 18px 0; box-shadow: var(--shadow-soft); overflow: hidden; }
-        .scroll-menu { display: flex; gap: 18px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .scroll-menu-container { margin: 0 12px 22px; background: #fff; border-radius: 20px; padding: 16px 0; box-shadow: var(--shadow-soft); overflow: hidden; }
+        .scroll-menu { display: flex; gap: 16px; overflow-x: auto; padding: 0 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .scroll-menu::-webkit-scrollbar { display: none; }
-        .menu-item { flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 26px; position: relative; box-shadow: inset 0 -4px 8px rgba(0,0,0,0.3), inset 0 4px 8px rgba(255,255,255,0.4), 0 4px 10px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.8); transition: transform 0.3s; }
+        .menu-item { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 25px; position: relative; box-shadow: inset 0 -4px 8px rgba(0,0,0,0.3), inset 0 4px 8px rgba(255,255,255,0.4), 0 4px 10px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.8); transition: transform 0.3s; }
         .menu-item:hover { transform: translateY(-4px) scale(1.05); }
 
         /* 标题 & 卡片 */
-        .section-title { text-align: center; font-size: 22px; font-weight: 900; color: #333; margin: 30px 0; position: relative; letter-spacing: 1px; }
+        .section-title { text-align: center; font-size: 20px; font-weight: 900; color: #333; margin: 24px 0; position: relative; letter-spacing: 1px; }
         .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, #8C52FF, transparent); }
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 15px; margin-bottom: 20px; }
-        .card { background: radial-gradient(circle at top left, #FDFBFF, #F4F5FA); border-radius: 16px; padding: 30px 10px 15px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.8); position: relative; transition: all 0.3s; cursor: pointer; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 12px; margin-bottom: 20px; }
+        .card { background: radial-gradient(circle at top left, #FDFBFF, #F4F5FA); border-radius: 16px; padding: 26px 8px 14px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.8); position: relative; transition: all 0.3s; cursor: pointer; }
         .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: rgba(140, 82, 255, 0.3); }
-        .tag-hot { position: absolute; top: 0; left: 12px; background: var(--hot-gradient); color: #fff; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(221, 36, 118, 0.4); }
-        .game-logo { width: 65px; height: 65px; border-radius: 50%; margin-bottom: 15px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; font-size: 28px; overflow: hidden; }
+        .tag-hot { position: absolute; top: 0; left: 10px; background: var(--hot-gradient); color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(221, 36, 118, 0.4); }
+        .game-logo { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 12px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; font-size: 26px; overflow: hidden; }
         .game-logo img { width: 100%; height: 100%; object-fit: cover; }
-        .card-title { font-size: 14px; font-weight: bold; margin-bottom: 15px; color: #333; }
-        .card-btn { width: 90%; background: var(--btn-gradient); color: #fff; font-size: 13px; font-weight: bold; padding: 8px 0; border-radius: 20px; border: none; text-align: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 4px 10px rgba(108, 24, 217, 0.3); text-decoration: none; display: block; }
+        .card-title { font-size: 13.5px; font-weight: bold; margin-bottom: 12px; color: #333; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .card-btn { width: 90%; background: var(--btn-gradient); color: #fff; font-size: 12px; font-weight: bold; padding: 8px 0; border-radius: 20px; border: none; text-align: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 4px 10px rgba(108, 24, 217, 0.3); text-decoration: none; display: block; }
 
-        /* 底部导航 */
-        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.7); z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
+        /* 底部导航（安全区） */
+        .bottom-nav {
+            position: fixed;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 500px; height: 62px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.7);
+            z-index: 100;
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
         .nav-item.active { color: #8C52FF; }
-        .nav-icon { font-size: 22px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
+        .nav-icon { font-size: 20px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
         .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
-        .nav-item.active::after { content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
+        .nav-item.active::after { content: ''; position: absolute; bottom: -7px; width: 28px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
 
         /* 客服 */
-        .fab { position: fixed; bottom: 100px; right: 20px; width: 55px; height: 55px; border-radius: 50%; background: #fff; border: 2px solid #F0F0F0; display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.15); z-index: 99; font-size: 24px; cursor: pointer; transition: transform 0.3s; }
+        .fab {
+            position: fixed;
+            bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+            right: 16px;
+            width: 52px; height: 52px; border-radius: 50%;
+            background: #fff; border: 2px solid #F0F0F0;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            z-index: 99; font-size: 23px; cursor: pointer; transition: transform 0.3s;
+        }
         .fab:hover { transform: scale(1.1) rotate(10deg); }
         
-        .chat-container { position: fixed; bottom: 90px; right: 20px; width: 320px; height: 480px; background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 1000; overflow: hidden; border: 1px solid #eee; }
+        .chat-container { position: fixed; bottom: 84px; right: 14px; width: 310px; max-width: calc(100vw - 28px); height: 460px; max-height: 70vh; background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 1000; overflow: hidden; border: 1px solid #eee; }
         .chat-container.active { display: flex; }
-        .chat-header { background: linear-gradient(90deg, #8C52FF, #B721FF); color: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .chat-header { background: linear-gradient(90deg, #8C52FF, #B721FF); color: #fff; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
         .chat-close { cursor: pointer; font-size: 20px; line-height: 1; }
-        .chat-body { flex: 1; padding: 15px; overflow-y: auto; background: #F9F9F9; display: flex; flex-direction: column; gap: 10px; }
+        .chat-body { flex: 1; padding: 14px; overflow-y: auto; background: #F9F9F9; display: flex; flex-direction: column; gap: 10px; }
         .msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.4; word-break: break-word; }
         .msg-user { align-self: flex-end; background: #8C52FF; color: #fff; border-bottom-right-radius: 2px; }
         .msg-admin { align-self: flex-start; background: #fff; color: #333; border: 1px solid #eee; border-bottom-left-radius: 2px; }
@@ -119,6 +155,7 @@
             .scroll-menu-container { margin: 0 20px 30px; padding: 20px 0; }
             .scroll-menu { justify-content: center; overflow-x: visible; padding: 0; gap: 30px; }
             .menu-item { width: 70px; height: 70px; font-size: 32px; }
+            .content-wrap { padding: 0 20px; }
         }
         @media (min-width: 1024px) {
             .grid { grid-template-columns: repeat(6, 1fr); gap: 25px; padding: 0 40px; }
@@ -126,7 +163,6 @@
             .banner-title { font-size: 56px; }
             .notice-bar { margin: 0 40px 20px; }
             .scroll-menu-container { margin: 0 40px 40px; }
-            .content-wrap { padding: 0 20px; } 
             .scroll-menu { gap: 40px; } 
         }
     </style>
@@ -137,13 +173,13 @@
         <div class="header-inner">
             <div class="logo-group">
                 <div class="logo-icon">NG</div>
-                <span style="color:#999; font-weight:normal; margin: 0 5px;">×</span> PG
+                <span style="color:#999; font-weight:normal; margin: 0 3px;">×</span> PG
             </div>
             <div class="desktop-nav">
                 <a href="index.html">首页</a>
                 <a href="index.html">热门游戏</a>
                 <a href="partner.html">活动中心</a>
-                <a href="pay.html">内排支付</a>
+                <a href="pay.html">全球支付通道</a>
             </div>
             <button class="login-btn"><span class="login-icon">👤</span> 登录/注册</button>
         </div>
@@ -200,7 +236,6 @@
         <img id="imgPreviewImg" src="" onclick="event.stopPropagation()">
     </div>
 
-    <!-- ⭐ 底部导航：全部采用原生 a 标签 href 跳转，彻底解决点试玩无反应 -->
     <div class="bottom-nav">
         <a class="nav-item" href="partner.html"><div class="nav-icon">🎁</div><span>开奖</span></a>
         <a class="nav-item" href="pay.html"><div class="nav-icon">🕹️</div><span>试玩</span></a>
@@ -362,7 +397,7 @@
                 if(!res.ok) return;
                 const data = await res.json();
 
-                document.getElementById('noticeText').innerText = data.notice;
+                document.getElementById('noticeText').innerText = data.notice || "Nova 官方平台，建议收藏本页，方便下次访问。";
                 renderBanners(data.banners);
 
                 const grid = document.getElementById('cardGrid');
