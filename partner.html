@@ -26,7 +26,6 @@
         }
         .app-container { width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: 120px; position: relative; }
 
-        /* 顶部导航 */
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px 20px;
@@ -43,10 +42,8 @@
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
         .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); text-decoration: none; }
 
-        /* 首屏 Hero 区域 */
         .hero { padding: 14px 16px 10px; text-align: center; }
 
-        /* 轮播卡片 */
         .partner-carousel {
             position: relative;
             width: 100%;
@@ -59,21 +56,7 @@
             box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08), 0 2px 8px -2px rgba(91, 75, 255, 0.06);
             border: 1px solid rgba(91, 75, 255, 0.16);
         }
-        .carousel-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.55s ease-in-out;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 16px 18px 24px;
-            z-index: 1;
-            text-decoration: none;
-            color: inherit;
-        }
+        .carousel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s ease-in-out; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px 18px 24px; z-index: 1; text-decoration: none; color: inherit; }
         .carousel-slide.active { opacity: 1; z-index: 2; }
         .carousel-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 1; }
         .carousel-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%); z-index: 2; }
@@ -93,40 +76,17 @@
         .btn-primary { background: linear-gradient(135deg, #5B4BFF, #7C3AED); color: #fff; font-weight: 700; padding: 13px 28px; border-radius: 30px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32); }
         .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); text-decoration: none; display: inline-block; }
 
-        /* ⭐ 新增：与主页一致的跑马灯公告栏 */
-        .notice-bar {
-            margin: 16px auto 4px;
-            max-width: 900px;
-            background: #fff;
-            border-radius: 30px;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: #666;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(91, 75, 255, 0.12);
-            overflow: hidden;
-            text-align: left;
-        }
-        .notice-dot {
-            width: 8px; height: 8px;
-            background: linear-gradient(135deg, #8C52FF, #38BDF8);
-            border-radius: 50%;
-            box-shadow: 0 0 5px #8C52FF;
-            flex-shrink: 0;
-        }
+        /* 开奖页专属跑马灯 */
+        .notice-bar { margin: 16px auto 4px; max-width: 900px; background: #fff; border-radius: 30px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #666; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border: 1px solid rgba(91, 75, 255, 0.12); overflow: hidden; text-align: left; }
+        .notice-dot { width: 8px; height: 8px; background: linear-gradient(135deg, #8C52FF, #38BDF8); border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0; }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
         .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-        /* 区块标题 */
         .section-header { text-align: center; margin: 22px 20px 16px; }
         .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
         .section-title { font-size: 21px; font-weight: 900; color: var(--text-main); }
 
-        /* 横条卡片列表 */
         .strip-list { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
         .strip-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
         .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(91, 75, 255, 0.22); }
@@ -152,7 +112,6 @@
         .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); }
         .detail-inner p { margin-bottom: 4px; }
 
-        /* 底部导航 */
         .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.7); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
         .nav-item.active { color: #8C52FF; }
@@ -207,11 +166,11 @@
                 <a class="btn-secondary" href="index.html">浏览官方大厅</a>
             </div>
 
-            <!-- ⭐ 标注区域新增：跑马灯公告栏 -->
+            <!-- 开奖页专属跑马灯 -->
             <div class="notice-bar">
                 <div class="notice-dot"></div>
                 <div class="marquee-wrap">
-                    <div class="marquee-content" id="noticeText">加载中...</div>
+                    <div class="marquee-content" id="partnerNoticeText">加载中...</div>
                 </div>
             </div>
         </div>
@@ -393,7 +352,8 @@
                 if (res.ok) {
                     const data = await res.json();
                     partnerTgLink = data.tgLink || "";
-                    document.getElementById('noticeText').innerText = data.notice || "Nova 官方平台，建议收藏本页，方便下次访问。";
+                    // 开奖页专属公告
+                    document.getElementById('partnerNoticeText').innerText = data.partnerNotice || "开奖页专属公告：全球合作伙伴火热招募中，资源优先、高额扶持！";
                     renderPartnerCarousel(data.partnerBanners);
                     if (data.partners && Array.isArray(data.partners)) {
                         renderProjects(data.partners);
@@ -401,7 +361,7 @@
                     }
                 }
             } catch (e) {}
-            document.getElementById('noticeText').innerText = "Nova 官方平台，建议收藏本页，方便下次访问。";
+            document.getElementById('partnerNoticeText').innerText = "开奖页专属公告：全球合作伙伴火热招募中，资源优先、高额扶持！";
             renderPartnerCarousel([]);
             renderProjects([
                 {
