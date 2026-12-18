@@ -6,7 +6,6 @@
     <title>Nova Pay · 全球支付通道招募官网</title>
     <style>
         :root {
-            --bg-page: #F5F8FC;
             --bg-card: #FFFFFF;
             --text-main: #0F172A;
             --text-sub: #64748B;
@@ -17,9 +16,7 @@
             --shadow-hover: 0 14px 30px -10px rgba(91, 75, 255, 0.2);
             --radius-md: 16px;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
             background: linear-gradient(180deg, #EAF0FF 0%, #F6F8FC 30%, #F6F8FC 100%);
@@ -27,16 +24,9 @@
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
+        .app-container { width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: 120px; position: relative; }
 
-        .app-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-bottom: 120px;
-            position: relative;
-        }
-
-        /* 顶部官网导航 */
+        /* 顶部导航 */
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px 20px;
@@ -46,266 +36,191 @@
             border-bottom: 1px solid var(--border-light);
             position: sticky; top: 0; z-index: 100;
         }
-        .logo-group {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 18px; font-weight: 900; color: var(--text-main);
-            font-style: italic; cursor: pointer;
-        }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, #1E293B, #0F172A);
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            color: #F5D78E; font-size: 14px; font-weight: 900;
-        }
+        .logo-group { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: var(--text-main); font-style: italic; cursor: pointer; }
+        .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #5B4BFF, #7C3AED); border-radius: 10px; display: flex; justify-content: center; align-items: center; color: #FFFFFF; font-size: 14px; font-weight: 900; box-shadow: 0 4px 12px rgba(91, 75, 255, 0.28); }
         .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
         .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
-        .back-btn {
-            background: #FFFFFF;
-            border: 1px solid rgba(15, 23, 42, 0.12);
-            color: var(--text-main);
-            padding: 8px 16px; border-radius: 20px;
-            font-size: 13px; font-weight: 600;
-            text-decoration: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
+        .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
 
-        /* 首屏 Hero 区 */
-        .hero {
-            padding: 14px 16px 14px;
-        }
+        /* 首屏 Hero 区域 */
+        .hero { padding: 14px 16px 14px; text-align: center; }
 
-        /* 浅白珍珠云灰背景卡片 */
-        .hero-banner {
+        /* ⭐ 与开奖页一致的轮播卡片尺寸 */
+        .partner-carousel {
             position: relative;
-            max-width: 760px;
+            width: 100%;
+            max-width: 900px;
+            height: 170px;
             margin: 0 auto 14px;
-            padding: 18px 16px;
             border-radius: 18px;
-            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 48%, #EEF2FF 100%);
-            border: 1px solid rgba(91, 75, 255, 0.14);
-            color: var(--text-main);
             overflow: hidden;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 48%, #EEF2FF 100%);
             box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08), 0 2px 8px -2px rgba(91, 75, 255, 0.06);
-            text-align: center;
+            border: 1px solid rgba(91, 75, 255, 0.16);
         }
-        .banner-badge {
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.55s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 14px 16px 22px;
+            z-index: 1;
+            text-decoration: none;
+            color: inherit;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        .carousel-slide img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            z-index: 1;
+        }
+        .carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%);
+            z-index: 2;
+        }
+        .carousel-content {
+            position: relative;
+            z-index: 3;
+            max-width: 94%;
+        }
+        .carousel-badge {
             display: inline-flex; align-items: center; justify-content: center; gap: 4px;
             padding: 3px 12px; border-radius: 14px;
             background: #EEF2FF;
             border: 1px solid rgba(91, 75, 255, 0.22);
             color: #4F46E5;
             font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             white-space: nowrap;
         }
-        .banner-title {
-            font-size: 23px;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 8px;
+        .carousel-title {
+            font-size: 22px; font-weight: 900; line-height: 1.2; margin-bottom: 5px;
             letter-spacing: 0.5px;
             background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .banner-sub {
-            font-size: 12px;
-            color: #475569;
-            line-height: 1.55;
-            max-width: 540px;
-            margin: 0 auto 10px;
+        .carousel-sub {
+            font-size: 11.5px; font-weight: 500; color: #475569; line-height: 1.45;
+            max-width: 560px; margin: 0 auto 7px;
         }
-        .banner-million {
+        .carousel-highlight {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 4px 13px;
+            padding: 3px 12px;
             border-radius: 16px;
             background: linear-gradient(90deg, #FEF3C7 0%, #FFEDD5 100%);
             border: 1px solid rgba(217, 119, 6, 0.32);
             color: #B45309;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             white-space: nowrap;
+        }
+        .carousel-slide.has-img .carousel-title {
+            background: none;
+            -webkit-text-fill-color: #FFFFFF;
+            color: #FFFFFF;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.55);
+        }
+        .carousel-slide.has-img .carousel-sub {
+            color: rgba(255,255,255,0.94);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+        }
+        .carousel-slide.has-img .carousel-badge {
+            background: rgba(0,0,0,0.35);
+            color: #FEF08A;
+            border: 1px solid rgba(254, 240, 138, 0.45);
+        }
+        .carousel-slide.has-img .carousel-highlight {
+            background: rgba(0,0,0,0.42);
+            color: #FEF08A;
+            border: 1px solid rgba(254, 240, 138, 0.55);
+        }
+        .carousel-dots {
+            position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 6px; z-index: 5;
+        }
+        .carousel-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: rgba(91, 75, 255, 0.35);
+            cursor: pointer; transition: 0.3s;
+        }
+        .carousel-dot.active {
+            width: 16px; border-radius: 4px;
+            background: var(--primary);
         }
 
         /* 双按钮 */
-        .hero-actions {
-            display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
-            color: #fff; font-weight: 700;
-            padding: 13px 28px; border-radius: 30px;
-            border: none; font-size: 15px; cursor: pointer;
-            box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32);
-        }
-        .btn-secondary {
-            background: #FFFFFF;
-            color: var(--text-main); font-weight: 600;
-            padding: 13px 24px; border-radius: 30px;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            font-size: 15px; cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-        }
+        .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .btn-primary { background: linear-gradient(135deg, #5B4BFF, #7C3AED); color: #fff; font-weight: 700; padding: 13px 28px; border-radius: 30px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32); }
+        .btn-secondary { background: #FFFFFF; color: var(--text-main); font-weight: 600; padding: 13px 24px; border-radius: 30px; border: 1px solid rgba(15, 23, 42, 0.1); font-size: 15px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); text-decoration: none; display: inline-block; }
 
         /* 区块标题 */
-        .section-header { text-align: center; margin: 26px 20px 18px; }
+        .section-header { text-align: center; margin: 22px 20px 16px; }
         .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; }
-        .section-title { font-size: 22px; font-weight: 900; color: var(--text-main); }
+        .section-title { font-size: 21px; font-weight: 900; color: var(--text-main); }
 
-        /* ⭐ 卡片尺寸与 partner.html 100% 一致 */
-        .strip-list {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 0 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .strip-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-        .strip-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-            border-color: rgba(91, 75, 255, 0.22);
-        }
-        .strip-main {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 14px 12px;
-            min-height: 80px;
-        }
-        .strip-logo {
-            width: 54px; height: 54px;
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 25px;
-            border: 2px solid #fff;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
-            overflow: hidden;
-            flex-shrink: 0;
-        }
+        /* 支付通道卡片列表 */
+        .strip-list { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+        .strip-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(91, 75, 255, 0.22); }
+        .strip-main { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; min-height: 80px; }
+        .strip-logo { width: 54px; height: 54px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 25px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1); overflow: hidden; flex-shrink: 0; }
         .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
         .strip-info { flex: 1; min-width: 0; }
-
-        /* ⭐ 强制标题单行不换行，保证卡片高度与招商页完全一致 */
-        .strip-title-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 5px;
-            flex-wrap: nowrap;
-            overflow: hidden;
-        }
-        .strip-name {
-            font-size: 15.5px;
-            font-weight: 800;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            flex-shrink: 1;
-        }
-        .strip-tag {
-            font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px;
-            background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
+        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: nowrap; overflow: hidden; }
+        .strip-name { font-size: 15.5px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .strip-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px; background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff; white-space: nowrap; flex-shrink: 0; }
         .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
         .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
-
-        .strip-policy {
-            display: inline-block; font-size: 11.5px; font-weight: 700;
-            color: var(--primary); background: var(--primary-light);
-            padding: 3px 10px; border-radius: 12px; margin-bottom: 3px;
-            white-space: nowrap;
-        }
-        .strip-desc {
-            font-size: 12px; color: var(--text-sub);
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+        .strip-policy { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 3px 10px; border-radius: 12px; margin-bottom: 3px; white-space: nowrap; }
+        .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-action { flex-shrink: 0; }
-        .strip-btn {
-            display: inline-block;
-            padding: 9px 14px; border-radius: 20px;
-            background: linear-gradient(180deg, #A857FF, #6C18D9);
-            color: #fff; font-size: 12.5px; font-weight: 800;
-            text-decoration: none; white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28);
-            border: none; cursor: pointer;
-        }
+        .strip-btn { display: inline-block; padding: 9px 14px; border-radius: 20px; background: linear-gradient(180deg, #A857FF, #6C18D9); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28); border: none; cursor: pointer; }
 
-        /* 折叠控制条与说明 */
-        .strip-toggle-bar {
-            width: 100%;
-            background: #F8FAFC;
-            border: none;
-            border-top: 1px solid rgba(15, 23, 42, 0.05);
-            padding: 7px 14px;
-            color: var(--text-sub);
-            font-size: 12px; font-weight: 600;
-            cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center;
-        }
+        .strip-toggle-bar { width: 100%; background: #F8FAFC; border: none; border-top: 1px solid rgba(15, 23, 42, 0.05); padding: 7px 14px; color: var(--text-sub); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
         .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
         .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
         .strip-card.expanded .strip-details { max-height: 280px; opacity: 1; }
-        .detail-inner {
-            padding: 12px 14px 14px;
-            font-size: 12.5px; line-height: 1.6;
-            color: var(--text-sub);
-            border-top: 1px dashed rgba(15, 23, 42, 0.08);
-            background: #FFFFFF;
-        }
+        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); background: #FFFFFF; }
         .detail-inner p { margin-bottom: 4px; }
 
         /* 底部悬浮导航 */
-        .bottom-nav {
-            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
-            width: 92%; max-width: 500px; height: 65px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(15px);
-            border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            border: 1px solid rgba(255,255,255,0.7);
-            z-index: 100;
-        }
-        .nav-item {
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            color: #888; font-size: 11px; font-weight: bold; cursor: pointer;
-            width: 20%; position: relative; text-decoration: none;
-        }
+        .bottom-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 65px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(15px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1); border: 1px solid rgba(255, 255, 255, 0.8); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
         .nav-item.active { color: #8C52FF; }
         .nav-icon { font-size: 21px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
         .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
-        .nav-item.active::after {
-            content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px;
-            background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF;
-        }
+        .nav-item.active::after { content: ''; position: absolute; bottom: -8px; width: 30px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
 
         @media (min-width: 768px) {
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
             .hero { padding: 24px 30px 18px; }
-            .hero-banner { padding: 24px 28px; }
-            .banner-badge { font-size: 11px; padding: 4px 14px; }
-            .banner-title { font-size: 28px; }
-            .banner-sub { font-size: 13.5px; }
-            .banner-million { font-size: 12px; padding: 4px 16px; }
+            .partner-carousel { height: 220px; }
+            .carousel-badge { font-size: 11px; padding: 4px 14px; }
+            .carousel-title { font-size: 28px; }
+            .carousel-sub { font-size: 13.5px; }
+            .carousel-highlight { font-size: 12px; padding: 4px 16px; }
             .strip-main { padding: 16px 18px 14px; gap: 16px; }
             .strip-logo { width: 60px; height: 60px; font-size: 28px; }
             .strip-name { font-size: 17px; }
@@ -318,32 +233,27 @@
     <div class="header">
         <div class="logo-group" onclick="location.href='index.html'">
             <div class="logo-icon">NG</div>
-            <span>NOVA</span>
+            <span>NOVA PAY</span>
         </div>
         <div class="desktop-nav">
             <a href="index.html">首页</a>
-            <a href="index.html">热门游戏</a>
             <a href="partner.html">商务合作</a>
             <a class="active" href="pay.html">全球支付通道</a>
+            <a href="index.html">关于我们</a>
         </div>
         <a class="back-btn" href="index.html">← 返回主页</a>
     </div>
 
     <div class="app-container">
-        <!-- 首屏：浅白珍珠云灰背景 -->
+        <!-- 首屏：与开奖页一致的轮播组件 -->
         <div class="hero">
-            <div class="hero-banner">
-                <div class="banner-badge">✦ GLOBAL PAYMENT CHANNEL RECRUITMENT ✦</div>
-                <div class="banner-title">全球招募支付通道</div>
-                <div class="banner-sub">
-                    面向全球商户与渠道伙伴，提供合规、稳定、高并发的聚合支付接入与清结算技术方案。全天候风控护航，助力业务高效增长。
-                </div>
-                <div class="banner-million">🔥 诚寻通道合作 · 年入百万不是梦 · T+0 极速结算</div>
+            <div class="partner-carousel" id="payCarousel">
+                <div class="carousel-dots" id="payCarouselDots"></div>
             </div>
 
             <div class="hero-actions">
                 <button class="btn-primary" onclick="contactPayManager()">立即咨询尊享入驻</button>
-                <a class="btn-secondary" href="partner.html" style="text-decoration:none; display:inline-block;">浏览官方大厅</a>
+                <a class="btn-secondary" href="partner.html">浏览官方大厅</a>
             </div>
         </div>
 
@@ -353,7 +263,7 @@
             <div class="section-title">支付通道招募合作方案</div>
         </div>
 
-        <!-- 动态横条卡片（高度、宽度、圆角与招商页完全一致） -->
+        <!-- 动态横条卡片 -->
         <div class="strip-list" id="payCardGrid"></div>
     </div>
 
@@ -368,21 +278,116 @@
 
     <script>
         let tgLink = "";
+        let payBannerIndex = 0;
+        let payBannerTimer = null;
+        let payBannerTotal = 0;
+
+        const fallbackBanners = [
+            {
+                title: "全球招募支付通道",
+                subtitle: "面向全球商户与渠道伙伴，提供合规、稳定、高并发的聚合支付接入与清结算技术方案。全天候风控护航，助力业务高效增长。",
+                highlight: "🔥 诚寻通道合作 · 年入百万不是梦 · T+0 极速结算",
+                imageUrl: "",
+                link: ""
+            }
+        ];
+
         const fallbackCards = [
             {
-                name: "微信支付宝收单",
+                name: "微信支付宝银行卡收单",
                 icon: "💳",
-                color: "#EFF6FF",
+                color: "#FEE2E2",
                 imageUrl: "",
                 tag: "🔥 官方直连",
                 tagClass: "",
                 policy: "高成功率 · 极速开户",
-                desc: "支持微信、支付宝、银行卡全场景收单",
+                desc: "支持微信、支付宝、银联银行卡全场景收单",
                 url: "https://example.com/pay-register",
                 details: "支持微信、支付宝、银行卡多通道聚合收款。\n高并发稳定接口，极速开户，T+0 灵活结算。\n提供独立商户管理后台与实时对账明细。"
             }
         ];
 
+        // 渲染轮播
+        function renderPayCarousel(banners) {
+            const container = document.getElementById('payCarousel');
+            const dotsContainer = document.getElementById('payCarouselDots');
+            container.innerHTML = '';
+            container.appendChild(dotsContainer);
+            dotsContainer.innerHTML = '';
+
+            if (!banners || banners.length === 0) {
+                banners = fallbackBanners;
+            }
+            payBannerTotal = banners.length;
+            payBannerIndex = 0;
+
+            banners.forEach((item, index) => {
+                const hasImg = !!(item.imageUrl && item.imageUrl.trim());
+                const hasText = !!(item.title || item.subtitle || item.highlight);
+                const slide = document.createElement('div');
+                slide.className = `carousel-slide ${index === 0 ? 'active' : ''} ${hasImg ? 'has-img' : ''}`;
+                slide.id = `pay-slide-${index}`;
+
+                if (hasImg) {
+                    slide.innerHTML += `<img src="${item.imageUrl.trim()}" alt="${item.title || '活动图'}">`;
+                    if (hasText) {
+                        slide.innerHTML += `<div class="carousel-overlay"></div>`;
+                    }
+                }
+
+                if (hasText) {
+                    slide.innerHTML += `
+                        <div class="carousel-content">
+                            <div class="carousel-badge">✦ GLOBAL PAYMENT CHANNEL RECRUITMENT ✦</div>
+                            ${item.title ? `<div class="carousel-title">${item.title}</div>` : ''}
+                            ${item.subtitle ? `<div class="carousel-sub">${item.subtitle}</div>` : ''}
+                            ${item.highlight ? `<div class="carousel-highlight">${item.highlight}</div>` : ''}
+                        </div>
+                    `;
+                }
+
+                if (item.link && item.link.trim()) {
+                    slide.style.cursor = 'pointer';
+                    slide.onclick = () => window.open(item.link.trim(), '_blank');
+                }
+
+                container.insertBefore(slide, dotsContainer);
+
+                const dot = document.createElement('div');
+                dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+                dot.onclick = (e) => {
+                    e.stopPropagation();
+                    switchPayBanner(index);
+                };
+                dotsContainer.appendChild(dot);
+            });
+
+            if (payBannerTotal > 1) {
+                startPayBannerAuto();
+            }
+        }
+
+        function switchPayBanner(index) {
+            const slides = document.querySelectorAll('#payCarousel .carousel-slide');
+            const dots = document.querySelectorAll('#payCarousel .carousel-dot');
+            if (slides.length === 0) return;
+            slides[payBannerIndex].classList.remove('active');
+            dots[payBannerIndex].classList.remove('active');
+            payBannerIndex = index;
+            slides[payBannerIndex].classList.add('active');
+            dots[payBannerIndex].classList.add('active');
+        }
+
+        function startPayBannerAuto() {
+            clearInterval(payBannerTimer);
+            payBannerTimer = setInterval(() => {
+                if (payBannerTotal > 1) {
+                    switchPayBanner((payBannerIndex + 1) % payBannerTotal);
+                }
+            }, 3500);
+        }
+
+        // 渲染支付方案卡片
         function renderPayCards(cards) {
             const grid = document.getElementById('payCardGrid');
             grid.innerHTML = '';
@@ -463,12 +468,12 @@
                 if (res.ok) {
                     const data = await res.json();
                     tgLink = data.tgLink || "";
-                    if (data.payCards && Array.isArray(data.payCards) && data.payCards.length > 0) {
-                        renderPayCards(data.payCards);
-                        return;
-                    }
+                    renderPayCarousel(data.payBanners && data.payBanners.length ? data.payBanners : fallbackBanners);
+                    renderPayCards(data.payCards && data.payCards.length ? data.payCards : fallbackCards);
+                    return;
                 }
             } catch (e) {}
+            renderPayCarousel(fallbackBanners);
             renderPayCards(fallbackCards);
         }
 
