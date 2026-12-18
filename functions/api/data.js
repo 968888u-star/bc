@@ -35,6 +35,17 @@ export async function onRequest(context) {
         }
     ];
 
+    const defaultPayBanners = [
+        {
+            id: 1,
+            title: "全球招募支付通道",
+            subtitle: "面向全球商户与渠道伙伴，提供合规、稳定、高并发的聚合支付接入与清结算技术方案。全天候风控护航，助力业务高效增长。",
+            highlight: "🔥 诚寻通道合作 · 年入百万不是梦 · T+0 极速结算",
+            imageUrl: "",
+            link: ""
+        }
+    ];
+
     const defaultData = {
         notice: "Nova 官方平台，建议收藏本页，方便下次访问。",
         tgLink: "https://t.me/telegram",
@@ -99,7 +110,8 @@ export async function onRequest(context) {
             }
         ],
         payCards: defaultPayCards,
-        partnerBanners: defaultPartnerBanners
+        partnerBanners: defaultPartnerBanners,
+        payBanners: defaultPayBanners
     };
 
     if (method === 'GET') {
@@ -112,6 +124,7 @@ export async function onRequest(context) {
                 if (!parsed.partners || !Array.isArray(parsed.partners)) parsed.partners = defaultData.partners;
                 if (!parsed.payCards || !Array.isArray(parsed.payCards)) parsed.payCards = defaultPayCards;
                 if (!parsed.partnerBanners || !Array.isArray(parsed.partnerBanners)) parsed.partnerBanners = defaultPartnerBanners;
+                if (!parsed.payBanners || !Array.isArray(parsed.payBanners)) parsed.payBanners = defaultPayBanners;
                 data = JSON.stringify(parsed);
             }
             return new Response(data, {
