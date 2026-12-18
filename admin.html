@@ -74,19 +74,19 @@
         </div>
         <div class="form-group">
             <label>活动标题</label>
-            <input type="text" id="pbTitle" placeholder="如：全球合作伙伴火热招募中（纯海报可留空）">
+            <input type="text" id="pbTitle" placeholder="纯海报可留空">
         </div>
         <div class="form-group">
             <label>副标题</label>
-            <input type="text" id="pbSub" placeholder="如：资源优先 · 高额扶持（纯海报可留空）">
+            <input type="text" id="pbSub" placeholder="纯海报可留空">
         </div>
         <div class="form-group">
             <label>或图片链接</label>
-            <input type="text" id="pbImageUrl" placeholder="可填写外链，或由上方本地图片自动生成适配图" oninput="syncPBPreview(this.value)">
+            <input type="text" id="pbImageUrl" placeholder="外链或上传后自动填充" oninput="syncPBPreview(this.value)">
         </div>
         <div class="form-group">
             <label>点击跳转链接</label>
-            <input type="text" id="pbLink" placeholder="点击轮播图跳转的 URL（可留空）">
+            <input type="text" id="pbLink" placeholder="点击轮播图跳转的 URL">
         </div>
         <div class="btn-row">
             <button class="save-btn" id="pbSaveBtn" onclick="savePartnerBanner()">添加轮播图</button>
@@ -96,7 +96,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- ⭐ 0.5 试玩页活动轮播图管理 -->
+        <!-- 0.5 试玩页活动轮播图管理 -->
         <h2>试玩页活动轮播图管理（支付页顶部）</h2>
         <input type="hidden" id="editPayBannerIndex" value="-1">
 
@@ -109,23 +109,23 @@
         </div>
         <div class="form-group">
             <label>活动标题</label>
-            <input type="text" id="payBTitle" placeholder="如：全球招募支付通道（纯海报可留空）">
+            <input type="text" id="payBTitle" placeholder="纯海报可留空">
         </div>
         <div class="form-group">
             <label>副标题</label>
-            <input type="text" id="payBSub" placeholder="支付通道说明文案（纯海报可留空）">
+            <input type="text" id="payBSub" placeholder="纯海报可留空">
         </div>
         <div class="form-group">
             <label>高亮胶囊</label>
-            <input type="text" id="payBHighlight" placeholder="如：🔥 诚寻通道合作 · 年入百万不是梦">
+            <input type="text" id="payBHighlight" placeholder="纯海报可留空">
         </div>
         <div class="form-group">
             <label>或图片链接</label>
-            <input type="text" id="payBImageUrl" placeholder="可填写外链，或由上方本地图片自动生成" oninput="syncPayBPreview(this.value)">
+            <input type="text" id="payBImageUrl" placeholder="外链或上传后自动填充" oninput="syncPayBPreview(this.value)">
         </div>
         <div class="form-group">
             <label>点击跳转链接</label>
-            <input type="text" id="payBLink" placeholder="点击轮播图跳转的 URL（可留空）">
+            <input type="text" id="payBLink" placeholder="点击轮播图跳转的 URL">
         </div>
         <div class="btn-row">
             <button class="save-btn" id="payBSaveBtn" onclick="savePayBanner()">添加轮播图</button>
@@ -286,13 +286,21 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 5. 公告管理 -->
-        <h2>首页跑马灯公告</h2>
+        <!-- ⭐ 5. 各页面独立跑马灯公告 -->
+        <h2>各页面跑马灯公告（独立配置）</h2>
         <div class="form-group">
-            <label>公告内容</label>
-            <input type="text" id="noticeInput" placeholder="输入滚动公告">
+            <label>首页公告</label>
+            <input type="text" id="noticeInput" placeholder="仅首页显示的跑马灯文字">
         </div>
-        <button class="save-btn" onclick="saveAllData()">保存公告</button>
+        <div class="form-group">
+            <label>开奖页公告</label>
+            <input type="text" id="partnerNoticeInput" placeholder="仅开奖页(partner.html)显示的跑马灯文字">
+        </div>
+        <div class="form-group">
+            <label>试玩页公告</label>
+            <input type="text" id="payNoticeInput" placeholder="仅试玩页(pay.html)显示的跑马灯文字">
+        </div>
+        <button class="save-btn" onclick="saveAllData()">保存全部公告</button>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
@@ -327,7 +335,7 @@
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [] };
+        let currentData = { notice: "", partnerNotice: "", payNotice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -365,8 +373,12 @@
                 if (!currentData.partnerBanners) currentData.partnerBanners = [];
                 if (!currentData.payBanners) currentData.payBanners = [];
                 if (!currentData.tgLink) currentData.tgLink = "";
+                if (!currentData.partnerNotice) currentData.partnerNotice = "";
+                if (!currentData.payNotice) currentData.payNotice = "";
                 
                 document.getElementById('noticeInput').value = currentData.notice || "";
+                document.getElementById('partnerNoticeInput').value = currentData.partnerNotice || "";
+                document.getElementById('payNoticeInput').value = currentData.payNotice || "";
                 document.getElementById('tgLinkInput').value = currentData.tgLink || "";
                 renderPartnerBanners();
                 renderPayBanners();
@@ -377,7 +389,6 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        // 通用图片裁剪适配 (900x360 居中铺满)
         function cropAdaptImage(file, targetW, targetH, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -406,7 +417,7 @@
             reader.readAsDataURL(file);
         }
 
-        // ========== 招商页轮播图 ==========
+        // 招商页轮播图
         function syncPBPreview(url) {
             const box = document.getElementById('pbPreviewBox');
             const img = document.getElementById('pbPreviewImg');
@@ -502,7 +513,7 @@
             saveAllData();
         }
 
-        // ========== 试玩页轮播图 ==========
+        // 试玩页轮播图
         function syncPayBPreview(url) {
             const box = document.getElementById('payBPreviewBox');
             const img = document.getElementById('payBPreviewImg');
@@ -601,7 +612,7 @@
             saveAllData();
         }
 
-        // ========== 支付招商卡片 CRUD ==========
+        // 支付招商卡片
         function renderPayCards() {
             const list = document.getElementById('payList');
             list.innerHTML = '';
@@ -695,7 +706,7 @@
             saveAllData();
         }
 
-        // ========== 招商卡片 CRUD ==========
+        // 招商卡片
         function renderPartners() {
             const list = document.getElementById('partnerList');
             list.innerHTML = '';
@@ -786,7 +797,7 @@
             saveAllData();
         }
 
-        // ========== Banner / 游戏原有逻辑 ==========
+        // Banner / 游戏原有逻辑
         function renderBanners() {
             const list = document.getElementById('bannerList');
             list.innerHTML = '';
@@ -871,6 +882,8 @@
 
         async function saveAllData() {
             currentData.notice = document.getElementById('noticeInput').value;
+            currentData.partnerNotice = document.getElementById('partnerNoticeInput').value;
+            currentData.payNotice = document.getElementById('payNoticeInput').value;
             currentData.tgLink = document.getElementById('tgLinkInput').value;
             try {
                 const res = await fetch('/api/data', {
