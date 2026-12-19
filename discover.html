@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nova 发现 · 官方付费广告商专区</title>
+    <style>
+        :root {
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-sub: #64748B;
+            --primary: #5B4BFF;
+            --primary-light: #EEEBFF;
+            --border-light: rgba(15, 23, 42, 0.06);
+            --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+            --shadow-hover: 0 14px 30px -10px rgba(91, 75, 255, 0.2);
+            --radius-md: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+            background: linear-gradient(180deg, #EAF0FF 0%, #F6F8FC 30%, #F6F8FC 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .app-container {
+            width: 100%; max-width: 1200px; margin: 0 auto;
+            padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
+            position: relative;
+        }
+
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo-group { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: var(--text-main); font-style: italic; cursor: pointer; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #5B4BFF, #7C3AED); border-radius: 10px; display: flex; justify-content: center; align-items: center; color: #FFFFFF; font-size: 13px; font-weight: 900; box-shadow: 0 4px 12px rgba(91, 75, 255, 0.28); }
+        .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
+        .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
+        .back-btn { background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12); color: var(--text-main); padding: 7px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.03); white-space: nowrap; }
+
+        .hero { padding: 14px 14px 8px; text-align: center; }
+
+        /* 官方发现中心头部卡片 */
+        .discover-banner {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto 14px;
+            padding: 22px 16px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 45%, #EEF2FF 100%);
+            border: 1px solid rgba(91, 75, 255, 0.16);
+            box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08);
+            text-align: center;
+        }
+        .banner-badge {
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+            padding: 3px 12px; border-radius: 14px;
+            background: #EEF2FF; border: 1px solid rgba(91, 75, 255, 0.22);
+            color: #4F46E5; font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .banner-title {
+            font-size: 23px; font-weight: 900; line-height: 1.22; margin-bottom: 6px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #5B4BFF 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .banner-sub {
+            font-size: 12.5px; color: #475569; line-height: 1.55;
+            max-width: 560px; margin: 0 auto 12px;
+        }
+        .trust-row {
+            display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+        }
+        .trust-pill {
+            font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;
+            background: #FFFFFF; border: 1px solid rgba(91, 75, 255, 0.18); color: #4F46E5;
+        }
+
+        /* 跑马灯 */
+        .notice-bar {
+            margin: 12px auto 8px; max-width: 760px;
+            background: #fff; border-radius: 30px; padding: 11px 18px;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12.5px; color: #666;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(91, 75, 255, 0.12);
+            overflow: hidden; text-align: left;
+        }
+        .notice-dot {
+            width: 8px; height: 8px;
+            background: linear-gradient(135deg, #8C52FF, #38BDF8);
+            border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0;
+        }
+        .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+        .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* 筛选栏 */
+        .filter-row {
+            display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+            margin: 14px auto 6px; max-width: 760px;
+        }
+        .filter-chip {
+            padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+            background: #FFFFFF; color: var(--text-sub);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            cursor: pointer; transition: 0.2s;
+        }
+        .filter-chip.active {
+            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
+            color: #fff; border-color: transparent;
+            box-shadow: 0 4px 12px rgba(91, 75, 255, 0.28);
+        }
+
+        .section-header { text-align: center; margin: 18px 20px 14px; }
+        .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
+        .section-title { font-size: 19px; font-weight: 900; color: var(--text-main); }
+
+        /* 横条卡片列表 */
+        .strip-list { max-width: 760px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+        .strip-card {
+            background: var(--bg-card); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); box-shadow: var(--shadow-card);
+            overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(91, 75, 255, 0.22); }
+        .strip-main { display: flex; align-items: center; gap: 10px; padding: 14px 12px 12px; }
+        .strip-logo {
+            width: 54px; height: 54px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 25px; border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+            overflow: hidden; flex-shrink: 0;
+        }
+        .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .strip-info { flex: 1; min-width: 0; }
+        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: nowrap; overflow: hidden; }
+        .strip-name { font-size: 15.5px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .strip-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px; background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff; white-space: nowrap; flex-shrink: 0; }
+        .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
+        .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
+        .strip-ad-badge {
+            font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+            background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .strip-policy { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 3px 10px; border-radius: 12px; margin-bottom: 3px; white-space: nowrap; }
+        .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .strip-action { flex-shrink: 0; }
+        .strip-btn {
+            display: inline-block; padding: 9px 14px; border-radius: 20px;
+            background: linear-gradient(180deg, #A857FF, #6C18D9);
+            color: #fff; font-size: 12.5px; font-weight: 800;
+            text-decoration: none; white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28);
+            border: none; cursor: pointer;
+        }
+
+        .strip-toggle-bar {
+            width: 100%; background: #F8FAFC; border: none;
+            border-top: 1px solid rgba(15, 23, 42, 0.05);
+            padding: 7px 14px; color: var(--text-sub);
+            font-size: 12px; font-weight: 600; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
+        .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
+        .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
+        .strip-card.expanded .strip-details { max-height: 280px; opacity: 1; }
+        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); background: #fff; }
+        .detail-inner p { margin-bottom: 4px; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 500px; height: 62px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(15px);
+            border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 100;
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
+        .nav-item.active { color: #8C52FF; }
+        .nav-icon { font-size: 20px; filter: grayscale(1) opacity(0.6); transition: 0.3s; }
+        .nav-item.active .nav-icon { filter: grayscale(0) opacity(1); transform: scale(1.1) translateY(-2px); }
+        .nav-item.active::after { content: ''; position: absolute; bottom: -7px; width: 28px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
+
+        @media (max-width: 360px) {
+            .banner-title { font-size: 19px; }
+            .strip-name { font-size: 14px; }
+            .strip-btn { padding: 7px 10px; font-size: 11.5px; }
+        }
+        @media (min-width: 768px) {
+            .app-container { padding-bottom: 50px; }
+            .desktop-nav { display: flex; }
+            .bottom-nav { display: none; }
+            .hero { padding: 22px 30px 12px; }
+            .discover-banner { padding: 28px 32px; }
+            .banner-title { font-size: 30px; }
+            .banner-sub { font-size: 14px; }
+            .strip-main { padding: 16px 18px 14px; gap: 16px; }
+            .strip-logo { width: 58px; height: 58px; font-size: 27px; }
+            .strip-name { font-size: 16.5px; }
+            .strip-btn { padding: 10px 18px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-group" onclick="location.href='index.html'">
+            <div class="logo-icon">NG</div>
+            <span>NOVA</span>
+        </div>
+        <div class="desktop-nav">
+            <a href="index.html">首页</a>
+            <a href="partner.html">开奖</a>
+            <a href="pay.html">试玩</a>
+            <a class="active" href="discover.html">发现</a>
+        </div>
+        <a class="back-btn" href="index.html">← 返回主页</a>
+    </div>
+
+    <div class="app-container">
+        <div class="hero">
+            <div class="discover-banner">
+                <div class="banner-badge">✦ OFFICIAL MERCHANT DISCOVERY ✦</div>
+                <div class="banner-title">官方发现 · 付费广告商专区</div>
+                <div class="banner-sub">
+                    本平台为官方展示门户，汇聚经过审核的商业项目与付费广告商。所有推广位均明确标注广告属性，点击按钮可直接访问广告商官网。
+                </div>
+                <div class="trust-row">
+                    <span class="trust-pill">官方平台认证</span>
+                    <span class="trust-pill">付费广告商入驻</span>
+                    <span class="trust-pill">官网安全直达</span>
+                </div>
+            </div>
+
+            <div class="notice-bar">
+                <div class="notice-dot"></div>
+                <div class="marquee-wrap">
+                    <div class="marquee-content" id="discoverNoticeText">加载中...</div>
+                </div>
+            </div>
+
+            <div class="filter-row" id="filterRow">
+                <button class="filter-chip active" onclick="filterDiscover('全部', this)">全部广告商</button>
+                <button class="filter-chip" onclick="filterDiscover('付费推广', this)">付费推广</button>
+                <button class="filter-chip" onclick="filterDiscover('官方认证', this)">官方认证</button>
+                <button class="filter-chip" onclick="filterDiscover('品牌精选', this)">品牌精选</button>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <div class="section-en">SPONSORED PROJECTS</div>
+            <div class="section-title">付费广告商与优质项目汇聚</div>
+        </div>
+
+        <div class="strip-list" id="discoverGrid"></div>
+    </div>
+
+    <div class="bottom-nav">
+        <a class="nav-item" href="partner.html"><div class="nav-icon">🎁</div><span>开奖</span></a>
+        <a class="nav-item" href="pay.html"><div class="nav-icon">🕹️</div><span>试玩</span></a>
+        <a class="nav-item" href="index.html"><div class="nav-icon">🏠</div><span>主页</span></a>
+        <a class="nav-item active" href="discover.html"><div class="nav-icon">🧭</div><span>发现</span></a>
+        <a class="nav-item" href="index.html"><div class="nav-icon">🎬</div><span>短视频</span></a>
+    </div>
+
+    <script>
+        let allDiscoverItems = [];
+        let currentFilter = '全部';
+
+        function renderDiscoverList(items) {
+            const grid = document.getElementById('discoverGrid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === '全部'
+                ? items
+                : items.filter(it => (it.category || '付费推广') === currentFilter);
+
+            if (!filtered || filtered.length === 0) {
+                grid.innerHTML = '<div style="text-align:center; color:#94A3B8; padding:30px;">该分类暂无广告商项目</div>';
+                return;
+            }
+
+            filtered.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'strip-card';
+                const idx = allDiscoverItems.indexOf(item);
+                card.id = `disc-card-${idx}`;
+
+                const logoHtml = item.imageUrl
+                    ? `<div class="strip-logo" style="background:#fff;"><img src="${item.imageUrl}" alt="${item.name}"></div>`
+                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color || '#E0E7FF'}, #ffffff);">${item.icon || '🌟'}</div>`;
+
+                const finalUrl = item.url && item.url.trim() ? item.url.trim() : '';
+                const btnText = item.btnText || '访问官网 →';
+
+                let detailsHtml = '';
+                if (Array.isArray(item.details)) {
+                    detailsHtml = item.details.map(line => `<p>${line}</p>`).join('');
+                } else if (typeof item.details === 'string' && item.details.trim()) {
+                    detailsHtml = item.details.trim().split('\n').filter(l => l.trim()).map(line => `<p>${line}</p>`).join('');
+                } else {
+                    detailsHtml = '<p>暂无广告商详细说明</p>';
+                }
+
+                const tagHtml = item.tag ? `<span class="strip-tag ${item.tagClass || ''}">${item.tag}</span>` : '';
+                const adBadge = `<span class="strip-ad-badge">广告</span>`;
+                const policyHtml = item.policy ? `<div class="strip-policy">${item.policy}</div>` : '';
+
+                card.innerHTML = `
+                    <div class="strip-main">
+                        <div class="strip-logo-wrap">${logoHtml}</div>
+                        <div class="strip-info">
+                            <div class="strip-title-row">
+                                <span class="strip-name">${item.name}</span>
+                                ${tagHtml}
+                                ${adBadge}
+                            </div>
+                            ${policyHtml}
+                            <div class="strip-desc">${item.desc || ''}</div>
+                        </div>
+                        <div class="strip-action">
+                            ${finalUrl
+                                ? `<a href="${finalUrl}" target="_blank" rel="noopener noreferrer" class="strip-btn">${btnText}</a>`
+                                : `<button onclick="alert('暂未配置官网链接')" class="strip-btn">${btnText}</button>`
+                            }
+                        </div>
+                    </div>
+                    <button class="strip-toggle-bar" onclick="toggleDiscoverDetails(${idx}, this)">
+                        <span class="toggle-label">展开广告商详情</span>
+                        <span class="toggle-arrow">▾</span>
+                    </button>
+                    <div class="strip-details">
+                        <div class="detail-inner">${detailsHtml}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterDiscover(category, btn) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderDiscoverList(allDiscoverItems);
+        }
+
+        function toggleDiscoverDetails(index, btn) {
+            const card = document.getElementById(`disc-card-${index}`);
+            if (!card) return;
+            const isExpanded = card.classList.contains('expanded');
+            card.classList.toggle('expanded', !isExpanded);
+            const label = btn.querySelector('.toggle-label');
+            if (label) label.innerText = isExpanded ? '展开广告商详情' : '收起广告商详情';
+        }
+
+        async function loadDiscoverData() {
+            try {
+                const res = await fetch('/api/data?t=' + new Date().getTime());
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('discoverNoticeText').innerText =
+                        data.discoverNotice || "发现页专属公告：官方认证付费广告商专区，所有项目均经平台审核，点击直达官网！";
+                    allDiscoverItems = (data.discoverItems && Array.isArray(data.discoverItems)) ? data.discoverItems : [];
+                    renderDiscoverList(allDiscoverItems);
+                    return;
+                }
+            } catch (e) {}
+            document.getElementById('discoverNoticeText').innerText = "发现页专属公告：官方认证付费广告商专区，所有项目均经平台审核，点击直达官网！";
+            allDiscoverItems = [
+                {
+                    name: "星耀互娱官网", icon: "🌟", color: "#E0E7FF", category: "付费推广",
+                    tag: "🔥 付费广告商", tagClass: "", policy: "官方认证 · 官网直投",
+                    desc: "平台官网直链 · 认证优质商业项目", btnText: "访问官网 →",
+                    url: "https://example.com", details: "广告主：星耀互娱官网\n合作类型：付费广告展示位"
+                }
+            ];
+            renderDiscoverList(allDiscoverItems);
+        }
+
+        loadDiscoverData();
+    </script>
+</body>
+</html>
