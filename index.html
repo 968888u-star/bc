@@ -7,24 +7,28 @@
     <style>
         :root {
             --bg-color: #F4F5FA; --card-bg: #FFFFFF;
-            --text-main: #333333; --text-sub: #888888;
+            --text-main: #0F172A; --text-sub: #64748B;
+            --primary: #5B4BFF; --primary-light: #EEEBFF;
             --hot-gradient: linear-gradient(90deg, #FF512F, #DD2476);     
             --btn-gradient: linear-gradient(180deg, #A857FF, #6C18D9);    
-            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 10px 25px rgba(108, 24, 217, 0.15);
+            --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+            --shadow-hover: 0 14px 30px -10px rgba(91, 75, 255, 0.2);
+            --border-light: rgba(15, 23, 42, 0.06);
+            --radius-md: 16px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-            background: linear-gradient(180deg, #E6E9F5 0%, #F7F8FD 30%, #F7F8FD 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #EAF0FF 0%, #F6F8FC 30%, #F6F8FC 100%);
             color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
         
         .app-container {
-            width: 100%; max-width: 100%; margin: 0 auto; position: relative;
+            width: 100%; max-width: 1200px; margin: 0 auto; position: relative;
             padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
         }
         .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 14px; }
@@ -33,13 +37,15 @@
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-            background: #fff; border-radius: 0 0 20px 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             position: sticky; top: 0; z-index: 100;
         }
         .header-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
         .logo-group { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: #1A1A1A; font-style: italic; letter-spacing: 1px; }
-        .logo-icon { width: 36px; height: 36px; background: #222; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #E5C158; font-size: 13px; border: 2px solid #ddd; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #1E293B, #0F172A); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #E5C158; font-size: 13px; border: 2px solid #ddd; }
         .desktop-nav { display: none; gap: 30px; font-size: 15px; font-weight: bold; color: #555; }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
         .desktop-nav a:hover { color: #8C52FF; }
@@ -63,32 +69,126 @@
         @keyframes rotate { 100% { transform: rotate(360deg); } }
         
         /* 跑马灯 */
-        .notice-bar { margin: 0 12px 18px; background: #fff; border-radius: 30px; padding: 11px 18px; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #666; box-shadow: var(--shadow-soft); overflow: hidden; }
-        .notice-dot { width: 8px; height: 8px; background: #8C52FF; border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0; }
+        .notice-bar { margin: 0 12px 18px; background: #fff; border-radius: 30px; padding: 11px 18px; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #666; box-shadow: var(--shadow-card); overflow: hidden; }
+        .notice-dot { width: 8px; height: 8px; background: linear-gradient(135deg, #8C52FF, #38BDF8); border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0; }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
         .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-        
-        /* 滑动图标 */
-        .scroll-menu-container { margin: 0 12px 22px; background: #fff; border-radius: 20px; padding: 16px 0; box-shadow: var(--shadow-soft); overflow: hidden; }
-        .scroll-menu { display: flex; gap: 16px; overflow-x: auto; padding: 0 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-        .scroll-menu::-webkit-scrollbar { display: none; }
-        .menu-item { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 25px; position: relative; box-shadow: inset 0 -4px 8px rgba(0,0,0,0.3), inset 0 4px 8px rgba(255,255,255,0.4), 0 4px 10px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.8); transition: transform 0.3s; }
-        .menu-item:hover { transform: translateY(-4px) scale(1.05); }
 
-        /* 标题 & 卡片 */
-        .section-title { text-align: center; font-size: 20px; font-weight: 900; color: #333; margin: 24px 0; position: relative; letter-spacing: 1px; }
+        /* 标题 */
+        .section-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--text-main); margin: 22px 0 16px; position: relative; letter-spacing: 0.5px; }
         .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, #8C52FF, transparent); }
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 12px; margin-bottom: 20px; }
-        .card { background: radial-gradient(circle at top left, #FDFBFF, #F4F5FA); border-radius: 16px; padding: 26px 8px 14px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.8); position: relative; transition: all 0.3s; cursor: pointer; }
-        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: rgba(140, 82, 255, 0.3); }
-        .tag-hot { position: absolute; top: 0; left: 10px; background: var(--hot-gradient); color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(221, 36, 118, 0.4); }
-        .game-logo { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 12px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; font-size: 26px; overflow: hidden; }
-        .game-logo img { width: 100%; height: 100%; object-fit: cover; }
-        .card-title { font-size: 13.5px; font-weight: bold; margin-bottom: 12px; color: #333; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-        .card-btn { width: 90%; background: var(--btn-gradient); color: #fff; font-size: 12px; font-weight: bold; padding: 8px 0; border-radius: 20px; border: none; text-align: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 4px 10px rgba(108, 24, 217, 0.3); text-decoration: none; display: block; }
 
-        /* 底部导航（安全区） */
+        /* ⭐ 升级：采用开奖页图二同款横条卡片样式 */
+        .strip-list {
+            max-width: 760px;
+            margin: 0 auto 24px;
+            padding: 0 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .strip-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .strip-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(91, 75, 255, 0.22);
+        }
+        .strip-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 14px 12px;
+        }
+        .strip-logo {
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 25px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .strip-info { flex: 1; min-width: 0; }
+        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+        .strip-name { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
+        .strip-tag {
+            font-size: 10px; font-weight: 800;
+            padding: 2px 7px; border-radius: 8px;
+            background: linear-gradient(90deg, #FF512F, #DD2476);
+            color: #fff; white-space: nowrap;
+        }
+        .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
+        .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
+        .strip-policy {
+            display: inline-block;
+            font-size: 11.5px; font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+        }
+        .strip-desc {
+            font-size: 12px; color: var(--text-sub);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .strip-action { flex-shrink: 0; }
+        .strip-btn {
+            display: inline-block;
+            padding: 9px 14px;
+            border-radius: 20px;
+            background: var(--btn-gradient);
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28);
+            border: none;
+            cursor: pointer;
+        }
+        .strip-btn:hover { filter: brightness(1.08); }
+
+        /* 折叠说明栏 */
+        .strip-toggle-bar {
+            width: 100%;
+            background: #F8FAFC;
+            border: none;
+            border-top: 1px solid rgba(15, 23, 42, 0.05);
+            padding: 8px 14px;
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
+        .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
+        .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
+        .strip-card.expanded .strip-details { max-height: 280px; opacity: 1; }
+        .detail-inner {
+            padding: 12px 14px 14px;
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--text-sub);
+            border-top: 1px dashed rgba(15, 23, 42, 0.08);
+            background: #FFFFFF;
+        }
+        .detail-inner p { margin-bottom: 4px; }
+
+        /* 底部导航 */
         .bottom-nav {
             position: fixed;
             bottom: calc(12px + env(safe-area-inset-bottom, 0px));
@@ -98,7 +198,7 @@
             backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
             border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
             box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-            border: 1px solid rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.8);
             z-index: 100;
         }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
@@ -120,7 +220,17 @@
         }
         .fab:hover { transform: scale(1.1) rotate(10deg); }
         
-        .chat-container { position: fixed; bottom: 84px; right: 14px; width: 310px; max-width: calc(100vw - 28px); height: 460px; max-height: 70vh; background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 1000; overflow: hidden; border: 1px solid #eee; }
+        .chat-container {
+            position: fixed;
+            bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+            right: 14px;
+            width: 310px; max-width: calc(100vw - 28px);
+            height: 460px; max-height: 70vh;
+            background: #fff; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none; flex-direction: column; z-index: 1000;
+            overflow: hidden; border: 1px solid #eee;
+        }
         .chat-container.active { display: flex; }
         .chat-header { background: linear-gradient(90deg, #8C52FF, #B721FF); color: #fff; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
         .chat-close { cursor: pointer; font-size: 20px; line-height: 1; }
@@ -141,29 +251,32 @@
         .img-preview-mask img { max-width: 100%; max-height: 90vh; border-radius: 8px; object-fit: contain; cursor: zoom-out; }
         .img-preview-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.2); color: #fff; font-size: 26px; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 100000; line-height: 1; }
 
+        @media (max-width: 360px) {
+            .strip-name { font-size: 14px; }
+            .strip-btn { padding: 7px 10px; font-size: 11.5px; }
+        }
+
         @media (min-width: 768px) {
             .app-container { padding-bottom: 20px; }
             .banner-container { height: 300px; margin: 30px 20px; }
             .banner-title { font-size: 48px; }
-            .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 20px; margin-bottom: 40px; }
+            .strip-list { max-width: 760px; margin-bottom: 40px; }
             .bottom-nav { display: none; } 
             .fab { bottom: 40px; right: 40px; }
             .chat-container { bottom: 110px; right: 40px; }
             .desktop-nav { display: flex; } 
             .header { padding: 15px 30px; }
             .notice-bar { margin: 0 20px 20px; }
-            .scroll-menu-container { margin: 0 20px 30px; padding: 20px 0; }
-            .scroll-menu { justify-content: center; overflow-x: visible; padding: 0; gap: 30px; }
-            .menu-item { width: 70px; height: 70px; font-size: 32px; }
             .content-wrap { padding: 0 20px; }
+            .strip-main { padding: 16px 18px 14px; gap: 16px; }
+            .strip-logo { width: 58px; height: 58px; font-size: 27px; }
+            .strip-name { font-size: 16.5px; }
+            .strip-btn { padding: 10px 18px; font-size: 13px; }
         }
         @media (min-width: 1024px) {
-            .grid { grid-template-columns: repeat(6, 1fr); gap: 25px; padding: 0 40px; }
             .banner-container { height: 380px; margin: 30px 40px; }
             .banner-title { font-size: 56px; }
             .notice-bar { margin: 0 40px 20px; }
-            .scroll-menu-container { margin: 0 40px 40px; }
-            .scroll-menu { gap: 40px; } 
         }
     </style>
 </head>
@@ -198,19 +311,11 @@
                 </div>
             </div>
 
-            <div class="scroll-menu-container">
-                <div class="scroll-menu">
-                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #FFDF73, #B8860B); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">👑</div>
-                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #34C759, #0A7A2F); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🛡️</div>
-                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #FF3B30, #9B1C1C); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">⚔️</div>
-                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #FF9500, #B26200); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔥</div>
-                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #5AC8FA, #005C8A); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">💎</div>
-                    <div class="menu-item" style="background: radial-gradient(circle at 30% 30%, #AF52DE, #5E1B82); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🌐</div>
-                </div>
-            </div>
+            <!-- ⭐ 已取消上方彩色圆形图标横滑栏 -->
 
             <div class="section-title">推荐平台 / 品质保障</div>
-            <div class="grid" id="cardGrid"></div>
+            <!-- ⭐ 下方改为开奖页图二同款横条卡片列表 -->
+            <div class="strip-list" id="cardGrid"></div>
         </div>
     </div>
 
@@ -391,6 +496,82 @@
         let bannerInterval;
         let totalBanners = 0;
 
+        function renderGames(games) {
+            const grid = document.getElementById('cardGrid');
+            grid.innerHTML = '';
+
+            if (!games || games.length === 0) {
+                grid.innerHTML = '<div style="text-align:center; color:#94A3B8; padding:30px;">暂无可展示平台</div>';
+                return;
+            }
+
+            games.forEach((game, index) => {
+                const card = document.createElement('div');
+                card.className = 'strip-card';
+                card.id = `home-card-${index}`;
+
+                const logoHtml = game.imageUrl
+                    ? `<div class="strip-logo" style="background:#fff;"><img src="${game.imageUrl}" alt="${game.name}" onerror="this.parentNode.innerHTML='${game.icon || '🎮'}'"></div>`
+                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${game.color || '#FFDF73'}, #ffffff);">${game.icon || '🎮'}</div>`;
+
+                const finalUrl = game.url && game.url.trim() ? game.url.trim() : '';
+                const tagText = game.tag !== undefined ? game.tag : '🔥 热门';
+                const tagClass = game.tagClass || '';
+                const policyText = game.policy !== undefined ? game.policy : '官方直连 · 品质保障';
+                const descText = game.desc !== undefined ? game.desc : '稳定运行 · 专属通道 · 全天候服务';
+                const btnText = game.btnText ? game.btnText : (finalUrl ? '点击进入 →' : '暂未开放');
+
+                let detailsHtml = '';
+                if (Array.isArray(game.details)) {
+                    detailsHtml = game.details.map(line => `<p>${line}</p>`).join('');
+                } else if (typeof game.details === 'string' && game.details.trim()) {
+                    detailsHtml = game.details.trim().split('\n').filter(l => l.trim()).map(line => `<p>${line}</p>`).join('');
+                } else {
+                    detailsHtml = `<p><b>平台说明：</b>${descText}</p><p><b>服务保障：</b>提供独立专属跳转通道与全天候在线客服支持。</p>`;
+                }
+
+                const tagHtml = tagText ? `<span class="strip-tag ${tagClass}">${tagText}</span>` : '';
+                const policyHtml = policyText ? `<div class="strip-policy">${policyText}</div>` : '';
+
+                card.innerHTML = `
+                    <div class="strip-main">
+                        <div class="strip-logo-wrap">${logoHtml}</div>
+                        <div class="strip-info">
+                            <div class="strip-title-row">
+                                <span class="strip-name">${game.name || '未命名平台'}</span>
+                                ${tagHtml}
+                            </div>
+                            ${policyHtml}
+                            <div class="strip-desc">${descText}</div>
+                        </div>
+                        <div class="strip-action">
+                            ${finalUrl
+                                ? `<a href="${finalUrl}" target="_blank" rel="noopener noreferrer" class="strip-btn">${btnText}</a>`
+                                : `<button onclick="alert('管理员暂未配置跳转链接')" class="strip-btn">${btnText}</button>`
+                            }
+                        </div>
+                    </div>
+                    <button class="strip-toggle-bar" onclick="toggleHomeCard(${index}, this)">
+                        <span class="toggle-label">展开政策说明</span>
+                        <span class="toggle-arrow">▾</span>
+                    </button>
+                    <div class="strip-details">
+                        <div class="detail-inner">${detailsHtml}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleHomeCard(index, btn) {
+            const card = document.getElementById(`home-card-${index}`);
+            if (!card) return;
+            const isExpanded = card.classList.contains('expanded');
+            card.classList.toggle('expanded', !isExpanded);
+            const label = btn.querySelector('.toggle-label');
+            if (label) label.innerText = isExpanded ? '展开政策说明' : '收起政策说明';
+        }
+
         async function fetchPortalData() {
             try {
                 const res = await fetch('/api/data?t=' + new Date().getTime());
@@ -399,17 +580,7 @@
 
                 document.getElementById('noticeText').innerText = data.notice || "Nova 官方平台，建议收藏本页，方便下次访问。";
                 renderBanners(data.banners);
-
-                const grid = document.getElementById('cardGrid');
-                grid.innerHTML = ''; 
-                data.games.forEach(game => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    let btnHtml = game.url ? `<a href="${game.url}" target="_blank" class="card-btn">点击进入</a>` : `<button class="card-btn" onclick="alert('管理员暂未配置链接')">暂未开放</button>`;
-                    let logoHtml = game.imageUrl ? `<div class="game-logo" style="background:#fff;"><img src="${game.imageUrl}" onerror="this.parentNode.innerHTML='${game.icon}'"></div>` : `<div class="game-logo" style="background: linear-gradient(135deg, ${game.color}, #ffffff);">${game.icon}</div>`;
-                    card.innerHTML = `<div class="tag-hot">🔥 热门</div>${logoHtml}<div class="card-title">${game.name}</div>${btnHtml}`;
-                    grid.appendChild(card);
-                });
+                renderGames(data.games);
             } catch (e) { document.getElementById('noticeText').innerText = "数据加载失败，请刷新重试。"; }
         }
 
