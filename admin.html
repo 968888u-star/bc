@@ -19,6 +19,7 @@
         .logout-btn { font-size: 14px; background: #FF3B30; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
         h2 { font-size: 18px; margin: 26px 0 14px; color: #555; border-left: 4px solid #8C52FF; padding-left: 10px; }
         
+        .tip-box { background: #F5F2FF; border: 1px solid #E0D4FF; color: #5B3FD9; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.5; }
         .form-group { margin-bottom: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         label { font-weight: bold; width: 90px; font-size: 14px; flex-shrink: 0; }
         input[type="text"], select, textarea { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; min-width: 200px; font-family: inherit; font-size: 14px; }
@@ -35,8 +36,8 @@
         .item-box { background: #f9f9f9; padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #eee; }
         .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .item-meta { font-size: 12px; color: #666; word-break: break-all; }
-        .thumb-preview { width: 80px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
-        .upload-preview-box { width: 100%; max-width: 340px; aspect-ratio: 2 / 1; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+        .thumb-preview { width: 84px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        .upload-preview-box { width: 100%; max-width: 360px; aspect-ratio: 2 / 1; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
         .upload-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000;}
@@ -62,7 +63,10 @@
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
         <!-- 0. 招商页活动轮播图管理 -->
-        <h2>招商页活动轮播图管理（开奖页顶部 · 自动裁剪800×400）</h2>
+        <h2>招商页活动轮播图管理（开奖页顶部 · 1000×500 2:1适配）</h2>
+        <div class="tip-box">
+            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传任意图片都会自动居中裁剪为 1000×500；重要文字/按钮请距离边缘留出 40px 以上，避免圆角裁切。
+        </div>
         <input type="hidden" id="editPBannerIndex" value="-1">
 
         <div class="form-group">
@@ -97,7 +101,10 @@
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 0.5 试玩页活动轮播图管理 -->
-        <h2>试玩页活动轮播图管理（支付页顶部 · 自动裁剪800×400）</h2>
+        <h2>试玩页活动轮播图管理（支付页顶部 · 1000×500 2:1适配）</h2>
+        <div class="tip-box">
+            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传后自动居中裁剪为 1000×500，手机端与平板/电脑端均完整贴合不卡边。
+        </div>
         <input type="hidden" id="editPayBannerIndex" value="-1">
 
         <div class="form-group">
@@ -389,7 +396,7 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        // 手机端 2:1 (800x400) 居中裁剪适配
+        // ⭐ 升级：1000×500 (严格 2:1) 居中裁剪适配，高质量输出
         function cropAdaptImage(file, targetW, targetH, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -429,7 +436,8 @@
         function handlePBFile(input) {
             const file = input.files[0];
             if (!file) return;
-            cropAdaptImage(file, 800, 400, 0.82, (base64) => {
+            // 升级为 1000x500 (2:1)
+            cropAdaptImage(file, 1000, 500, 0.85, (base64) => {
                 document.getElementById('pbImageUrl').value = base64;
                 syncPBPreview(base64);
             });
@@ -525,7 +533,8 @@
         function handlePayBFile(input) {
             const file = input.files[0];
             if (!file) return;
-            cropAdaptImage(file, 800, 400, 0.82, (base64) => {
+            // 升级为 1000x500 (2:1)
+            cropAdaptImage(file, 1000, 500, 0.85, (base64) => {
                 document.getElementById('payBImageUrl').value = base64;
                 syncPayBPreview(base64);
             });
