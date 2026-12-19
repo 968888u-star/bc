@@ -63,7 +63,79 @@
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
-        <!-- 0. 招商页活动轮播图管理 -->
+        <!-- 发现页付费广告商管理 -->
+        <h2>发现页付费广告商管理（discover.html）</h2>
+        <div class="tip-box">
+            💡 用于管理“发现”页面的付费广告商与商业项目卡片，支持自定义图标、分类、标签、跳转官网链接及折叠详情。
+        </div>
+        <input type="hidden" id="editDiscIndex" value="-1">
+
+        <div class="form-group">
+            <label>项目/商家名</label>
+            <input type="text" id="discName" placeholder="如：星耀互娱官网">
+        </div>
+        <div class="form-group">
+            <label>图标 Emoji</label>
+            <input type="text" id="discIcon" placeholder="如：🌟">
+            <label style="width:auto; margin-left:8px;">背景色</label>
+            <input type="color" id="discColor" value="#E0E7FF" style="width:46px; height:38px; padding:0; border:none; flex:none;">
+        </div>
+        <div class="form-group">
+            <label>上传图标图</label>
+            <input type="file" id="discIconFile" accept="image/*" onchange="handleDiscIconFile(this)" style="flex:1;">
+        </div>
+        <div class="form-group">
+            <label>或图标图链接</label>
+            <input type="text" id="discImageUrl" placeholder="图片URL (填了优先显示图片)">
+        </div>
+        <div class="form-group">
+            <label>广告分类</label>
+            <select id="discCategory" style="max-width: 180px;">
+                <option value="付费推广">付费推广</option>
+                <option value="官方认证">官方认证</option>
+                <option value="品牌精选">品牌精选</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>顶部标签</label>
+            <input type="text" id="discTag" placeholder="如：🔥 付费广告商 / 💎 官方认证">
+            <select id="discTagClass" style="max-width: 140px;">
+                <option value="">红色默认</option>
+                <option value="gold">金色高额</option>
+                <option value="blue">蓝色稳定</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>政策/口号</label>
+            <input type="text" id="discPolicy" placeholder="如：官方认证 · 官网直投">
+        </div>
+        <div class="form-group">
+            <label>简介描述</label>
+            <input type="text" id="discDesc" placeholder="如：平台官网直链 · 认证优质商业项目">
+        </div>
+        <div class="form-group">
+            <label>按钮文字</label>
+            <input type="text" id="discBtnText" placeholder="默认：访问官网 →">
+        </div>
+        <div class="form-group">
+            <label>官网跳转链接</label>
+            <input type="text" id="discUrl" placeholder="如：https://example.com">
+        </div>
+        <div class="form-group">
+            <label>折叠详情</label>
+            <textarea id="discDetails" rows="3" placeholder="每行一条说明（如广告主信息、合作类型、官网直达说明）"></textarea>
+        </div>
+        <div class="btn-row">
+            <button class="save-btn" id="discSaveBtn" onclick="saveDiscoverCard()">添加广告商卡片</button>
+            <button class="cancel-btn" id="discCancelBtn" onclick="cancelEditDiscover()">取消编辑</button>
+        </div>
+
+        <h2>当前发现页广告商列表</h2>
+        <div class="item-list" id="discList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+
+        <!-- 招商页活动轮播图管理 -->
         <h2>招商页活动轮播图管理（开奖页顶部 · 1000×500 2:1适配）</h2>
         <div class="tip-box">
             💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传任意图片都会自动居中裁剪为 1000×500。
@@ -101,7 +173,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 0.5 试玩页活动轮播图管理 -->
+        <!-- 试玩页活动轮播图管理 -->
         <h2>试玩页活动轮播图管理（支付页顶部 · 1000×500 2:1适配）</h2>
         <div class="tip-box">
             💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传后自动居中裁剪为 1000×500。
@@ -143,7 +215,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 1. 支付招商卡片管理 -->
+        <!-- 支付招商卡片管理 -->
         <h2>支付招商卡片管理（试玩页下方）</h2>
         <input type="hidden" id="editPayIndex" value="-1">
 
@@ -198,7 +270,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 2. 招商页卡片管理 -->
+        <!-- 招商页横条卡片管理 -->
         <h2>招商页横条卡片管理（开奖页下方）</h2>
         <input type="hidden" id="editPartnerIndex" value="-1">
 
@@ -251,7 +323,7 @@
         </div>
         <div class="item-list" id="partnerList"></div>        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 3. 客服设置 -->
+        <!-- 客服设置 -->
         <h2>在线客服设置</h2>
         <div class="form-group">
             <label>TG 链接</label>
@@ -261,7 +333,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 4. Banner 轮播管理 -->
+        <!-- 首页 Banner 管理 -->
         <h2>首页顶部 Banner 管理</h2>
         <div class="form-group">
             <label>类型</label>
@@ -296,7 +368,7 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 5. 各页面独立跑马灯公告 -->
+        <!-- 各页面独立跑马灯公告 -->
         <h2>各页面跑马灯公告（独立配置）</h2>
         <div class="form-group">
             <label>首页公告</label>
@@ -310,11 +382,15 @@
             <label>试玩页公告</label>
             <input type="text" id="payNoticeInput" placeholder="仅试玩页显示的跑马灯文字">
         </div>
+        <div class="form-group">
+            <label>发现页公告</label>
+            <input type="text" id="discoverNoticeInput" placeholder="仅发现页显示的跑马灯文字">
+        </div>
         <button class="save-btn" onclick="saveAllData()">保存全部公告</button>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 6. 首页推荐平台卡片管理 -->
+        <!-- 首页推荐平台卡片管理 -->
         <h2>首页推荐平台卡片管理（同开奖页横条卡片样式）</h2>
         <input type="hidden" id="editGameIndex" value="-1">
 
@@ -338,7 +414,7 @@
         </div>
         <div class="form-group">
             <label>顶部标签</label>
-            <input type="text" id="gameTag" placeholder="如：🔥 热门 / 🔥 旗舰主推">
+            <input type="text" id="gameTag" placeholder="如：🔥 热门">
             <select id="gameTagClass" style="max-width: 140px;">
                 <option value="">红色默认</option>
                 <option value="gold">金色高额</option>
@@ -359,11 +435,11 @@
         </div>
         <div class="form-group">
             <label>跳转链接</label>
-            <input type="text" id="gameUrl" placeholder="点击按钮跳转的 URL (如 https://...)">
+            <input type="text" id="gameUrl" placeholder="点击按钮跳转的 URL">
         </div>
         <div class="form-group">
             <label>折叠说明</label>
-            <textarea id="gameDetails" rows="3" placeholder="每行一条说明，点击“展开政策说明”时显示"></textarea>
+            <textarea id="gameDetails" rows="3" placeholder="每行一条说明"></textarea>
         </div>
         <div class="btn-row">
             <button class="save-btn" id="gameSaveBtn" onclick="saveGameCard()">添加平台卡片</button>
@@ -377,7 +453,7 @@
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", partnerNotice: "", payNotice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [] };
+        let currentData = { notice: "", partnerNotice: "", payNotice: "", discoverNotice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [], discoverItems: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -414,14 +490,18 @@
                 if (!currentData.payCards) currentData.payCards = [];
                 if (!currentData.partnerBanners) currentData.partnerBanners = [];
                 if (!currentData.payBanners) currentData.payBanners = [];
+                if (!currentData.discoverItems) currentData.discoverItems = [];
                 if (!currentData.tgLink) currentData.tgLink = "";
                 if (!currentData.partnerNotice) currentData.partnerNotice = "";
                 if (!currentData.payNotice) currentData.payNotice = "";
+                if (!currentData.discoverNotice) currentData.discoverNotice = "";
                 
                 document.getElementById('noticeInput').value = currentData.notice || "";
                 document.getElementById('partnerNoticeInput').value = currentData.partnerNotice || "";
                 document.getElementById('payNoticeInput').value = currentData.payNotice || "";
+                document.getElementById('discoverNoticeInput').value = currentData.discoverNotice || "";
                 document.getElementById('tgLinkInput').value = currentData.tgLink || "";
+                renderDiscoverItems();
                 renderPartnerBanners();
                 renderPayBanners();
                 renderPayCards();
@@ -457,6 +537,134 @@
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        // ⭐ 发现页付费广告商 CRUD
+        function handleDiscIconFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+            cropAdaptImage(file, 200, 200, 0.85, (base64) => {
+                document.getElementById('discImageUrl').value = base64;
+            });
+        }
+
+        function renderDiscoverItems() {
+            const list = document.getElementById('discList');
+            list.innerHTML = '';
+            if (currentData.discoverItems.length === 0) {
+                list.innerHTML = '<div class="item-meta">暂无广告商卡片，请在上方添加。</div>';
+                return;
+            }
+            currentData.discoverItems.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-box';
+                const iconHtml = item.imageUrl
+                    ? `<img src="${item.imageUrl}" class="icon-preview">`
+                    : `<span style="font-size: 22px;">${item.icon || '🌟'}</span>`;
+                div.innerHTML = `
+                    <div class="item-top">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            ${iconHtml}
+                            <div>
+                                <b>${item.name}</b>
+                                <span style="font-size:11px; color:#8C52FF; margin-left:4px;">[${item.category || '付费推广'}]</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="edit" onclick="editDiscoverItem(${index})">编辑</button>
+                            <button class="delete" onclick="deleteDiscoverItem(${index})">删除</button>
+                        </div>
+                    </div>
+                    <div class="item-meta">政策：${item.policy || '无'} ｜ 官网链接：${item.url || '未配置'}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function saveDiscoverCard() {
+            const editIndex = parseInt(document.getElementById('editDiscIndex').value);
+            const name = document.getElementById('discName').value.trim();
+            const icon = document.getElementById('discIcon').value.trim() || '🌟';
+            const color = document.getElementById('discColor').value;
+            const imageUrl = document.getElementById('discImageUrl').value.trim();
+            const category = document.getElementById('discCategory').value;
+            const tag = document.getElementById('discTag').value.trim();
+            const tagClass = document.getElementById('discTagClass').value;
+            const policy = document.getElementById('discPolicy').value.trim();
+            const desc = document.getElementById('discDesc').value.trim();
+            const btnText = document.getElementById('discBtnText').value.trim();
+            const url = document.getElementById('discUrl').value.trim();
+            const details = document.getElementById('discDetails').value.trim();
+
+            if (!name) return alert('请输入项目/商家名称');
+
+            const cardObj = {
+                id: editIndex >= 0 ? currentData.discoverItems[editIndex].id : Date.now(),
+                name, icon, color, imageUrl, category,
+                tag: tag || '🔥 付费广告商',
+                tagClass,
+                policy: policy || '官方认证 · 官网直投',
+                desc: desc || '平台官网直链 · 认证优质商业项目',
+                btnText: btnText || '访问官网 →',
+                url,
+                details
+            };
+
+            if (editIndex >= 0) currentData.discoverItems[editIndex] = cardObj;
+            else currentData.discoverItems.push(cardObj);
+
+            cancelEditDiscover();
+            renderDiscoverItems();
+            saveAllData();
+        }
+
+        function editDiscoverItem(index) {
+            const item = currentData.discoverItems[index];
+            if (!item) return;
+            document.getElementById('editDiscIndex').value = index;
+            document.getElementById('discName').value = item.name || '';
+            document.getElementById('discIcon').value = item.icon || '🌟';
+            document.getElementById('discColor').value = item.color || '#E0E7FF';
+            document.getElementById('discImageUrl').value = item.imageUrl || '';
+            document.getElementById('discCategory').value = item.category || '付费推广';
+            document.getElementById('discTag').value = item.tag || '';
+            document.getElementById('discTagClass').value = item.tagClass || '';
+            document.getElementById('discPolicy').value = item.policy || '';
+            document.getElementById('discDesc').value = item.desc || '';
+            document.getElementById('discBtnText').value = item.btnText || '';
+            document.getElementById('discUrl').value = item.url || '';
+            document.getElementById('discDetails').value = item.details || '';
+
+            document.getElementById('discSaveBtn').innerText = '保存修改';
+            document.getElementById('discCancelBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditDiscover() {
+            document.getElementById('editDiscIndex').value = '-1';
+            document.getElementById('discName').value = '';
+            document.getElementById('discIcon').value = '';
+            document.getElementById('discColor').value = '#E0E7FF';
+            document.getElementById('discImageUrl').value = '';
+            document.getElementById('discCategory').value = '付费推广';
+            document.getElementById('discTag').value = '';
+            document.getElementById('discTagClass').value = '';
+            document.getElementById('discPolicy').value = '';
+            document.getElementById('discDesc').value = '';
+            document.getElementById('discBtnText').value = '';
+            document.getElementById('discUrl').value = '';
+            document.getElementById('discDetails').value = '';
+            document.getElementById('discIconFile').value = '';
+
+            document.getElementById('discSaveBtn').innerText = '添加广告商卡片';
+            document.getElementById('discCancelBtn').style.display = 'none';
+        }
+
+        function deleteDiscoverItem(index) {
+            if (!confirm('确定要删除这个广告商卡片吗？')) return;
+            currentData.discoverItems.splice(index, 1);
+            renderDiscoverItems();
+            saveAllData();
         }
 
         // 招商页轮播图
@@ -748,7 +956,7 @@
             saveAllData();
         }
 
-        // 招商卡片（开奖页）
+        // 招商卡片
         function renderPartners() {
             const list = document.getElementById('partnerList');
             list.innerHTML = '';
@@ -884,7 +1092,7 @@
             saveAllData();
         }
 
-        // 首页平台卡片 CRUD
+        // 首页平台卡片
         function handleGameIconFile(input) {
             const file = input.files[0];
             if (!file) return;
@@ -1013,6 +1221,7 @@
             currentData.notice = document.getElementById('noticeInput').value;
             currentData.partnerNotice = document.getElementById('partnerNoticeInput').value;
             currentData.payNotice = document.getElementById('payNoticeInput').value;
+            currentData.discoverNotice = document.getElementById('discoverNoticeInput').value;
             currentData.tgLink = document.getElementById('tgLinkInput').value;
             try {
                 const res = await fetch('/api/data', {
@@ -1036,4 +1245,3 @@
     </script>
 </body>
 </html>
-        
