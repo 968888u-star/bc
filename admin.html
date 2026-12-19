@@ -37,6 +37,7 @@
         .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .item-meta { font-size: 12px; color: #666; word-break: break-all; }
         .thumb-preview { width: 84px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        .icon-preview { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 1px solid #ddd; }
         .upload-preview-box { width: 100%; max-width: 360px; aspect-ratio: 2 / 1; border-radius: 12px; border: 1px dashed #ccc; background: #f8f9fc; display: none; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
         .upload-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
@@ -65,7 +66,7 @@
         <!-- 0. 招商页活动轮播图管理 -->
         <h2>招商页活动轮播图管理（开奖页顶部 · 1000×500 2:1适配）</h2>
         <div class="tip-box">
-            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传任意图片都会自动居中裁剪为 1000×500；重要文字/按钮请距离边缘留出 40px 以上，避免圆角裁切。
+            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传任意图片都会自动居中裁剪为 1000×500。
         </div>
         <input type="hidden" id="editPBannerIndex" value="-1">
 
@@ -103,7 +104,7 @@
         <!-- 0.5 试玩页活动轮播图管理 -->
         <h2>试玩页活动轮播图管理（支付页顶部 · 1000×500 2:1适配）</h2>
         <div class="tip-box">
-            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传后自动居中裁剪为 1000×500，手机端与平板/电脑端均完整贴合不卡边。
+            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传后自动居中裁剪为 1000×500。
         </div>
         <input type="hidden" id="editPayBannerIndex" value="-1">
 
@@ -233,8 +234,12 @@
             <input type="text" id="partnerDesc" placeholder="如：旗舰主推 · 首存复存全线加码">
         </div>
         <div class="form-group">
+            <label>按钮文字</label>
+            <input type="text" id="partnerBtnText" placeholder="默认：立即注册 →">
+        </div>
+        <div class="form-group">
             <label>注册链接</label>
-            <input type="text" id="partnerUrl" placeholder="点击立即注册跳转的 URL">
+            <input type="text" id="partnerUrl" placeholder="点击按钮跳转的 URL">
         </div>
         <div class="form-group">
             <label>折叠说明</label>
@@ -244,9 +249,7 @@
             <button class="save-btn" id="partnerSaveBtn" onclick="savePartnerCard()">添加卡片</button>
             <button class="cancel-btn" id="partnerCancelBtn" onclick="cancelEditPartner()">取消编辑</button>
         </div>
-        <div class="item-list" id="partnerList"></div>
-
-        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+        <div class="item-list" id="partnerList"></div>        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 3. 客服设置 -->
         <h2>在线客服设置</h2>
@@ -259,7 +262,7 @@
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 4. Banner 轮播管理 -->
-        <h2>首页 Banner 管理</h2>
+        <h2>首页顶部 Banner 管理</h2>
         <div class="form-group">
             <label>类型</label>
             <select id="bannerType">
@@ -311,31 +314,63 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 6. 首页游戏管理 -->
-        <h2>首页添加新游戏</h2>
+        <!-- 6. 首页推荐平台卡片管理 -->
+        <h2>首页推荐平台卡片管理（同开奖页横条卡片样式）</h2>
+        <input type="hidden" id="editGameIndex" value="-1">
+
         <div class="form-group">
-            <label>游戏名称</label>
-            <input type="text" id="gameName" placeholder="如：星海纪元">
+            <label>平台名称</label>
+            <input type="text" id="gameName" placeholder="如：NG娱乐">
         </div>
         <div class="form-group">
-            <label>图标 (Emoji)</label>
-            <input type="text" id="gameIcon" placeholder="如：🚀">
+            <label>图标 Emoji</label>
+            <input type="text" id="gameIcon" placeholder="如：🎮">
+            <label style="width:auto; margin-left:8px;">背景色</label>
+            <input type="color" id="gameColor" value="#FFDF73" style="width:46px; height:38px; padding:0; border:none; flex:none;">
         </div>
         <div class="form-group">
-            <label>背景色</label>
-            <input type="color" id="gameColor" value="#89F7FE" style="width:46px; height:38px; padding:0; border:none; flex:none;">
+            <label>上传图标图</label>
+            <input type="file" id="gameIconFile" accept="image/*" onchange="handleGameIconFile(this)" style="flex:1;">
         </div>
         <div class="form-group">
-            <label>图片外链</label>
-            <input type="text" id="gameImageUrl" placeholder="填入图片URL后，将优先显示图片">
+            <label>或图标图链接</label>
+            <input type="text" id="gameImageUrl" placeholder="图片URL (填了优先显示图片)">
+        </div>
+        <div class="form-group">
+            <label>顶部标签</label>
+            <input type="text" id="gameTag" placeholder="如：🔥 热门 / 🔥 旗舰主推">
+            <select id="gameTagClass" style="max-width: 140px;">
+                <option value="">红色默认</option>
+                <option value="gold">金色高额</option>
+                <option value="blue">蓝色稳定</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>政策胶囊</label>
+            <input type="text" id="gamePolicy" placeholder="如：官方直连 · 品质保障">
+        </div>
+        <div class="form-group">
+            <label>简介描述</label>
+            <input type="text" id="gameDesc" placeholder="如：稳定运行 · 专属通道 · 全天候服务">
+        </div>
+        <div class="form-group">
+            <label>按钮文字</label>
+            <input type="text" id="gameBtnText" placeholder="默认：点击进入 →">
         </div>
         <div class="form-group">
             <label>跳转链接</label>
-            <input type="text" id="gameUrl" placeholder="如：https://example.com">
+            <input type="text" id="gameUrl" placeholder="点击按钮跳转的 URL (如 https://...)">
         </div>
-        <button class="save-btn" onclick="addGame()">添加游戏</button>
+        <div class="form-group">
+            <label>折叠说明</label>
+            <textarea id="gameDetails" rows="3" placeholder="每行一条说明，点击“展开政策说明”时显示"></textarea>
+        </div>
+        <div class="btn-row">
+            <button class="save-btn" id="gameSaveBtn" onclick="saveGameCard()">添加平台卡片</button>
+            <button class="cancel-btn" id="gameCancelBtn" onclick="cancelEditGame()">取消编辑</button>
+        </div>
 
-        <h2>首页当前游戏列表</h2>
+        <h2>首页当前平台卡片列表</h2>
         <div class="item-list" id="gameList"></div>
     </div>
     
@@ -396,7 +431,6 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        // ⭐ 升级：1000×500 (严格 2:1) 居中裁剪适配，高质量输出
         function cropAdaptImage(file, targetW, targetH, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -436,7 +470,6 @@
         function handlePBFile(input) {
             const file = input.files[0];
             if (!file) return;
-            // 升级为 1000x500 (2:1)
             cropAdaptImage(file, 1000, 500, 0.85, (base64) => {
                 document.getElementById('pbImageUrl').value = base64;
                 syncPBPreview(base64);
@@ -533,7 +566,6 @@
         function handlePayBFile(input) {
             const file = input.files[0];
             if (!file) return;
-            // 升级为 1000x500 (2:1)
             cropAdaptImage(file, 1000, 500, 0.85, (base64) => {
                 document.getElementById('payBImageUrl').value = base64;
                 syncPayBPreview(base64);
@@ -716,7 +748,7 @@
             saveAllData();
         }
 
-        // 招商卡片
+        // 招商卡片（开奖页）
         function renderPartners() {
             const list = document.getElementById('partnerList');
             list.innerHTML = '';
@@ -754,10 +786,11 @@
             const tagClass = document.getElementById('partnerTagClass').value;
             const policy = document.getElementById('partnerPolicy').value.trim();
             const desc = document.getElementById('partnerDesc').value.trim();
+            const btnText = document.getElementById('partnerBtnText').value.trim();
             const url = document.getElementById('partnerUrl').value.trim();
             const details = document.getElementById('partnerDetails').value.trim();
             if (!name) return alert('请输入项目名称');
-            const cardObj = { id: editIndex >= 0 ? currentData.partners[editIndex].id : Date.now(), name, icon, color, imageUrl, tag, tagClass, policy, desc, url, details };
+            const cardObj = { id: editIndex >= 0 ? currentData.partners[editIndex].id : Date.now(), name, icon, color, imageUrl, tag, tagClass, policy, desc, btnText, url, details };
             if (editIndex >= 0) currentData.partners[editIndex] = cardObj;
             else currentData.partners.push(cardObj);
             cancelEditPartner();
@@ -777,6 +810,7 @@
             document.getElementById('partnerTagClass').value = item.tagClass || '';
             document.getElementById('partnerPolicy').value = item.policy || '';
             document.getElementById('partnerDesc').value = item.desc || '';
+            document.getElementById('partnerBtnText').value = item.btnText || '';
             document.getElementById('partnerUrl').value = item.url || '';
             document.getElementById('partnerDetails').value = item.details || '';
             document.getElementById('partnerSaveBtn').innerText = '保存修改';
@@ -794,6 +828,7 @@
             document.getElementById('partnerTagClass').value = '';
             document.getElementById('partnerPolicy').value = '';
             document.getElementById('partnerDesc').value = '';
+            document.getElementById('partnerBtnText').value = '';
             document.getElementById('partnerUrl').value = '';
             document.getElementById('partnerDetails').value = '';
             document.getElementById('partnerSaveBtn').innerText = '添加卡片';
@@ -807,7 +842,7 @@
             saveAllData();
         }
 
-        // Banner / 游戏原有逻辑
+        // Banner
         function renderBanners() {
             const list = document.getElementById('bannerList');
             list.innerHTML = '';
@@ -849,42 +884,126 @@
             saveAllData();
         }
 
+        // 首页平台卡片 CRUD
+        function handleGameIconFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+            cropAdaptImage(file, 200, 200, 0.85, (base64) => {
+                document.getElementById('gameImageUrl').value = base64;
+            });
+        }
+
         function renderGames() {
             const list = document.getElementById('gameList');
             list.innerHTML = '';
+            if (currentData.games.length === 0) {
+                list.innerHTML = '<div class="item-meta">暂无平台卡片，请在上方添加。</div>';
+                return;
+            }
             currentData.games.forEach((game, index) => {
                 const item = document.createElement('div');
                 item.className = 'item-box';
+                const iconHtml = game.imageUrl
+                    ? `<img src="${game.imageUrl}" class="icon-preview">`
+                    : `<span style="font-size: 22px;">${game.icon || '🎮'}</span>`;
                 item.innerHTML = `
                     <div class="item-top">
-                        <div style="display:flex; align-items:center;">
-                            ${game.imageUrl ? `<img src="${game.imageUrl}" style="width:24px; height:24px; border-radius:50%; margin-right:8px; object-fit:cover;">` : `<span style="font-size: 20px; margin-right: 8px;">${game.icon}</span>`}
-                            ${game.name}
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            ${iconHtml}
+                            <div>
+                                <b>${game.name}</b>
+                                <span style="font-size:11px; color:#8C52FF; margin-left:4px;">[${game.policy || '官方直连 · 品质保障'}]</span>
+                            </div>
                         </div>
-                        <button class="delete" onclick="deleteGame(${index})">删除</button>
+                        <div>
+                            <button class="edit" onclick="editGame(${index})">编辑</button>
+                            <button class="delete" onclick="deleteGame(${index})">删除</button>
+                        </div>
                     </div>
+                    <div class="item-meta">按钮文字：${game.btnText || '点击进入 →'} ｜ 跳转链接：${game.url || '未配置'}</div>
                 `;
                 list.appendChild(item);
             });
         }
 
-        function addGame() {
-            const name = document.getElementById('gameName').value;
-            const icon = document.getElementById('gameIcon').value || '🎮';
+        function saveGameCard() {
+            const editIndex = parseInt(document.getElementById('editGameIndex').value);
+            const name = document.getElementById('gameName').value.trim();
+            const icon = document.getElementById('gameIcon').value.trim() || '🎮';
             const color = document.getElementById('gameColor').value;
-            const imageUrl = document.getElementById('gameImageUrl').value;
-            const url = document.getElementById('gameUrl').value;
-            if (!name) return alert('请输入游戏名称');
-            currentData.games.push({ id: Date.now(), name, icon, color, url, imageUrl });
-            document.getElementById('gameName').value = '';
-            document.getElementById('gameImageUrl').value = '';
-            document.getElementById('gameUrl').value = '';
+            const imageUrl = document.getElementById('gameImageUrl').value.trim();
+            const tag = document.getElementById('gameTag').value.trim();
+            const tagClass = document.getElementById('gameTagClass').value;
+            const policy = document.getElementById('gamePolicy').value.trim();
+            const desc = document.getElementById('gameDesc').value.trim();
+            const btnText = document.getElementById('gameBtnText').value.trim();
+            const url = document.getElementById('gameUrl').value.trim();
+            const details = document.getElementById('gameDetails').value.trim();
+
+            if (!name) return alert('请输入平台名称');
+
+            const cardObj = {
+                id: editIndex >= 0 ? currentData.games[editIndex].id : Date.now(),
+                name, icon, color, imageUrl,
+                tag: tag || '🔥 热门',
+                tagClass,
+                policy: policy || '官方直连 · 品质保障',
+                desc: desc || '稳定运行 · 专属通道 · 全天候服务',
+                btnText: btnText || '点击进入 →',
+                url,
+                details
+            };
+
+            if (editIndex >= 0) currentData.games[editIndex] = cardObj;
+            else currentData.games.push(cardObj);
+
+            cancelEditGame();
             renderGames();
             saveAllData();
         }
 
+        function editGame(index) {
+            const game = currentData.games[index];
+            if (!game) return;
+            document.getElementById('editGameIndex').value = index;
+            document.getElementById('gameName').value = game.name || '';
+            document.getElementById('gameIcon').value = game.icon || '🎮';
+            document.getElementById('gameColor').value = game.color || '#FFDF73';
+            document.getElementById('gameImageUrl').value = game.imageUrl || '';
+            document.getElementById('gameTag').value = game.tag || '';
+            document.getElementById('gameTagClass').value = game.tagClass || '';
+            document.getElementById('gamePolicy').value = game.policy || '';
+            document.getElementById('gameDesc').value = game.desc || '';
+            document.getElementById('gameBtnText').value = game.btnText || '';
+            document.getElementById('gameUrl').value = game.url || '';
+            document.getElementById('gameDetails').value = game.details || '';
+
+            document.getElementById('gameSaveBtn').innerText = '保存修改';
+            document.getElementById('gameCancelBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditGame() {
+            document.getElementById('editGameIndex').value = '-1';
+            document.getElementById('gameName').value = '';
+            document.getElementById('gameIcon').value = '';
+            document.getElementById('gameColor').value = '#FFDF73';
+            document.getElementById('gameImageUrl').value = '';
+            document.getElementById('gameTag').value = '';
+            document.getElementById('gameTagClass').value = '';
+            document.getElementById('gamePolicy').value = '';
+            document.getElementById('gameDesc').value = '';
+            document.getElementById('gameBtnText').value = '';
+            document.getElementById('gameUrl').value = '';
+            document.getElementById('gameDetails').value = '';
+            document.getElementById('gameIconFile').value = '';
+
+            document.getElementById('gameSaveBtn').innerText = '添加平台卡片';
+            document.getElementById('gameCancelBtn').style.display = 'none';
+        }
+
         function deleteGame(index) {
-            if (!confirm('确定要删除这个游戏吗？')) return;
+            if (!confirm('确定要删除这个平台卡片吗？')) return;
             currentData.games.splice(index, 1);
             renderGames();
             saveAllData();
@@ -917,3 +1036,4 @@
     </script>
 </body>
 </html>
+        
