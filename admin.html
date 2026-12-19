@@ -62,7 +62,7 @@
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
         <!-- 0. 招商页活动轮播图管理 -->
-        <h2>招商页活动轮播图管理（开奖页顶部 · 手机2:1适配）</h2>
+        <h2>招商页活动轮播图管理（开奖页顶部 · 自动裁剪800×400）</h2>
         <input type="hidden" id="editPBannerIndex" value="-1">
 
         <div class="form-group">
@@ -97,7 +97,7 @@
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 0.5 试玩页活动轮播图管理 -->
-        <h2>试玩页活动轮播图管理（支付页顶部 · 手机2:1适配）</h2>
+        <h2>试玩页活动轮播图管理（支付页顶部 · 自动裁剪800×400）</h2>
         <input type="hidden" id="editPayBannerIndex" value="-1">
 
         <div class="form-group">
@@ -389,7 +389,7 @@
             } catch(e) { alert('获取数据失败'); }
         }
 
-        // 手机端 2:1 (900x500) 居中裁剪适配
+        // 手机端 2:1 (800x400) 居中裁剪适配
         function cropAdaptImage(file, targetW, targetH, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
