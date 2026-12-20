@@ -6,25 +6,25 @@
     <title>Nova 发现 · 官方认证商户上压10000U全网龙头</title>
     <style>
         :root {
-            --bg-page: #F6F8FC;
+            --bg-page: #F7F6FC;
             --bg-card: #FFFFFF;
-            --blue-main: #1D4ED8;
-            --blue-light: #EFF6FF;
-            --blue-border: rgba(29, 78, 216, 0.22);
-            --gold-main: #D97706;
+            --purple-main: #6D28D9;
+            --purple-light: #F3EEFF;
+            --purple-border: rgba(109, 40, 217, 0.22);
+            --gold-main: #B45309;
             --gold-light: #FEF3C7;
-            --gold-border: rgba(217, 119, 6, 0.30);
-            --text-main: #0F172A;
-            --text-sub: #64748B;
-            --border-light: rgba(15, 23, 42, 0.07);
-            --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
-            --shadow-hover: 0 14px 30px -12px rgba(29, 78, 216, 0.16);
+            --gold-border: rgba(217, 119, 6, 0.32);
+            --text-main: #1F1B2E;
+            --text-sub: #6B6480;
+            --border-light: rgba(31, 27, 46, 0.07);
+            --shadow-card: 0 8px 24px -8px rgba(31, 27, 46, 0.07), 0 2px 6px -2px rgba(31, 27, 46, 0.03);
+            --shadow-hover: 0 14px 30px -12px rgba(109, 40, 217, 0.16);
             --radius-md: 18px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
-            background: linear-gradient(180deg, #EDF2FF 0%, #F6F8FC 32%, #F6F8FC 100%);
+            background: linear-gradient(180deg, #F1ECFF 0%, #F8F7FC 32%, #F8F7FC 100%);
             color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
@@ -50,22 +50,22 @@
         .logo-group { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: var(--text-main); font-style: italic; cursor: pointer; }
         .logo-icon {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            background: linear-gradient(135deg, #6D28D9, #5B4BFF);
             border-radius: 10px; display: flex; justify-content: center; align-items: center;
             color: #FFFFFF; font-size: 13px; font-weight: 900;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
         }
         .desktop-nav { display: none; gap: 28px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
-        .desktop-nav a:hover, .desktop-nav a.active { color: var(--blue-main); font-weight: 800; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--purple-main); font-weight: 800; }
         .back-btn {
-            background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12);
+            background: #FFFFFF; border: 1px solid rgba(31, 27, 46, 0.12);
             color: var(--text-main); padding: 7px 14px; border-radius: 20px;
             font-size: 12.5px; font-weight: 600; text-decoration: none;
             box-shadow: 0 2px 6px rgba(0,0,0,0.03); white-space: nowrap;
         }
 
-        /* 首屏卡片：极简蓝金官方风（无按钮） */
+        /* 首屏主视觉（结构不变，紫金配色） */
         .hero { padding: 14px 14px 8px; text-align: center; }
         .official-portal-hero {
             position: relative;
@@ -74,8 +74,8 @@
             padding: 26px 18px 22px;
             border-radius: 22px;
             background: #FFFFFF;
-            border: 1px solid rgba(29, 78, 216, 0.16);
-            box-shadow: 0 10px 28px -12px rgba(29, 78, 216, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+            border: 1px solid rgba(109, 40, 217, 0.16);
+            box-shadow: 0 10px 28px -12px rgba(109, 40, 217, 0.14), 0 2px 8px -2px rgba(31, 27, 46, 0.03);
             text-align: center;
         }
 
@@ -84,16 +84,16 @@
             display: inline-flex; align-items: center; gap: 6px;
             padding: 4px 13px;
             border-radius: 20px;
-            background: var(--blue-light);
-            border: 1px solid var(--blue-border);
-            color: var(--blue-main);
+            background: var(--purple-light);
+            border: 1px solid var(--purple-border);
+            color: var(--purple-main);
             font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
             margin-bottom: 12px;
         }
         .seal-icon {
             display: inline-flex; justify-content: center; align-items: center;
             width: 15px; height: 15px; border-radius: 50%;
-            background: var(--blue-main); color: #FFFFFF; font-size: 9px; font-weight: 900;
+            background: var(--purple-main); color: #FFFFFF; font-size: 9px; font-weight: 900;
         }
 
         .portal-title {
@@ -113,7 +113,7 @@
             max-width: 580px; margin: 0 auto 14px;
         }
         .portal-sub b {
-            color: #B45309; background: var(--gold-light);
+            color: var(--gold-main); background: var(--gold-light);
             padding: 1px 6px; border-radius: 6px; font-weight: 800;
         }
 
@@ -124,11 +124,11 @@
             border-radius: 14px;
             background: #FFFDF8;
             border: 1px solid var(--gold-border);
-            color: #B45309;
+            color: var(--gold-main);
             font-size: 11.5px; font-weight: 800;
             margin-bottom: 18px;
         }
-        .cert-banner .shield { color: var(--blue-main); }
+        .cert-banner .shield { color: var(--purple-main); }
 
         /* 四格指标 */
         .trust-bar {
@@ -136,8 +136,8 @@
             max-width: 680px; margin: 0 auto;
         }
         .trust-cell {
-            background: #F8FAFC;
-            border: 1px solid rgba(15, 23, 42, 0.06);
+            background: #FAF8FF;
+            border: 1px solid rgba(31, 27, 46, 0.06);
             border-radius: 12px;
             padding: 10px 8px;
             text-align: center;
@@ -147,12 +147,12 @@
             border-color: rgba(217, 119, 6, 0.22);
         }
         .trust-cell.blue {
-            background: #F8FAFF;
-            border-color: rgba(29, 78, 216, 0.16);
+            background: #F6F4FF;
+            border-color: rgba(109, 40, 217, 0.16);
         }
         .trust-cell b { display: block; font-size: 13.5px; color: var(--text-main); margin-bottom: 2px; font-weight: 900; }
-        .trust-cell.gold b { color: #B45309; }
-        .trust-cell.blue b { color: var(--blue-main); }
+        .trust-cell.gold b { color: var(--gold-main); }
+        .trust-cell.blue b { color: var(--purple-main); }
         .trust-cell span { font-size: 10.5px; color: var(--text-sub); }
 
         /* 跑马灯 */
@@ -161,13 +161,13 @@
             background: #FFFFFF; border-radius: 30px; padding: 11px 18px;
             display: flex; align-items: center; gap: 10px;
             font-size: 12.5px; color: var(--text-sub);
-            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
-            border: 1px solid rgba(29, 78, 216, 0.12);
+            box-shadow: 0 4px 15px rgba(31, 27, 46, 0.04);
+            border: 1px solid rgba(109, 40, 217, 0.12);
             overflow: hidden; text-align: left;
         }
         .notice-dot {
             width: 8px; height: 8px;
-            background: linear-gradient(135deg, #2563EB, #F59E0B);
+            background: linear-gradient(135deg, #6D28D9, #F59E0B);
             border-radius: 50%; flex-shrink: 0;
         }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
@@ -182,17 +182,17 @@
         .filter-chip {
             padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
             background: #FFFFFF; color: var(--text-sub);
-            border: 1px solid rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(31, 27, 46, 0.08);
             cursor: pointer; transition: 0.2s;
         }
         .filter-chip.active {
-            background: var(--blue-main);
-            color: #FFFFFF; border-color: var(--blue-main);
-            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+            background: linear-gradient(135deg, #6D28D9, #5B4BFF);
+            color: #FFFFFF; border-color: transparent;
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.24);
         }
 
         .section-header { text-align: center; margin: 20px 20px 14px; }
-        .section-en { font-size: 11px; color: var(--blue-main); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
+        .section-en { font-size: 11px; color: var(--purple-main); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
         .section-title { font-size: 19px; font-weight: 900; color: var(--text-main); }
 
         /* 商户横条卡片列表 */
@@ -209,20 +209,20 @@
         .strip-card::before {
             content: '';
             position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, #2563EB, #60A5FA, #F59E0B);
-            opacity: 0.8;
+            background: linear-gradient(90deg, #6D28D9, #A78BFA, #F59E0B);
+            opacity: 0.85;
         }
         .strip-card:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-hover);
-            border-color: rgba(29, 78, 216, 0.25);
+            border-color: rgba(109, 40, 217, 0.25);
         }
         .strip-main { display: flex; align-items: center; gap: 12px; padding: 16px 14px 12px; }
         .strip-logo {
             width: 56px; height: 56px; border-radius: 50%;
             display: flex; justify-content: center; align-items: center;
             font-size: 26px; border: 2px solid #FFFFFF;
-            box-shadow: 0 0 0 1.5px rgba(29, 78, 216, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 0 0 1.5px rgba(109, 40, 217, 0.16), 0 4px 12px rgba(31, 27, 46, 0.08);
             overflow: hidden; flex-shrink: 0;
         }
         .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -231,39 +231,39 @@
         .strip-name { font-size: 15.5px; font-weight: 900; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-tag {
             font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
-            background: var(--blue-light); color: var(--blue-main);
-            border: 1px solid var(--blue-border);
+            background: var(--purple-light); color: var(--purple-main);
+            border: 1px solid var(--purple-border);
             white-space: nowrap; flex-shrink: 0;
         }
-        .strip-tag.gold { background: var(--gold-light); color: #B45309; border-color: var(--gold-border); }
-        .strip-tag.blue { background: #DBEAFE; color: #1D4ED8; border-color: rgba(29, 78, 216, 0.22); }
+        .strip-tag.gold { background: var(--gold-light); color: var(--gold-main); border-color: var(--gold-border); }
+        .strip-tag.blue { background: #EDE9FE; color: #5B21B6; border-color: rgba(91, 33, 182, 0.22); }
         .strip-cert-badge {
             font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
-            background: #F0F7FF; color: var(--blue-main); border: 1px solid rgba(29, 78, 216, 0.28);
+            background: #F5F0FF; color: var(--purple-main); border: 1px solid rgba(109, 40, 217, 0.28);
             white-space: nowrap; flex-shrink: 0;
         }
         .strip-policy {
             display: inline-block; font-size: 11.5px; font-weight: 700;
-            color: var(--blue-main); background: var(--blue-light);
-            border: 1px solid rgba(29, 78, 216, 0.14);
+            color: var(--purple-main); background: var(--purple-light);
+            border: 1px solid rgba(109, 40, 217, 0.14);
             padding: 2px 10px; border-radius: 12px; margin-bottom: 3px; white-space: nowrap;
         }
         .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-action { flex-shrink: 0; }
         .strip-btn {
             display: inline-block; padding: 9px 15px; border-radius: 22px;
-            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            background: linear-gradient(135deg, #7C3AED 0%, #5B4BFF 100%);
             color: #FFFFFF; font-size: 12.5px; font-weight: 800;
             text-decoration: none; white-space: nowrap;
             border: none;
-            box-shadow: 0 5px 14px rgba(29, 78, 216, 0.24);
+            box-shadow: 0 5px 14px rgba(109, 40, 217, 0.24);
             cursor: pointer;
         }
         .strip-btn:hover { filter: brightness(1.08); }
 
         .strip-toggle-bar {
-            width: 100%; background: #F8FAFC; border: none;
-            border-top: 1px solid rgba(15, 23, 42, 0.05);
+            width: 100%; background: #FAF8FF; border: none;
+            border-top: 1px solid rgba(31, 27, 46, 0.05);
             padding: 8px 14px; color: var(--text-sub);
             font-size: 12px; font-weight: 600; cursor: pointer;
             display: flex; justify-content: space-between; align-items: center;
@@ -272,7 +272,7 @@
         .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
         .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
         .strip-card.expanded .strip-details { max-height: 300px; opacity: 1; }
-        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); background: #FFFFFF; }
+        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-sub); border-top: 1px dashed rgba(31, 27, 46, 0.08); background: #FFFFFF; }
         .detail-inner p { margin-bottom: 4px; }
 
         /* 底部悬浮导航 */
@@ -284,7 +284,7 @@
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(15px);
             border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
-            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.09);
+            box-shadow: 0 8px 30px rgba(31, 27, 46, 0.09);
             border: 1px solid rgba(255, 255, 255, 0.85);
             z-index: 100;
         }
@@ -334,7 +334,7 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 极简蓝金官方主卡片（无按钮） -->
+            <!-- 极简紫金官方主卡片（无按钮） -->
             <div class="official-portal-hero">
                 <div class="official-seal-row">
                     <span class="seal-icon">✓</span>
@@ -429,7 +429,7 @@
                 id: 2,
                 name: "鼎峰国际官方总站",
                 icon: "💎",
-                color: "#DBEAFE",
+                color: "#EDE9FE",
                 imageUrl: "",
                 category: "全网龙头",
                 tag: "💎 10000U上压",
@@ -444,7 +444,7 @@
                 id: 3,
                 name: "永恒数字官方平台",
                 icon: "🛡️",
-                color: "#E0E7FF",
+                color: "#F3EEFF",
                 imageUrl: "",
                 category: "官方认证",
                 tag: "⚡ 官方认证",
