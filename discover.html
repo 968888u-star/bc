@@ -6,20 +6,26 @@
     <title>Nova 发现 · 官方认证商户上压10000U全网龙头</title>
     <style>
         :root {
+            --bg-page: #F4F7FB;
             --bg-card: #FFFFFF;
+            --navy-deep: #0A2540;
+            --navy-main: #143A66;
+            --royal-blue: #1D4ED8;
+            --royal-light: #EFF6FF;
+            --gold-main: #C89B3C;
+            --gold-light: #FDF6E3;
+            --gold-dark: #925E10;
             --text-main: #0F172A;
-            --text-sub: #64748B;
-            --primary: #5B4BFF;
-            --primary-light: #EEEBFF;
-            --border-light: rgba(15, 23, 42, 0.06);
-            --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
-            --shadow-hover: 0 14px 30px -10px rgba(91, 75, 255, 0.2);
-            --radius-md: 16px;
+            --text-sub: #5B6B82;
+            --border-light: rgba(15, 23, 42, 0.08);
+            --shadow-card: 0 8px 26px -10px rgba(10, 37, 64, 0.10), 0 2px 8px -2px rgba(10, 37, 64, 0.04);
+            --shadow-hover: 0 16px 34px -12px rgba(20, 58, 102, 0.18);
+            --radius-md: 18px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
-            background: linear-gradient(180deg, #EAF0FF 0%, #F6F8FC 30%, #F6F8FC 100%);
+            background: linear-gradient(180deg, #EAF1FC 0%, #F4F7FB 32%, #F4F7FB 100%);
             color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
@@ -32,212 +38,257 @@
             position: relative;
         }
 
-        /* 顶部导航（与开奖/试玩页完全一致） */
+        /* 顶部导航 */
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border-light);
+            border-bottom: 1px solid rgba(200, 155, 60, 0.24);
             position: sticky; top: 0; z-index: 100;
         }
-        .logo-group { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: var(--text-main); font-style: italic; cursor: pointer; }
+        .logo-group { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 900; color: var(--navy-deep); font-style: italic; cursor: pointer; }
         .logo-icon {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
+            background: linear-gradient(135deg, #0A2540, #1D4ED8);
             border-radius: 10px; display: flex; justify-content: center; align-items: center;
-            color: #FFFFFF; font-size: 13px; font-weight: 900;
-            box-shadow: 0 4px 12px rgba(91, 75, 255, 0.28);
+            color: #FDF6E3; font-size: 13px; font-weight: 900;
+            box-shadow: 0 4px 12px rgba(10, 37, 64, 0.25);
         }
-        .desktop-nav { display: none; gap: 32px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
+        .desktop-nav { display: none; gap: 30px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
-        .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--royal-blue); font-weight: 800; }
         .back-btn {
-            background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12);
-            color: var(--text-main); padding: 7px 14px; border-radius: 20px;
+            background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.14);
+            color: var(--navy-deep); padding: 7px 14px; border-radius: 20px;
             font-size: 12.5px; font-weight: 600; text-decoration: none;
             box-shadow: 0 2px 6px rgba(0,0,0,0.03); white-space: nowrap;
         }
 
-        /* 首屏主卡片（与开奖页顶部卡片同款浅色柔和渐变风格） */
-        .hero { padding: 14px 14px 8px; text-align: center; }
-        .discover-hero {
+        /* 首屏：官方门户主视觉 */
+        .hero { padding: 16px 14px 8px; text-align: center; }
+        .official-portal-hero {
             position: relative;
-            width: 100%;
-            max-width: 760px;
-            margin: 0 auto 14px;
-            padding: 24px 18px 22px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 50%, #EDE9FE 100%);
-            border: 1px solid rgba(91, 75, 255, 0.16);
-            box-shadow: 0 10px 26px -8px rgba(30, 41, 59, 0.08), 0 2px 8px -2px rgba(91, 75, 255, 0.06);
+            max-width: 880px;
+            margin: 0 auto 16px;
+            padding: 30px 20px 26px;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 86% 12%, rgba(200, 155, 60, 0.16), transparent 40%),
+                radial-gradient(circle at 12% 88%, rgba(29, 78, 216, 0.12), transparent 44%),
+                linear-gradient(145deg, #FFFFFF 0%, #F8FBFF 58%, #FFFDF7 100%);
+            border: 1px solid rgba(200, 155, 60, 0.36);
+            box-shadow: 0 14px 36px -14px rgba(10, 37, 64, 0.18), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
             overflow: hidden;
             text-align: center;
         }
-        .carousel-badge {
-            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-            padding: 4px 13px; border-radius: 14px;
-            background: rgba(255, 255, 255, 0.75);
-            border: 1px solid rgba(91, 75, 255, 0.22);
-            color: #4F46E5;
-            font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px;
-            margin-bottom: 10px;
+        /* 顶部金色官方细线 */
+        .official-portal-hero::before {
+            content: '';
+            position: absolute; top: 0; left: 10%; right: 10%; height: 3px;
+            background: linear-gradient(90deg, transparent, #C89B3C, #1D4ED8, #C89B3C, transparent);
         }
-        .carousel-title {
-            font-size: 23px; font-weight: 900; line-height: 1.25; margin-bottom: 8px;
-            letter-spacing: 0.3px;
-            color: #0F172A;
+        .official-seal-row {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: #FDF6E3;
+            border: 1px solid rgba(200, 155, 60, 0.42);
+            color: var(--gold-dark);
+            font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+            margin-bottom: 12px;
         }
-        .carousel-title .gold-10000 {
+        .seal-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #16A34A; box-shadow: 0 0 6px rgba(22, 163, 74, 0.65);
+        }
+        .portal-title {
+            font-size: 27px; font-weight: 900; line-height: 1.24; color: var(--navy-deep);
+            margin-bottom: 10px; letter-spacing: -0.3px;
+        }
+        .portal-title .u-10000 {
             display: inline-block;
-            padding: 1px 9px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            padding: 1px 10px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
             color: #FFFFFF;
-            font-weight: 900;
-            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.28);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.30);
         }
-        .carousel-sub {
-            font-size: 12.5px; color: #475569; line-height: 1.6;
-            max-width: 540px; margin: 0 auto 10px;
+        .portal-sub {
+            font-size: 13px; color: var(--text-sub); line-height: 1.65;
+            max-width: 600px; margin: 0 auto 16px;
         }
-        .carousel-sub b { color: #B45309; background: #FEF3C7; padding: 1px 6px; border-radius: 6px; font-weight: 800; }
-        .hero-highlight-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px 14px;
-            border-radius: 16px;
-            background: linear-gradient(90deg, #FEF3C7 0%, #FFEDD5 100%);
-            border: 1px solid rgba(217, 119, 6, 0.32);
-            color: #B45309;
-            font-size: 11.5px;
-            font-weight: 800;
-            margin-bottom: 18px;
+        .portal-sub b {
+            color: var(--gold-dark); background: #FDF6E3;
+            padding: 1px 6px; border-radius: 6px; font-weight: 800;
         }
 
-        /* 双按钮（与其他页面按钮完全统一） */
-        .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .btn-primary {
-            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
-            color: #fff; font-weight: 700; padding: 11px 26px; border-radius: 30px;
-            border: none; font-size: 14.5px; cursor: pointer;
-            box-shadow: 0 8px 22px rgba(91, 75, 255, 0.32);
-            white-space: nowrap;
+        /* 官方双按钮 */
+        .portal-actions {
+            display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
+            margin-bottom: 22px;
         }
-        .btn-secondary {
-            background: #FFFFFF; color: var(--text-main); font-weight: 600;
+        .btn-official-blue {
+            background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+            color: #FFFFFF; font-weight: 800; font-size: 14px;
+            padding: 11px 26px; border-radius: 30px;
+            border: none; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
+            transition: transform 0.2s, filter 0.2s;
+        }
+        .btn-official-blue:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-official-gold {
+            background: #FFFFFF;
+            color: var(--gold-dark);
+            font-weight: 800; font-size: 13.5px;
             padding: 11px 22px; border-radius: 30px;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            font-size: 14.5px; cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            text-decoration: none; display: inline-block; white-space: nowrap;
+            border: 1.5px solid rgba(200, 155, 60, 0.55);
+            box-shadow: 0 4px 12px rgba(200, 155, 60, 0.12);
+            cursor: pointer;
         }
 
-        /* 跑马灯（与其他页面统一） */
+        /* 官方信任指标栏（四栏结构） */
+        .trust-bar {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+            max-width: 720px; margin: 0 auto;
+        }
+        .trust-cell {
+            background: #FFFFFF;
+            border: 1px solid rgba(10, 37, 64, 0.08);
+            border-radius: 14px;
+            padding: 11px 10px;
+            box-shadow: 0 2px 8px rgba(10, 37, 64, 0.03);
+            text-align: center;
+        }
+        .trust-cell.gold {
+            background: linear-gradient(135deg, #FFFDF7 0%, #FDF6E3 100%);
+            border-color: rgba(200, 155, 60, 0.38);
+        }
+        .trust-cell b { display: block; font-size: 14px; color: var(--navy-deep); margin-bottom: 2px; font-weight: 900; }
+        .trust-cell.gold b { color: var(--gold-dark); }
+        .trust-cell span { font-size: 11px; color: var(--text-sub); }
+
+        /* 跑马灯 */
         .notice-bar {
-            margin: 14px auto 4px; max-width: 760px;
-            background: #fff; border-radius: 30px; padding: 11px 18px;
+            margin: 12px auto 8px; max-width: 880px;
+            background: #FFFFFF; border-radius: 30px; padding: 11px 18px;
             display: flex; align-items: center; gap: 10px;
-            font-size: 12.5px; color: #666;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(91, 75, 255, 0.12);
+            font-size: 12.5px; color: var(--text-sub);
+            box-shadow: 0 4px 15px rgba(10, 37, 64, 0.05);
+            border: 1px solid rgba(29, 78, 216, 0.14);
             overflow: hidden; text-align: left;
         }
         .notice-dot {
             width: 8px; height: 8px;
-            background: linear-gradient(135deg, #8C52FF, #38BDF8);
-            border-radius: 50%; box-shadow: 0 0 5px #8C52FF; flex-shrink: 0;
+            background: linear-gradient(135deg, #1D4ED8, #C89B3C);
+            border-radius: 50%; flex-shrink: 0;
         }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
         .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 20s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-        /* 分类筛选胶囊（与整体紫白风格一致） */
+        /* 筛选栏 */
         .filter-row {
             display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
-            margin: 14px auto 4px; max-width: 760px;
+            margin: 14px auto 6px; max-width: 880px;
         }
         .filter-chip {
-            padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+            padding: 7px 15px; border-radius: 20px; font-size: 12px; font-weight: 700;
             background: #FFFFFF; color: var(--text-sub);
-            border: 1px solid rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.10);
             cursor: pointer; transition: 0.2s;
         }
         .filter-chip.active {
-            background: linear-gradient(135deg, #5B4BFF, #7C3AED);
-            color: #fff; border-color: transparent;
-            box-shadow: 0 4px 12px rgba(91, 75, 255, 0.26);
+            background: var(--navy-deep);
+            color: #FDF6E3; border-color: var(--gold-main);
+            box-shadow: 0 4px 12px rgba(10, 37, 64, 0.22);
         }
 
-        .section-header { text-align: center; margin: 20px 20px 14px; }
-        .section-en { font-size: 11px; color: var(--primary); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
-        .section-title { font-size: 19px; font-weight: 900; color: var(--text-main); }
+        .section-header { text-align: center; margin: 22px 20px 14px; }
+        .section-en { font-size: 11px; color: var(--royal-blue); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
+        .section-title { font-size: 20px; font-weight: 900; color: var(--navy-deep); }
 
-        /* 横条卡片列表（与开奖/试玩页卡片完全同款） */
-        .strip-list { max-width: 760px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+        /* 认证商户卡片列表 */
+        .strip-list { max-width: 840px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
         .strip-card {
-            background: var(--bg-card); border: 1px solid var(--border-light);
-            border-radius: var(--radius-md); box-shadow: var(--shadow-card);
-            overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+            background: var(--bg-card);
+            border: 1px solid rgba(10, 37, 64, 0.09);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+            position: relative;
         }
-        .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(91, 75, 255, 0.22); }
-        .strip-main { display: flex; align-items: center; gap: 10px; padding: 14px 12px 12px; }
+        .strip-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #0A2540, #1D4ED8, #C89B3C);
+            opacity: 0.85;
+        }
+        .strip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(200, 155, 60, 0.45);
+        }
+        .strip-main { display: flex; align-items: center; gap: 13px; padding: 17px 14px 13px; }
         .strip-logo {
-            width: 52px; height: 52px; border-radius: 50%;
+            width: 58px; height: 58px; border-radius: 16px;
             display: flex; justify-content: center; align-items: center;
-            font-size: 24px; border: 2px solid #fff;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+            font-size: 27px; border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.45), 0 4px 12px rgba(10, 37, 64, 0.10);
             overflow: hidden; flex-shrink: 0;
         }
         .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
         .strip-info { flex: 1; min-width: 0; }
-        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: nowrap; overflow: hidden; }
-        .strip-name { font-size: 15px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .strip-title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: nowrap; overflow: hidden; }
+        .strip-name { font-size: 16px; font-weight: 900; color: var(--navy-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-tag {
-            font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px;
-            background: linear-gradient(90deg, #FF512F, #DD2476); color: #fff;
+            font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+            background: var(--navy-deep); color: #FDF6E3;
             white-space: nowrap; flex-shrink: 0;
         }
-        .strip-tag.blue { background: linear-gradient(90deg, #2563EB, #38BDF8); }
-        .strip-tag.gold { background: linear-gradient(90deg, #D97706, #F59E0B); }
+        .strip-tag.gold { background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFFFFF; }
+        .strip-tag.blue { background: var(--royal-light); color: var(--royal-blue); border: 1px solid rgba(29, 78, 216, 0.22); }
         .strip-cert-badge {
-            font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
-            background: #FEF3C7; color: #B45309; border: 1px solid rgba(217, 119, 6, 0.28);
+            font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+            background: #FDF6E3; color: var(--gold-dark); border: 1px solid rgba(200, 155, 60, 0.42);
             white-space: nowrap; flex-shrink: 0;
         }
         .strip-policy {
-            display: inline-block; font-size: 11px; font-weight: 700;
-            color: var(--primary); background: var(--primary-light);
-            padding: 3px 9px; border-radius: 12px; margin-bottom: 3px; white-space: nowrap;
+            display: inline-block; font-size: 11.5px; font-weight: 700;
+            color: var(--royal-blue); background: var(--royal-light);
+            border: 1px solid rgba(29, 78, 216, 0.14);
+            padding: 3px 10px; border-radius: 12px; margin-bottom: 4px; white-space: nowrap;
         }
         .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-action { flex-shrink: 0; }
         .strip-btn {
-            display: inline-block; padding: 8px 12px; border-radius: 20px;
-            background: linear-gradient(180deg, #A857FF, #6C18D9);
-            color: #fff; font-size: 12px; font-weight: 800;
+            display: inline-block; padding: 10px 16px; border-radius: 22px;
+            background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+            color: #FFFFFF; font-size: 12.5px; font-weight: 800;
             text-decoration: none; white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(108, 24, 217, 0.28);
-            border: none; cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 14px rgba(29, 78, 216, 0.25);
+            cursor: pointer;
         }
+        .strip-btn:hover { filter: brightness(1.08); }
 
         .strip-toggle-bar {
             width: 100%; background: #F8FAFC; border: none;
-            border-top: 1px solid rgba(15, 23, 42, 0.05);
-            padding: 7px 14px; color: var(--text-sub);
+            border-top: 1px solid rgba(10, 37, 64, 0.06);
+            padding: 8px 14px; color: var(--text-sub);
             font-size: 12px; font-weight: 600; cursor: pointer;
             display: flex; justify-content: space-between; align-items: center;
         }
         .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
         .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
         .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
-        .strip-card.expanded .strip-details { max-height: 280px; opacity: 1; }
-        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); border-top: 1px dashed rgba(15, 23, 42, 0.08); background: #FFFFFF; }
+        .strip-card.expanded .strip-details { max-height: 300px; opacity: 1; }
+        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-sub); border-top: 1px dashed rgba(200, 155, 60, 0.25); background: #FFFFFF; }
         .detail-inner p { margin-bottom: 4px; }
 
-        /* 底部悬浮导航（与其他页面完全一致） */
+        /* 底部悬浮导航 */
         .bottom-nav {
             position: fixed;
             bottom: calc(12px + env(safe-area-inset-bottom, 0px));
@@ -246,8 +297,8 @@
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(15px);
             border-radius: 35px; display: flex; justify-content: space-around; align-items: center;
-            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 30px rgba(10, 37, 64, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             z-index: 100;
         }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #888; font-size: 11px; font-weight: bold; cursor: pointer; width: 20%; position: relative; text-decoration: none; }
@@ -257,24 +308,24 @@
         .nav-item.active::after { content: ''; position: absolute; bottom: -7px; width: 28px; height: 4px; background: #8C52FF; border-radius: 2px; box-shadow: 0 0 10px #8C52FF; }
 
         @media (max-width: 360px) {
-            .carousel-title { font-size: 19px; }
-            .strip-name { font-size: 14px; }
-            .strip-btn { padding: 7px 10px; font-size: 11.5px; }
-            .btn-primary, .btn-secondary { padding: 10px 16px; font-size: 13px; }
+            .portal-title { font-size: 21px; }
+            .strip-name { font-size: 14.5px; }
+            .strip-btn { padding: 8px 11px; font-size: 11.5px; }
         }
 
         @media (min-width: 768px) {
             .app-container { padding-bottom: 50px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .hero { padding: 22px 30px 12px; }
-            .discover-hero { padding: 30px 28px 26px; }
-            .carousel-title { font-size: 30px; }
-            .carousel-sub { font-size: 14px; }
-            .strip-main { padding: 16px 18px 14px; gap: 16px; }
-            .strip-logo { width: 58px; height: 58px; font-size: 27px; }
-            .strip-name { font-size: 16.5px; }
-            .strip-btn { padding: 10px 18px; font-size: 13px; }
+            .hero { padding: 24px 30px 12px; }
+            .official-portal-hero { padding: 40px 36px 32px; }
+            .portal-title { font-size: 36px; }
+            .portal-sub { font-size: 14.5px; }
+            .trust-bar { grid-template-columns: repeat(4, 1fr); max-width: 800px; }
+            .strip-main { padding: 18px 20px 14px; gap: 16px; }
+            .strip-logo { width: 64px; height: 64px; font-size: 30px; }
+            .strip-name { font-size: 17.5px; }
+            .strip-btn { padding: 11px 20px; font-size: 13.5px; }
         }
     </style>
 </head>
@@ -287,8 +338,8 @@
         </div>
         <div class="desktop-nav">
             <a href="index.html">首页</a>
-            <a href="partner.html">商务合作</a>
-            <a href="pay.html">全球支付通道</a>
+            <a href="partner.html">开奖</a>
+            <a href="pay.html">试玩</a>
             <a class="active" href="discover.html">发现</a>
         </div>
         <a class="back-btn" href="index.html">← 返回主页</a>
@@ -296,20 +347,41 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 与其他页面风格统一的顶部主卡片 -->
-            <div class="discover-hero">
-                <div class="carousel-badge">✦ OFFICIAL CERTIFIED · 官方认证</div>
-                <div class="carousel-title">
-                    官方认证商户 · 上压 <span class="gold-10000">10000U</span><br>全网龙头旗舰聚合
+            <!-- 官方认证门户主视觉 -->
+            <div class="official-portal-hero">
+                <div class="official-seal-row">
+                    <span class="seal-dot"></span>
+                    <span>OFFICIAL CERTIFIED PORTAL · 官方认证商户名录</span>
                 </div>
-                <div class="carousel-sub">
-                    所有展示商户均通过官方严格资质审核，并实缴 <b>10000U</b> 实力上压保证金。汇聚全网龙头旗舰项目，直达官方正网。
+                <div class="portal-title">
+                    官方认证商户 · 上压 <span class="u-10000">10000U</span><br>全网龙头官网直连
                 </div>
-                <div class="hero-highlight-pill">🔥 实力上压 10000U · 官方严选 · 全网龙头标杆</div>
+                <div class="portal-sub">
+                    入驻展示商户均通过官方严格资质审核，并实缴 <b>10000U</b> 实力上压保证金。汇聚全网龙头旗舰品牌，点击直达官方正网。
+                </div>
 
-                <div class="hero-actions">
-                    <button class="btn-primary" onclick="scrollToList()">立即查看10000U认证名录</button>
-                    <button class="btn-secondary" onclick="filterDiscover('10000U认证', document.querySelectorAll('.filter-chip')[1])">仅看10000U上压商户</button>
+                <div class="portal-actions">
+                    <button class="btn-official-blue" onclick="scrollToList()">查看官方认证名录 ↓</button>
+                    <button class="btn-official-gold" onclick="filterDiscover('10000U认证', document.querySelectorAll('.filter-chip')[1])">仅看 10000U 上压商户</button>
+                </div>
+
+                <div class="trust-bar">
+                    <div class="trust-cell gold">
+                        <b>10000U 实缴上压</b>
+                        <span>实力保证金背书</span>
+                    </div>
+                    <div class="trust-cell">
+                        <b>官方严选审核</b>
+                        <span>资质合规可查</span>
+                    </div>
+                    <div class="trust-cell gold">
+                        <b>全网龙头旗舰</b>
+                        <span>行业标杆聚合</span>
+                    </div>
+                    <div class="trust-cell">
+                        <b>官网安全直达</b>
+                        <span>7×24H 稳定通道</span>
+                    </div>
                 </div>
             </div>
 
@@ -331,8 +403,8 @@
         </div>
 
         <div class="section-header" id="listAnchor">
-            <div class="section-en">AUTHENTICATED MERCHANTS</div>
-            <div class="section-title">精选认证商户 · 官方官网通道</div>
+            <div class="section-en">VERIFIED MERCHANTS DIRECTORY</div>
+            <div class="section-title">官方认证龙头商户名录</div>
         </div>
 
         <div class="strip-list" id="discoverGrid"></div>
@@ -358,7 +430,7 @@
                 color: "#FEF3C7",
                 imageUrl: "",
                 category: "10000U认证",
-                tag: "🔥 全网龙头",
+                tag: "👑 全网龙头",
                 tagClass: "gold",
                 policy: "已上压10000U · 官方旗舰认证",
                 desc: "全网龙头标杆 · 10000U实力保证金背书",
@@ -462,7 +534,7 @@
                         </div>
                     </div>
                     <button class="strip-toggle-bar" onclick="toggleDiscoverDetails(${idx}, this)">
-                        <span class="toggle-label">展开认证说明</span>
+                        <span class="toggle-label">展开官方资质与保证金说明</span>
                         <span class="toggle-arrow">▾</span>
                     </button>
                     <div class="strip-details">
@@ -486,7 +558,7 @@
             const isExpanded = card.classList.contains('expanded');
             card.classList.toggle('expanded', !isExpanded);
             const label = btn.querySelector('.toggle-label');
-            if (label) label.innerText = isExpanded ? '展开认证说明' : '收起认证说明';
+            if (label) label.innerText = isExpanded ? '展开官方资质与保证金说明' : '收起官方资质与保证金说明';
         }
 
         async function loadDiscoverData() {
@@ -495,7 +567,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     document.getElementById('discoverNoticeText').innerText =
-                        data.discoverNotice || "发现页专属公告：官方认证商户专区，实缴上压10000U保证金，全网龙头旗舰直达！";
+                        data.discoverNotice || "官方认证商户专区：所有商户均实缴上压 10000U 实力保证金，全网龙头旗舰，官方严选直连！";
                     allDiscoverItems = (data.discoverItems && Array.isArray(data.discoverItems) && data.discoverItems.length > 0)
                         ? data.discoverItems
                         : defaultLeaders;
@@ -503,7 +575,7 @@
                     return;
                 }
             } catch (e) {}
-            document.getElementById('discoverNoticeText').innerText = "发现页专属公告：官方认证商户专区，实缴上压10000U保证金，全网龙头旗舰直达！";
+            document.getElementById('discoverNoticeText').innerText = "官方认证商户专区：所有商户均实缴上压 10000U 实力保证金，全网龙头旗舰，官方严选直连！";
             allDiscoverItems = defaultLeaders;
             renderDiscoverList(allDiscoverItems);
         }
