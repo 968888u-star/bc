@@ -14,6 +14,9 @@
             --gold-main: #B45309;
             --gold-light: #FEF3C7;
             --gold-border: rgba(217, 119, 6, 0.32);
+            --blue-main: #1D4ED8;
+            --blue-light: #EFF6FF;
+            --blue-border: rgba(29, 78, 216, 0.24);
             --text-main: #1F1B2E;
             --text-sub: #6B6480;
             --border-light: rgba(31, 27, 46, 0.07);
@@ -65,13 +68,13 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.03); white-space: nowrap;
         }
 
-        /* 首屏主视觉（结构不变，紫金配色） */
+        /* 首屏主视觉 */
         .hero { padding: 14px 14px 8px; text-align: center; }
         .official-portal-hero {
             position: relative;
             max-width: 860px;
             margin: 0 auto 14px;
-            padding: 26px 18px 22px;
+            padding: 26px 16px 20px;
             border-radius: 22px;
             background: #FFFFFF;
             border: 1px solid rgba(109, 40, 217, 0.16);
@@ -126,33 +129,51 @@
             border: 1px solid var(--gold-border);
             color: var(--gold-main);
             font-size: 11.5px; font-weight: 800;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .cert-banner .shield { color: var(--purple-main); }
 
-        /* 四格指标 */
+        /* ⭐ 升级：动态官方实力认证标志矩阵 */
         .trust-bar {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-            max-width: 680px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px;
+            max-width: 760px; margin: 0 auto;
         }
         .trust-cell {
+            position: relative;
             background: #FAF8FF;
-            border: 1px solid rgba(31, 27, 46, 0.06);
-            border-radius: 12px;
-            padding: 10px 8px;
+            border: 1px solid rgba(109, 40, 217, 0.14);
+            border-radius: 14px;
+            padding: 11px 8px;
             text-align: center;
+            overflow: hidden;
+        }
+        .trust-cell::after {
+            content: '✓';
+            position: absolute; top: 5px; right: 7px;
+            width: 14px; height: 14px; border-radius: 50%;
+            font-size: 9px; font-weight: 900;
+            display: flex; justify-content: center; align-items: center;
+            background: rgba(109, 40, 217, 0.12); color: var(--purple-main);
         }
         .trust-cell.gold {
-            background: #FFFDF8;
-            border-color: rgba(217, 119, 6, 0.22);
+            background: linear-gradient(135deg, #FFFDF8 0%, #FEF3C7 100%);
+            border-color: rgba(217, 119, 6, 0.34);
+        }
+        .trust-cell.gold::after { background: rgba(217, 119, 6, 0.16); color: #B45309; }
+        .trust-cell.purple {
+            background: linear-gradient(135deg, #FAF8FF 0%, #F3EEFF 100%);
+            border-color: rgba(109, 40, 217, 0.24);
         }
         .trust-cell.blue {
-            background: #F6F4FF;
-            border-color: rgba(109, 40, 217, 0.16);
+            background: linear-gradient(135deg, #F8FAFF 0%, #EFF6FF 100%);
+            border-color: rgba(29, 78, 216, 0.24);
         }
-        .trust-cell b { display: block; font-size: 13.5px; color: var(--text-main); margin-bottom: 2px; font-weight: 900; }
-        .trust-cell.gold b { color: var(--gold-main); }
-        .trust-cell.blue b { color: var(--purple-main); }
+        .trust-cell.blue::after { background: rgba(29, 78, 216, 0.14); color: #1D4ED8; }
+        .badge-icon { font-size: 18px; line-height: 1; margin-bottom: 4px; display: block; }
+        .trust-cell b { display: block; font-size: 13px; color: var(--text-main); margin-bottom: 2px; font-weight: 900; }
+        .trust-cell.gold b { color: #B45309; }
+        .trust-cell.purple b { color: #6D28D9; }
+        .trust-cell.blue b { color: #1D4ED8; }
         .trust-cell span { font-size: 10.5px; color: var(--text-sub); }
 
         /* 跑马灯 */
@@ -308,11 +329,14 @@
             .official-portal-hero { padding: 34px 32px 28px; }
             .portal-title { font-size: 34px; }
             .portal-sub { font-size: 14px; }
-            .trust-bar { grid-template-columns: repeat(4, 1fr); max-width: 780px; }
+            .trust-bar { grid-template-columns: repeat(3, 1fr); max-width: 780px; gap: 12px; }
             .strip-main { padding: 17px 18px 14px; gap: 16px; }
             .strip-logo { width: 62px; height: 62px; font-size: 29px; }
             .strip-name { font-size: 17px; }
             .strip-btn { padding: 10px 18px; font-size: 13px; }
+        }
+        @media (min-width: 1024px) {
+            .trust-bar { grid-template-columns: repeat(6, 1fr); max-width: 820px; }
         }
     </style>
 </head>
@@ -334,7 +358,6 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 极简紫金官方主卡片（无按钮） -->
             <div class="official-portal-hero">
                 <div class="official-seal-row">
                     <span class="seal-icon">✓</span>
@@ -352,27 +375,10 @@
                     <span>官方认证资质核验通过 · 10000U 保证金足额存管</span>
                 </div>
 
-                <div class="trust-bar">
-                    <div class="trust-cell gold">
-                        <b>10000U 实缴上压</b>
-                        <span>实力保证金背书</span>
-                    </div>
-                    <div class="trust-cell blue">
-                        <b>官方严选审核</b>
-                        <span>资质合规可查</span>
-                    </div>
-                    <div class="trust-cell gold">
-                        <b>全网龙头旗舰</b>
-                        <span>行业标杆聚合</span>
-                    </div>
-                    <div class="trust-cell blue">
-                        <b>官网安全直达</b>
-                        <span>7×24H 稳定通道</span>
-                    </div>
-                </div>
+                <!-- ⭐ 动态渲染官方实力认证标志矩阵 -->
+                <div class="trust-bar" id="badgeGrid"></div>
             </div>
 
-            <!-- 独立跑马灯 -->
             <div class="notice-bar">
                 <div class="notice-dot"></div>
                 <div class="marquee-wrap">
@@ -380,7 +386,6 @@
                 </div>
             </div>
 
-            <!-- 分类筛选 -->
             <div class="filter-row" id="filterRow">
                 <button class="filter-chip active" onclick="filterDiscover('全部', this)">全部认证商户</button>
                 <button class="filter-chip" onclick="filterDiscover('10000U认证', this)">10000U上压认证</button>
@@ -408,6 +413,15 @@
     <script>
         let allDiscoverItems = [];
         let currentFilter = '全部';
+
+        const defaultBadges = [
+            { icon: "💎", title: "10000U 实缴上压", subtitle: "实力保证金兜底", theme: "gold" },
+            { icon: "🛡️", title: "官方权威严审", subtitle: "资质合规可查", theme: "purple" },
+            { icon: "👑", title: "全网龙头旗舰", subtitle: "行业标杆聚合", theme: "gold" },
+            { icon: "⚡", title: "7×24H 极速直达", subtitle: "官网秒级响应", theme: "purple" },
+            { icon: "🏦", title: "银行级资金存管", subtitle: "专款专用保障", theme: "blue" },
+            { icon: "🏆", title: "五星龙头信誉", subtitle: "高口碑零投诉", theme: "gold" }
+        ];
 
         const defaultLeaders = [
             {
@@ -456,6 +470,24 @@
                 details: "认证等级：官方认证商户（已上压 10000U）\n核心优势：高并发稳定架构，全天候客户服务\n展示说明：付费认证广告展位，官方平台担保背书。"
             }
         ];
+
+        function renderBadges(badges) {
+            const grid = document.getElementById('badgeGrid');
+            grid.innerHTML = '';
+            const list = (badges && Array.isArray(badges) && badges.length > 0) ? badges : defaultBadges;
+
+            list.forEach(b => {
+                const cell = document.createElement('div');
+                const theme = b.theme || 'purple';
+                cell.className = `trust-cell ${theme}`;
+                cell.innerHTML = `
+                    <span class="badge-icon">${b.icon || '🛡️'}</span>
+                    <b>${b.title || '官方认证'}</b>
+                    <span>${b.subtitle || '实力保障'}</span>
+                `;
+                grid.appendChild(cell);
+            });
+        }
 
         function renderDiscoverList(items) {
             const grid = document.getElementById('discoverGrid');
@@ -550,6 +582,7 @@
                     const data = await res.json();
                     document.getElementById('discoverNoticeText').innerText =
                         data.discoverNotice || "官方认证商户专区：所有商户均实缴上压 10000U 实力保证金，全网龙头旗舰，官方严选直连！";
+                    renderBadges(data.discoverBadges);
                     allDiscoverItems = (data.discoverItems && Array.isArray(data.discoverItems) && data.discoverItems.length > 0)
                         ? data.discoverItems
                         : defaultLeaders;
@@ -558,6 +591,7 @@
                 }
             } catch (e) {}
             document.getElementById('discoverNoticeText').innerText = "官方认证商户专区：所有商户均实缴上压 10000U 实力保证金，全网龙头旗舰，官方严选直连！";
+            renderBadges(defaultBadges);
             allDiscoverItems = defaultLeaders;
             renderDiscoverList(allDiscoverItems);
         }
