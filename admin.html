@@ -105,6 +105,9 @@
 
         <!-- 发现页付费广告商管理 -->
         <h2>发现页付费广告商管理（discover.html 名录卡片）</h2>
+        <div class="tip-box">
+            💡 已升级：新增“实力/保障标签组”多标签配置，前端卡片自动换行完整展示，不再截断；未填时前端会自动补齐官方实力标签。
+        </div>
         <input type="hidden" id="editDiscIndex" value="-1">
 
         <div class="form-group">
@@ -134,8 +137,8 @@
             </select>
         </div>
         <div class="form-group">
-            <label>顶部标签</label>
-            <input type="text" id="discTag" placeholder="如：👑 全网龙头">
+            <label>主身份标签</label>
+            <input type="text" id="discTag" placeholder="如：⚡ 实力商家 / 👑 全网龙头">
             <select id="discTagClass" style="max-width: 140px;">
                 <option value="gold">金色尊享</option>
                 <option value="blue">紫色/蓝色</option>
@@ -143,16 +146,23 @@
             </select>
         </div>
         <div class="form-group">
+            <label>实力标签组</label>
+            <input type="text" id="discTrustTags" placeholder="逗号分隔，如：💰 10000U保证金已缴, ⭐ 五星零投诉, 🕒 7×24H秒响应, 📈 稳定运营">
+        </div>
+        <div class="btn-row" style="margin-top:-4px; margin-bottom:10px;">
+            <button type="button" class="quick-btn" onclick="fillRecommendedTrustTags()">🏷️ 一键填入推荐官方实力标签组</button>
+        </div>
+        <div class="form-group">
             <label>政策/口号</label>
-            <input type="text" id="discPolicy" placeholder="如：已上压10000U · 官方旗舰认证">
+            <input type="text" id="discPolicy" placeholder="如：旗舰主推 · 稳定运营">
         </div>
         <div class="form-group">
             <label>简介描述</label>
-            <input type="text" id="discDesc" placeholder="如：全网龙头标杆 · 10000U实力保证金背书">
+            <input type="text" id="discDesc" placeholder="如：高口碑互动娱乐与数字服务平台，平台严选入驻，资质齐全。">
         </div>
         <div class="form-group">
             <label>按钮文字</label>
-            <input type="text" id="discBtnText" placeholder="默认：访问官网 →">
+            <input type="text" id="discBtnText" placeholder="默认：立即了解 →">
         </div>
         <div class="form-group">
             <label>官网跳转链接</label>
@@ -515,7 +525,11 @@
             saveAllData();
         }
 
-        // 发现页付费广告商
+        // ⭐ 发现页付费广告商
+        function fillRecommendedTrustTags() {
+            document.getElementById('discTrustTags').value = "💰 10000U保证金已缴, ⭐ 五星零投诉, 🕒 7×24H秒响应, 📈 稳定运营, 🏆 行业标杆, 🔒 平台严审直签";
+        }
+
         function handleDiscIconFile(input) {
             const file = input.files[0];
             if (!file) return;
@@ -537,6 +551,9 @@
                 const iconHtml = item.imageUrl
                     ? `<img src="${item.imageUrl}" class="icon-preview">`
                     : `<span style="font-size: 22px;">${item.icon || '👑'}</span>`;
+                const tagsPreview = Array.isArray(item.tags)
+                    ? item.tags.join(' / ')
+                    : (item.tags || '默认自动补齐官方标签');
                 div.innerHTML = `
                     <div class="item-top">
                         <div style="display:flex; align-items:center; gap:8px;">
@@ -551,7 +568,9 @@
                             <button class="delete" onclick="deleteDiscoverItem(${index})">删除</button>
                         </div>
                     </div>
-                    <div class="item-meta">政策：${item.policy || '无'} ｜ 官网链接：${item.url || '未配置'}</div>
+                    <div class="item-meta">主标签：${item.tag || '⚡ 实力商家'} ｜ 政策：${item.policy || '无'}</div>
+                    <div class="item-meta">保障标签：${tagsPreview}</div>
+                    <div class="item-meta">官网链接：${item.url || '未配置'}</div>
                 `;
                 list.appendChild(div);
             });
@@ -566,6 +585,7 @@
             const category = document.getElementById('discCategory').value;
             const tag = document.getElementById('discTag').value.trim();
             const tagClass = document.getElementById('discTagClass').value;
+            const trustTagsRaw = document.getElementById('discTrustTags').value.trim();
             const policy = document.getElementById('discPolicy').value.trim();
             const desc = document.getElementById('discDesc').value.trim();
             const btnText = document.getElementById('discBtnText').value.trim();
@@ -574,14 +594,19 @@
 
             if (!name) return alert('请输入项目/商家名称');
 
+            const tagsArr = trustTagsRaw
+                ? trustTagsRaw.split(/[,，\n]/).map(s => s.trim()).filter(Boolean)
+                : ["💰 10000U保证金已缴", "⭐ 五星零投诉", "🕒 7×24H秒响应", "📈 稳定运营"];
+
             const cardObj = {
                 id: editIndex >= 0 ? currentData.discoverItems[editIndex].id : Date.now(),
                 name, icon, color, imageUrl, category,
-                tag: tag || '👑 全网龙头',
-                tagClass,
-                policy: policy || '已上压10000U · 官方旗舰认证',
-                desc: desc || '全网龙头标杆 · 10000U实力保证金背书',
-                btnText: btnText || '访问官网 →',
+                tag: tag || '⚡ 实力商家',
+                tagClass: tagClass || 'gold',
+                tags: tagsArr,
+                policy: policy || '旗舰主推 · 稳定运营',
+                desc: desc || '高口碑互动娱乐与数字服务平台，平台严选入驻，资质齐全，资金安全有保障。',
+                btnText: btnText || '立即了解 →',
                 url,
                 details
             };
@@ -604,7 +629,10 @@
             document.getElementById('discImageUrl').value = item.imageUrl || '';
             document.getElementById('discCategory').value = item.category || '10000U认证';
             document.getElementById('discTag').value = item.tag || '';
-            document.getElementById('discTagClass').value = item.tagClass || '';
+            document.getElementById('discTagClass').value = item.tagClass || 'gold';
+            document.getElementById('discTrustTags').value = Array.isArray(item.tags)
+                ? item.tags.join(', ')
+                : (item.tags || "💰 10000U保证金已缴, ⭐ 五星零投诉, 🕒 7×24H秒响应, 📈 稳定运营");
             document.getElementById('discPolicy').value = item.policy || '';
             document.getElementById('discDesc').value = item.desc || '';
             document.getElementById('discBtnText').value = item.btnText || '';
@@ -624,7 +652,8 @@
             document.getElementById('discImageUrl').value = '';
             document.getElementById('discCategory').value = '10000U认证';
             document.getElementById('discTag').value = '';
-            document.getElementById('discTagClass').value = '';
+            document.getElementById('discTagClass').value = 'gold';
+            document.getElementById('discTrustTags').value = '';
             document.getElementById('discPolicy').value = '';
             document.getElementById('discDesc').value = '';
             document.getElementById('discBtnText').value = '';
