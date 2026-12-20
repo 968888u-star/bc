@@ -9,16 +9,19 @@
             --bg-page: #F6F7FA;
             --bg-card: #FFFFFF;
             --text-main: #111827;
-            --text-sub: #6B7280;
-            --ink-dark: #1E293B;
+            --text-sub: #64748B;
+            --ink-dark: #0F172A;
+            --ink-slate: #1E293B;
             --champagne: #9A7B4F;
-            --champagne-light: #F7F2E8;
-            --champagne-border: rgba(154, 123, 79, 0.28);
-            --primary: #4F46E5;
-            --primary-light: #EEF2FF;
+            --champagne-light: #FBF5E8;
+            --champagne-border: rgba(180, 130, 50, 0.35);
+            /* 重点醒目高亮色 */
+            --highlight-gold: linear-gradient(135deg, #D97706 0%, #F59E0B 50%, #FBBF24 100%);
+            --highlight-red: linear-gradient(135deg, #B91C1C 0%, #EF4444 100%);
+            --highlight-ink-btn: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #B45309 100%);
             --border-light: rgba(17, 24, 39, 0.07);
-            --shadow-card: 0 6px 22px -8px rgba(17, 24, 39, 0.06), 0 2px 6px -2px rgba(17, 24, 39, 0.03);
-            --shadow-hover: 0 14px 30px -12px rgba(17, 24, 39, 0.14);
+            --shadow-card: 0 6px 22px -8px rgba(17, 24, 39, 0.07), 0 2px 6px -2px rgba(17, 24, 39, 0.03);
+            --shadow-hover: 0 16px 32px -10px rgba(180, 83, 9, 0.18);
             --radius-md: 16px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -41,7 +44,7 @@
         .header {
             display: flex; justify-content: space-between; align-items: center;
             padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-            background: rgba(255, 255, 255, 0.90);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             border-bottom: 1px solid var(--border-light);
@@ -50,15 +53,15 @@
         .logo-group { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: var(--ink-dark); font-style: italic; cursor: pointer; }
         .logo-icon {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, #1E293B, #334155);
+            background: linear-gradient(135deg, #0F172A, #334155);
             border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            color: #F5EFE4; font-size: 13px; font-weight: 900;
-            border: 1.5px solid rgba(154, 123, 79, 0.45);
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+            color: #FDE68A; font-size: 13px; font-weight: 900;
+            border: 1.5px solid #F59E0B;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
         }
         .desktop-nav { display: none; gap: 28px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
         .desktop-nav a { text-decoration: none; color: inherit; transition: 0.25s; cursor: pointer; }
-        .desktop-nav a:hover, .desktop-nav a.active { color: var(--ink-dark); font-weight: 800; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #B45309; font-weight: 800; }
         .back-btn {
             background: #FFFFFF; border: 1px solid rgba(17, 24, 39, 0.12);
             color: var(--text-main); padding: 7px 14px; border-radius: 20px;
@@ -75,67 +78,112 @@
             padding: 26px 18px 22px;
             border-radius: 20px;
             background:
-                radial-gradient(circle at 88% 12%, rgba(154, 123, 79, 0.12), transparent 42%),
-                radial-gradient(circle at 10% 90%, rgba(79, 70, 229, 0.08), transparent 45%),
-                linear-gradient(135deg, #FFFFFF 0%, #FAF9F6 55%, #F3F5FA 100%);
+                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.18), transparent 42%),
+                radial-gradient(circle at 12% 90%, rgba(220, 38, 38, 0.10), transparent 45%),
+                linear-gradient(135deg, #FFFFFF 0%, #FFFDF8 55%, #F4F6FB 100%);
             color: var(--text-main);
-            border: 1px solid rgba(154, 123, 79, 0.26);
-            box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.10), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+            border: 1.5px solid rgba(217, 119, 6, 0.38);
+            box-shadow: 0 12px 30px -12px rgba(180, 83, 9, 0.18), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
             overflow: hidden;
             text-align: center;
         }
         .hero-crown {
             display: inline-flex; align-items: center; gap: 6px;
             padding: 4px 14px; border-radius: 20px;
-            background: var(--champagne-light);
-            border: 1px solid var(--champagne-border);
-            color: var(--champagne);
-            font-size: 11px; font-weight: 800; letter-spacing: 1px;
+            background: var(--highlight-gold);
+            color: #111827;
+            font-size: 11px; font-weight: 900; letter-spacing: 0.8px;
             margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
             position: relative; z-index: 2;
         }
         .hero-main-title {
-            font-size: 25px; font-weight: 900; line-height: 1.25; margin-bottom: 8px;
+            font-size: 26px; font-weight: 900; line-height: 1.25; margin-bottom: 8px;
             position: relative; z-index: 2;
             color: var(--ink-dark);
             letter-spacing: 0.3px;
         }
         .hero-main-title .gold-10000 {
-            color: var(--champagne);
-            background: linear-gradient(90deg, #8C6D3F, #B5935E, #8C6D3F);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #DC2626 0%, #F59E0B 100%);
+            color: #FFFFFF;
+            -webkit-text-fill-color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+            transform: skewX(-6deg);
         }
         .hero-sub {
-            font-size: 12.5px; color: var(--text-sub);
+            font-size: 12.5px; color: #475569;
             line-height: 1.6; max-width: 580px; margin: 0 auto 14px;
             position: relative; z-index: 2;
         }
-        .hero-sub b { color: var(--ink-dark); font-weight: 800; }
+        .hero-sub b {
+            color: #B91C1C;
+            background: #FEE2E2;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
         .hero-ribbon {
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 5px 16px; border-radius: 16px;
-            background: linear-gradient(90deg, #1E293B, #334155);
-            color: #F7F2E8; font-size: 12px; font-weight: 800;
+            padding: 6px 18px; border-radius: 18px;
+            background: var(--highlight-red);
+            color: #FFFFFF; font-size: 12.5px; font-weight: 900;
             margin-bottom: 16px; position: relative; z-index: 2;
-            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.18);
-            letter-spacing: 0.4px;
+            box-shadow: 0 6px 16px rgba(185, 28, 28, 0.28);
+            letter-spacing: 0.5px;
+        }
+
+        /* 首屏醒目操作按钮组 */
+        .hero-cta-row {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 16px; position: relative; z-index: 2;
+        }
+        .hero-btn-main {
+            background: var(--highlight-ink-btn);
+            color: #FDE68A;
+            font-weight: 900; font-size: 13.5px;
+            padding: 11px 22px; border-radius: 26px;
+            border: 1.5px solid #FBBF24;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25), 0 0 0 3px rgba(251, 191, 36, 0.18);
+            cursor: pointer; white-space: nowrap;
+            animation: pulseGlow 2.4s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25), 0 0 0 3px rgba(251, 191, 36, 0.18); }
+            50% { box-shadow: 0 10px 24px rgba(180, 83, 9, 0.38), 0 0 0 6px rgba(251, 191, 36, 0.30); }
+        }
+        .hero-btn-sec {
+            background: #FFFFFF;
+            color: #B91C1C;
+            font-weight: 800; font-size: 13px;
+            padding: 11px 18px; border-radius: 26px;
+            border: 1.5px solid #FCA5A5;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.10);
+            cursor: pointer; white-space: nowrap;
         }
 
         /* 四大实力指标 */
         .hero-stats {
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-            max-width: 620px; margin: 0 auto;
+            max-width: 640px; margin: 0 auto;
             position: relative; z-index: 2;
         }
         .stat-pill {
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid rgba(17, 24, 39, 0.07);
+            background: #FFFFFF;
+            border: 1px solid rgba(217, 119, 6, 0.22);
             border-radius: 12px;
             padding: 8px 10px;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            position: relative;
         }
-        .stat-pill b { display: block; font-size: 13.5px; color: var(--ink-dark); margin-bottom: 2px; font-weight: 800; }
+        .stat-pill.hot {
+            background: linear-gradient(135deg, #FEF2F2 0%, #FFFBEB 100%);
+            border-color: rgba(220, 38, 38, 0.35);
+        }
+        .stat-pill b { display: block; font-size: 13.5px; color: #B45309; margin-bottom: 2px; font-weight: 900; }
+        .stat-pill.hot b { color: #B91C1C; }
         .stat-pill span { font-size: 10.5px; color: var(--text-sub); }
 
         /* 跑马灯 */
@@ -145,12 +193,12 @@
             display: flex; align-items: center; gap: 10px;
             font-size: 12.5px; color: #475569;
             box-shadow: var(--shadow-card);
-            border: 1px solid rgba(154, 123, 79, 0.18);
+            border: 1px solid rgba(217, 119, 6, 0.22);
             overflow: hidden; text-align: left;
         }
         .notice-dot {
             width: 8px; height: 8px;
-            background: linear-gradient(135deg, #1E293B, #9A7B4F);
+            background: var(--highlight-gold);
             border-radius: 50%; flex-shrink: 0;
         }
         .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
@@ -163,26 +211,26 @@
             margin: 14px auto 6px; max-width: 860px;
         }
         .filter-chip {
-            padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+            padding: 7px 15px; border-radius: 20px; font-size: 12px; font-weight: 700;
             background: #FFFFFF; color: var(--text-sub);
-            border: 1px solid rgba(17, 24, 39, 0.08);
+            border: 1px solid rgba(17, 24, 39, 0.09);
             cursor: pointer; transition: 0.2s;
         }
         .filter-chip.active {
-            background: linear-gradient(135deg, #1E293B, #334155);
-            color: #F7F2E8; border-color: transparent;
-            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.20);
+            background: var(--highlight-ink-btn);
+            color: #FDE68A; border-color: #F59E0B;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
         }
 
         .section-header { text-align: center; margin: 18px 20px 14px; }
-        .section-en { font-size: 11px; color: var(--champagne); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
+        .section-en { font-size: 11px; color: #B45309; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px; font-weight: 800; }
         .section-title { font-size: 19px; font-weight: 900; color: var(--ink-dark); }
 
         /* 商户横条卡片列表 */
-        .strip-list { max-width: 820px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+        .strip-list { max-width: 820px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
         .strip-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(217, 119, 6, 0.22);
             border-radius: var(--radius-md);
             box-shadow: var(--shadow-card);
             overflow: hidden;
@@ -191,64 +239,65 @@
         }
         .strip-card::before {
             content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
-            background: linear-gradient(90deg, transparent, rgba(154, 123, 79, 0.55), rgba(30, 41, 59, 0.25), transparent);
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #B91C1C, #F59E0B, #FDE68A, #1E3A8A);
         }
         .strip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-        .strip-main { display: flex; align-items: center; gap: 12px; padding: 15px 14px 12px; }
+        .strip-main { display: flex; align-items: center; gap: 12px; padding: 16px 14px 12px; }
         .strip-logo {
             width: 56px; height: 56px; border-radius: 50%;
             display: flex; justify-content: center; align-items: center;
-            font-size: 26px; border: 2px solid #FFFFFF;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+            font-size: 26px; border: 2px solid #FDE68A;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.18);
             overflow: hidden; flex-shrink: 0;
         }
         .strip-logo img { width: 100%; height: 100%; object-fit: cover; }
         .strip-info { flex: 1; min-width: 0; }
-        .strip-title-row { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; flex-wrap: nowrap; overflow: hidden; }
-        .strip-name { font-size: 15.5px; font-weight: 800; color: var(--ink-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .strip-title-row { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; flex-wrap: nowrap; overflow: hidden; }
+        .strip-name { font-size: 15.5px; font-weight: 900; color: var(--ink-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-tag {
-            font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px;
-            background: #1E293B; color: #F7F2E8; white-space: nowrap; flex-shrink: 0;
+            font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 8px;
+            background: var(--highlight-red); color: #FFFFFF; white-space: nowrap; flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
         }
-        .strip-tag.gold { background: var(--champagne-light); color: var(--champagne); border: 1px solid var(--champagne-border); }
-        .strip-tag.blue { background: #EEF2FF; color: #4338CA; border: 1px solid rgba(79, 70, 229, 0.18); }
+        .strip-tag.gold { background: var(--highlight-gold); color: #111827; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.28); }
+        .strip-tag.blue { background: linear-gradient(135deg, #1D4ED8, #3B82F6); color: #FFFFFF; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25); }
         .strip-cert-badge {
-            font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
-            background: #F8FAFC; color: #475569; border: 1px solid rgba(15, 23, 42, 0.10);
+            font-size: 9.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px;
+            background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B;
             white-space: nowrap; flex-shrink: 0;
         }
         .strip-policy {
-            display: inline-block; font-size: 11.5px; font-weight: 700;
-            color: var(--champagne); background: var(--champagne-light);
-            border: 1px solid var(--champagne-border);
-            padding: 2px 10px; border-radius: 12px; margin-bottom: 3px; white-space: nowrap;
+            display: inline-block; font-size: 11.5px; font-weight: 800;
+            color: #B45309; background: #FEF3C7;
+            border: 1px solid rgba(217, 119, 6, 0.28);
+            padding: 2px 10px; border-radius: 12px; margin-bottom: 4px; white-space: nowrap;
         }
         .strip-desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .strip-action { flex-shrink: 0; }
         .strip-btn {
-            display: inline-block; padding: 9px 14px; border-radius: 20px;
-            background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
-            color: #F7F2E8; font-size: 12.5px; font-weight: 800;
+            display: inline-block; padding: 10px 16px; border-radius: 22px;
+            background: var(--highlight-ink-btn);
+            color: #FDE68A; font-size: 12.5px; font-weight: 900;
             text-decoration: none; white-space: nowrap;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+            border: 1.5px solid #FBBF24;
+            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.24);
             cursor: pointer;
         }
-        .strip-btn:hover { filter: brightness(1.08); }
+        .strip-btn:hover { filter: brightness(1.1); }
 
         .strip-toggle-bar {
-            width: 100%; background: #FAFAFC; border: none;
-            border-top: 1px solid rgba(17, 24, 39, 0.05);
-            padding: 8px 14px; color: var(--text-sub);
-            font-size: 12px; font-weight: 600; cursor: pointer;
+            width: 100%; background: #FAF8F2; border: none;
+            border-top: 1px solid rgba(217, 119, 6, 0.14);
+            padding: 8px 14px; color: #92400E;
+            font-size: 12px; font-weight: 700; cursor: pointer;
             display: flex; justify-content: space-between; align-items: center;
         }
         .toggle-arrow { transition: transform 0.25s; font-size: 11px; }
         .strip-card.expanded .toggle-arrow { transform: rotate(180deg); }
         .strip-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
         .strip-card.expanded .strip-details { max-height: 300px; opacity: 1; }
-        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-sub); border-top: 1px dashed rgba(17, 24, 39, 0.08); background: #FFFFFF; }
+        .detail-inner { padding: 12px 14px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-sub); border-top: 1px dashed rgba(217, 119, 6, 0.22); background: #FFFFFF; }
         .detail-inner p { margin-bottom: 4px; }
 
         /* 底部悬浮导航 */
@@ -273,7 +322,7 @@
         @media (max-width: 360px) {
             .hero-main-title { font-size: 20px; }
             .strip-name { font-size: 14px; }
-            .strip-btn { padding: 7px 10px; font-size: 11.5px; }
+            .strip-btn { padding: 8px 11px; font-size: 11.5px; }
         }
 
         @media (min-width: 768px) {
@@ -282,13 +331,13 @@
             .bottom-nav { display: none; }
             .hero { padding: 22px 30px 12px; }
             .official-hero { padding: 34px 32px 28px; }
-            .hero-main-title { font-size: 34px; }
+            .hero-main-title { font-size: 35px; }
             .hero-sub { font-size: 14px; }
             .hero-stats { grid-template-columns: repeat(4, 1fr); max-width: 780px; }
-            .strip-main { padding: 16px 18px 14px; gap: 16px; }
+            .strip-main { padding: 17px 18px 14px; gap: 16px; }
             .strip-logo { width: 62px; height: 62px; font-size: 29px; }
             .strip-name { font-size: 17px; }
-            .strip-btn { padding: 10px 18px; font-size: 13px; }
+            .strip-btn { padding: 11px 20px; font-size: 13.5px; }
         }
     </style>
 </head>
@@ -310,27 +359,33 @@
 
     <div class="app-container">
         <div class="hero">
-            <!-- 官方旗舰主视觉：上压10000U 全网龙头（极简铂金配色） -->
+            <!-- 官方旗舰主视觉：上压10000U 全网龙头 -->
             <div class="official-hero">
-                <div class="hero-crown">👑 OFFICIAL CERTIFIED · 旗舰保证金认证</div>
+                <div class="hero-crown">👑 OFFICIAL CERTIFIED · 实缴10000U保证金认证</div>
                 <div class="hero-main-title">
                     官方认证商户 · 上压 <span class="gold-10000">10000U</span><br>全网龙头旗舰聚合
                 </div>
                 <div class="hero-sub">
                     所有入驻展示商户均通过官方严格资质审核，并实缴 <b>10000U</b> 实力上压保证金。汇聚全网龙头旗舰项目，实力看得见，直达官方正网。
                 </div>
-                <div class="hero-ribbon">✦ 实力上压 10000U · 官方认证 · 全网龙头标杆 ✦</div>
+                <div class="hero-ribbon">🔥 实力上压 10000U · 官方认证 · 全网龙头标杆 🔥</div>
+
+                <!-- 醒目主操作按钮 -->
+                <div class="hero-cta-row">
+                    <button class="hero-btn-main" onclick="scrollToList()">👑 立即查看10000U认证龙头名录 ↓</button>
+                    <button class="hero-btn-sec" onclick="filterDiscover('10000U认证', document.querySelectorAll('.filter-chip')[1])">🔥 仅看10000U上压商户</button>
+                </div>
 
                 <div class="hero-stats">
-                    <div class="stat-pill">
-                        <b>10000U 上压</b>
+                    <div class="stat-pill hot">
+                        <b>10000U 实缴上压</b>
                         <span>实力保证金背书</span>
                     </div>
                     <div class="stat-pill">
                         <b>官方严选认证</b>
                         <span>资质审核通过</span>
                     </div>
-                    <div class="stat-pill">
+                    <div class="stat-pill hot">
                         <b>全网龙头旗舰</b>
                         <span>高口碑行业标杆</span>
                     </div>
@@ -358,7 +413,7 @@
             </div>
         </div>
 
-        <div class="section-header">
+        <div class="section-header" id="listAnchor">
             <div class="section-en">AUTHENTICATED LEADERS</div>
             <div class="section-title">上压10000U · 官方认证龙头商户</div>
         </div>
@@ -383,7 +438,7 @@
                 id: 1,
                 name: "星耀国际官方旗舰",
                 icon: "👑",
-                color: "#F7F2E8",
+                color: "#FEF3C7",
                 imageUrl: "",
                 category: "10000U认证",
                 tag: "👑 全网龙头",
@@ -398,7 +453,7 @@
                 id: 2,
                 name: "鼎峰国际官方总站",
                 icon: "💎",
-                color: "#E2E8F0",
+                color: "#DBEAFE",
                 imageUrl: "",
                 category: "全网龙头",
                 tag: "💎 10000U上压",
@@ -413,7 +468,7 @@
                 id: 3,
                 name: "永恒数字官方平台",
                 icon: "🛡️",
-                color: "#F1F5F9",
+                color: "#FEE2E2",
                 imageUrl: "",
                 category: "官方认证",
                 tag: "⚡ 官方认证",
@@ -425,6 +480,11 @@
                 details: "认证等级：官方认证商户（已上压 10000U）\n核心优势：高并发稳定架构，全天候客户服务\n展示说明：付费认证广告展位，官方平台担保背书。"
             }
         ];
+
+        function scrollToList() {
+            const anchor = document.getElementById('listAnchor');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+        }
 
         function renderDiscoverList(items) {
             const grid = document.getElementById('discoverGrid');
@@ -447,7 +507,7 @@
 
                 const logoHtml = item.imageUrl
                     ? `<div class="strip-logo" style="background:#fff;"><img src="${item.imageUrl}" alt="${item.name}"></div>`
-                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color || '#F7F2E8'}, #ffffff);">${item.icon || '👑'}</div>`;
+                    : `<div class="strip-logo" style="background: linear-gradient(135deg, ${item.color || '#FEF3C7'}, #ffffff);">${item.icon || '👑'}</div>`;
 
                 const finalUrl = item.url && item.url.trim() ? item.url.trim() : '';
                 const btnText = item.btnText || '访问官网 →';
