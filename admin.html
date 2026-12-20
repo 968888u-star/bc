@@ -28,6 +28,7 @@
         .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
         button.save-btn { background: #8C52FF; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
         button.save-btn:hover { background: #6C18D9; }
+        button.quick-btn { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
         button.cancel-btn { background: #E2E8F0; color: #333; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; display: none; }
         button.delete { background: #FF3B30; padding: 5px 10px; font-size: 12px; border:none; border-radius: 5px; color:#fff; cursor:pointer;}
         button.edit { background: #0EA5E9; padding: 5px 10px; font-size: 12px; border:none; border-radius: 5px; color:#fff; cursor:pointer; margin-right: 6px; }
@@ -63,22 +64,58 @@
     <div id="mainContent">
         <h1>🛠️ Nova 平台管理 <button class="logout-btn" onclick="logout()">退出登录</button></h1>
         
-        <!-- 发现页付费广告商管理 -->
-        <h2>发现页付费广告商管理（discover.html）</h2>
+        <!-- ⭐ 发现页官方实力认证标志管理 -->
+        <h2>发现页官方认证标志管理（一键增删改 · 前端首屏展示）</h2>
         <div class="tip-box">
-            💡 用于管理“发现”页面的付费广告商与商业项目卡片，支持自定义图标、分类、标签、跳转官网链接及折叠详情。
+            💡 可自定义增加、减少或更换首屏“官方权威认证”实力标志卡片，支持 3 种高定主题色，让客户一眼感受到实力靠谱。
         </div>
+        <input type="hidden" id="editBadgeIndex" value="-1">
+
+        <div class="btn-row" style="margin-bottom: 14px;">
+            <button class="quick-btn" onclick="appendRecommendedBadges()">⚡ 一键添加推荐实力标志</button>
+        </div>
+
+        <div class="form-group">
+            <label>标志图标</label>
+            <input type="text" id="badgeIcon" placeholder="如：💎 / 🛡️ / 👑 / 🏦 / 🏆">
+        </div>
+        <div class="form-group">
+            <label>主标题</label>
+            <input type="text" id="badgeTitle" placeholder="如：10000U 实缴上压">
+        </div>
+        <div class="form-group">
+            <label>副标题</label>
+            <input type="text" id="badgeSubtitle" placeholder="如：实力保证金兜底">
+        </div>
+        <div class="form-group">
+            <label>配色主题</label>
+            <select id="badgeTheme" style="max-width: 180px;">
+                <option value="gold">鎏金尊享（gold）</option>
+                <option value="purple">紫金官方（purple）</option>
+                <option value="blue">深蓝权威（blue）</option>
+            </select>
+        </div>
+        <div class="btn-row">
+            <button class="save-btn" id="badgeSaveBtn" onclick="saveBadge()">添加认证标志</button>
+            <button class="cancel-btn" id="badgeCancelBtn" onclick="cancelEditBadge()">取消编辑</button>
+        </div>
+        <div class="item-list" id="badgeList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+
+        <!-- 发现页付费广告商管理 -->
+        <h2>发现页付费广告商管理（discover.html 名录卡片）</h2>
         <input type="hidden" id="editDiscIndex" value="-1">
 
         <div class="form-group">
             <label>项目/商家名</label>
-            <input type="text" id="discName" placeholder="如：星耀互娱官网">
+            <input type="text" id="discName" placeholder="如：星耀国际官方旗舰">
         </div>
         <div class="form-group">
             <label>图标 Emoji</label>
-            <input type="text" id="discIcon" placeholder="如：🌟">
+            <input type="text" id="discIcon" placeholder="如：👑">
             <label style="width:auto; margin-left:8px;">背景色</label>
-            <input type="color" id="discColor" value="#E0E7FF" style="width:46px; height:38px; padding:0; border:none; flex:none;">
+            <input type="color" id="discColor" value="#FEF3C7" style="width:46px; height:38px; padding:0; border:none; flex:none;">
         </div>
         <div class="form-group">
             <label>上传图标图</label>
@@ -86,32 +123,32 @@
         </div>
         <div class="form-group">
             <label>或图标图链接</label>
-            <input type="text" id="discImageUrl" placeholder="图片URL (填了优先显示图片)">
+            <input type="text" id="discImageUrl" placeholder="图片URL (选填)">
         </div>
         <div class="form-group">
             <label>广告分类</label>
             <select id="discCategory" style="max-width: 180px;">
-                <option value="付费推广">付费推广</option>
+                <option value="10000U认证">10000U认证</option>
+                <option value="全网龙头">全网龙头</option>
                 <option value="官方认证">官方认证</option>
-                <option value="品牌精选">品牌精选</option>
             </select>
         </div>
         <div class="form-group">
             <label>顶部标签</label>
-            <input type="text" id="discTag" placeholder="如：🔥 付费广告商 / 💎 官方认证">
+            <input type="text" id="discTag" placeholder="如：👑 全网龙头">
             <select id="discTagClass" style="max-width: 140px;">
-                <option value="">红色默认</option>
-                <option value="gold">金色高额</option>
-                <option value="blue">蓝色稳定</option>
+                <option value="gold">金色尊享</option>
+                <option value="blue">紫色/蓝色</option>
+                <option value="">紫色默认</option>
             </select>
         </div>
         <div class="form-group">
             <label>政策/口号</label>
-            <input type="text" id="discPolicy" placeholder="如：官方认证 · 官网直投">
+            <input type="text" id="discPolicy" placeholder="如：已上压10000U · 官方旗舰认证">
         </div>
         <div class="form-group">
             <label>简介描述</label>
-            <input type="text" id="discDesc" placeholder="如：平台官网直链 · 认证优质商业项目">
+            <input type="text" id="discDesc" placeholder="如：全网龙头标杆 · 10000U实力保证金背书">
         </div>
         <div class="form-group">
             <label>按钮文字</label>
@@ -123,48 +160,28 @@
         </div>
         <div class="form-group">
             <label>折叠详情</label>
-            <textarea id="discDetails" rows="3" placeholder="每行一条说明（如广告主信息、合作类型、官网直达说明）"></textarea>
+            <textarea id="discDetails" rows="3" placeholder="每行一条说明"></textarea>
         </div>
         <div class="btn-row">
             <button class="save-btn" id="discSaveBtn" onclick="saveDiscoverCard()">添加广告商卡片</button>
             <button class="cancel-btn" id="discCancelBtn" onclick="cancelEditDiscover()">取消编辑</button>
         </div>
-
-        <h2>当前发现页广告商列表</h2>
         <div class="item-list" id="discList"></div>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 招商页活动轮播图管理 -->
-        <h2>招商页活动轮播图管理（开奖页顶部 · 1000×500 2:1适配）</h2>
-        <div class="tip-box">
-            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传任意图片都会自动居中裁剪为 1000×500。
-        </div>
+        <!-- 招商页轮播图 -->
+        <h2>招商页活动轮播图管理（开奖页顶部 · 1000×500）</h2>
         <input type="hidden" id="editPBannerIndex" value="-1">
-
         <div class="form-group">
             <label>上传活动图</label>
             <input type="file" id="pbFile" accept="image/*" onchange="handlePBFile(this)" style="flex:1;">
         </div>
-        <div class="upload-preview-box" id="pbPreviewBox">
-            <img id="pbPreviewImg" src="" alt="预览">
-        </div>
-        <div class="form-group">
-            <label>活动标题</label>
-            <input type="text" id="pbTitle" placeholder="纯海报可留空">
-        </div>
-        <div class="form-group">
-            <label>副标题</label>
-            <input type="text" id="pbSub" placeholder="纯海报可留空">
-        </div>
-        <div class="form-group">
-            <label>或图片链接</label>
-            <input type="text" id="pbImageUrl" placeholder="外链或上传后自动填充" oninput="syncPBPreview(this.value)">
-        </div>
-        <div class="form-group">
-            <label>点击跳转链接</label>
-            <input type="text" id="pbLink" placeholder="点击轮播图跳转的 URL">
-        </div>
+        <div class="upload-preview-box" id="pbPreviewBox"><img id="pbPreviewImg" src="" alt="预览"></div>
+        <div class="form-group"><label>活动标题</label><input type="text" id="pbTitle" placeholder="纯海报可留空"></div>
+        <div class="form-group"><label>副标题</label><input type="text" id="pbSub" placeholder="纯海报可留空"></div>
+        <div class="form-group"><label>或图片链接</label><input type="text" id="pbImageUrl" placeholder="外链或上传后自动填充" oninput="syncPBPreview(this.value)"></div>
+        <div class="form-group"><label>点击跳转链接</label><input type="text" id="pbLink" placeholder="点击跳转 URL"></div>
         <div class="btn-row">
             <button class="save-btn" id="pbSaveBtn" onclick="savePartnerBanner()">添加轮播图</button>
             <button class="cancel-btn" id="pbCancelBtn" onclick="cancelEditPBanner()">取消编辑</button>
@@ -173,95 +190,44 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 试玩页活动轮播图管理 -->
-        <h2>试玩页活动轮播图管理（支付页顶部 · 1000×500 2:1适配）</h2>
-        <div class="tip-box">
-            💡 推荐设计尺寸：<b>1000 × 500 px（2:1）</b>。上传后自动居中裁剪为 1000×500。
-        </div>
+        <!-- 试玩页轮播图 -->
+        <h2>试玩页活动轮播图管理（支付页顶部 · 1000×500）</h2>
         <input type="hidden" id="editPayBannerIndex" value="-1">
-
         <div class="form-group">
             <label>上传活动图</label>
             <input type="file" id="payBFile" accept="image/*" onchange="handlePayBFile(this)" style="flex:1;">
         </div>
-        <div class="upload-preview-box" id="payBPreviewBox">
-            <img id="payBPreviewImg" src="" alt="预览">
-        </div>
-        <div class="form-group">
-            <label>活动标题</label>
-            <input type="text" id="payBTitle" placeholder="纯海报可留空">
-        </div>
-        <div class="form-group">
-            <label>副标题</label>
-            <input type="text" id="payBSub" placeholder="纯海报可留空">
-        </div>
-        <div class="form-group">
-            <label>高亮胶囊</label>
-            <input type="text" id="payBHighlight" placeholder="纯海报可留空">
-        </div>
-        <div class="form-group">
-            <label>或图片链接</label>
-            <input type="text" id="payBImageUrl" placeholder="外链或上传后自动填充" oninput="syncPayBPreview(this.value)">
-        </div>
-        <div class="form-group">
-            <label>点击跳转链接</label>
-            <input type="text" id="payBLink" placeholder="点击轮播图跳转的 URL">
-        </div>
+        <div class="upload-preview-box" id="payBPreviewBox"><img id="payBPreviewImg" src="" alt="预览"></div>
+        <div class="form-group"><label>活动标题</label><input type="text" id="payBTitle" placeholder="纯海报可留空"></div>
+        <div class="form-group"><label>副标题</label><input type="text" id="payBSub" placeholder="纯海报可留空"></div>
+        <div class="form-group"><label>高亮胶囊</label><input type="text" id="payBHighlight" placeholder="纯海报可留空"></div>
+        <div class="form-group"><label>或图片链接</label><input type="text" id="payBImageUrl" placeholder="外链或上传后自动填充" oninput="syncPayBPreview(this.value)"></div>
+        <div class="form-group"><label>点击跳转链接</label><input type="text" id="payBLink" placeholder="点击跳转 URL"></div>
         <div class="btn-row">
             <button class="save-btn" id="payBSaveBtn" onclick="savePayBanner()">添加轮播图</button>
             <button class="cancel-btn" id="payBCancelBtn" onclick="cancelEditPayBanner()">取消编辑</button>
         </div>
-        <div class="item-list" id="payBList"></div>
+        <div class="item-list" id="payBList"></div>        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
-
-        <!-- 支付招商卡片管理 -->
+        <!-- 支付招商卡片 -->
         <h2>支付招商卡片管理（试玩页下方）</h2>
         <input type="hidden" id="editPayIndex" value="-1">
-
+        <div class="form-group"><label>方案名称</label><input type="text" id="payName" placeholder="如：微信支付宝银行卡收单"></div>
         <div class="form-group">
-            <label>方案名称</label>
-            <input type="text" id="payName" placeholder="如：微信支付宝银行卡收单">
-        </div>
-        <div class="form-group">
-            <label>图标 Emoji</label>
-            <input type="text" id="payIcon" placeholder="如：💳">
+            <label>图标 Emoji</label><input type="text" id="payIcon" placeholder="如：💳">
             <label style="width:auto; margin-left:8px;">背景色</label>
             <input type="color" id="payColor" value="#FEE2E2" style="width:46px; height:38px; padding:0; border:none; flex:none;">
         </div>
+        <div class="form-group"><label>自定义图标图</label><input type="text" id="payImageUrl" placeholder="图片URL (选填)"></div>
         <div class="form-group">
-            <label>自定义图标图</label>
-            <input type="text" id="payImageUrl" placeholder="图片URL (选填)">
+            <label>顶部标签</label><input type="text" id="payTag" placeholder="如：🔥 官方直连">
+            <select id="payTagClass" style="max-width: 140px;"><option value="">红色默认</option><option value="gold">金色高额</option><option value="blue">蓝色稳定</option></select>
         </div>
-        <div class="form-group">
-            <label>顶部标签</label>
-            <input type="text" id="payTag" placeholder="如：🔥 官方直连">
-            <select id="payTagClass" style="max-width: 140px;">
-                <option value="">红色默认</option>
-                <option value="gold">金色高额</option>
-                <option value="blue">蓝色稳定</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>政策胶囊</label>
-            <input type="text" id="payPolicy" placeholder="如：高成功率 · 极速开户">
-        </div>
-        <div class="form-group">
-            <label>简介描述</label>
-            <input type="text" id="payDesc" placeholder="如：支持微信、支付宝、银联银行卡全场景收单">
-        </div>
-        <div class="form-group">
-            <label>按钮文字</label>
-            <input type="text" id="payBtnText" placeholder="默认：立即申请 →">
-        </div>
-        <div class="form-group">
-            <label>接入网址</label>
-            <input type="text" id="payUrl" placeholder="点击按钮自动跳转的 URL">
-        </div>
-        <div class="form-group">
-            <label>折叠说明</label>
-            <textarea id="payDetails" rows="3" placeholder="每行一条说明"></textarea>
-        </div>
+        <div class="form-group"><label>政策胶囊</label><input type="text" id="payPolicy" placeholder="如：高成功率 · 极速开户"></div>
+        <div class="form-group"><label>简介描述</label><input type="text" id="payDesc" placeholder="如：支持微信、支付宝、银联银行卡全场景收单"></div>
+        <div class="form-group"><label>按钮文字</label><input type="text" id="payBtnText" placeholder="默认：立即申请 →"></div>
+        <div class="form-group"><label>接入网址</label><input type="text" id="payUrl" placeholder="点击按钮跳转 URL"></div>
+        <div class="form-group"><label>折叠说明</label><textarea id="payDetails" rows="3" placeholder="每行一条说明"></textarea></div>
         <div class="btn-row">
             <button class="save-btn" id="paySaveBtn" onclick="savePayCard()">添加支付卡片</button>
             <button class="cancel-btn" id="payCancelBtn" onclick="cancelEditPay()">取消编辑</button>
@@ -270,182 +236,87 @@
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 招商页横条卡片管理 -->
+        <!-- 招商页横条卡片 -->
         <h2>招商页横条卡片管理（开奖页下方）</h2>
         <input type="hidden" id="editPartnerIndex" value="-1">
-
+        <div class="form-group"><label>项目名称</label><input type="text" id="partnerName" placeholder="如：NG娱乐"></div>
         <div class="form-group">
-            <label>项目名称</label>
-            <input type="text" id="partnerName" placeholder="如：NG娱乐">
-        </div>
-        <div class="form-group">
-            <label>图标 Emoji</label>
-            <input type="text" id="partnerIcon" placeholder="如：🎮">
+            <label>图标 Emoji</label><input type="text" id="partnerIcon" placeholder="如：🎮">
             <label style="width:auto; margin-left:8px;">背景色</label>
             <input type="color" id="partnerColor" value="#FFDF73" style="width:46px; height:38px; padding:0; border:none; flex:none;">
         </div>
+        <div class="form-group"><label>自定义图标图</label><input type="text" id="partnerImageUrl" placeholder="图片URL (选填)"></div>
         <div class="form-group">
-            <label>自定义图标图</label>
-            <input type="text" id="partnerImageUrl" placeholder="图片URL (选填)">
+            <label>顶部标签</label><input type="text" id="partnerTag" placeholder="如：🔥 旗舰主推">
+            <select id="partnerTagClass" style="max-width: 140px;"><option value="">红色默认</option><option value="gold">金色高额</option><option value="blue">蓝色稳定</option></select>
         </div>
-        <div class="form-group">
-            <label>顶部标签</label>
-            <input type="text" id="partnerTag" placeholder="如：🔥 旗舰主推">
-            <select id="partnerTagClass" style="max-width: 140px;">
-                <option value="">红色默认</option>
-                <option value="gold">金色高额</option>
-                <option value="blue">蓝色稳定</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>政策胶囊</label>
-            <input type="text" id="partnerPolicy" placeholder="如：返点 55% · 日结">
-        </div>
-        <div class="form-group">
-            <label>简介描述</label>
-            <input type="text" id="partnerDesc" placeholder="如：旗舰主推 · 首存复存全线加码">
-        </div>
-        <div class="form-group">
-            <label>按钮文字</label>
-            <input type="text" id="partnerBtnText" placeholder="默认：立即注册 →">
-        </div>
-        <div class="form-group">
-            <label>注册链接</label>
-            <input type="text" id="partnerUrl" placeholder="点击按钮跳转的 URL">
-        </div>
-        <div class="form-group">
-            <label>折叠说明</label>
-            <textarea id="partnerDetails" rows="3" placeholder="每行一条说明"></textarea>
-        </div>
+        <div class="form-group"><label>政策胶囊</label><input type="text" id="partnerPolicy" placeholder="如：返点 55% · 日结"></div>
+        <div class="form-group"><label>简介描述</label><input type="text" id="partnerDesc" placeholder="如：旗舰主推 · 首存复存全线加码"></div>
+        <div class="form-group"><label>按钮文字</label><input type="text" id="partnerBtnText" placeholder="默认：立即注册 →"></div>
+        <div class="form-group"><label>注册链接</label><input type="text" id="partnerUrl" placeholder="点击按钮跳转 URL"></div>
+        <div class="form-group"><label>折叠说明</label><textarea id="partnerDetails" rows="3" placeholder="每行一条说明"></textarea></div>
         <div class="btn-row">
             <button class="save-btn" id="partnerSaveBtn" onclick="savePartnerCard()">添加卡片</button>
             <button class="cancel-btn" id="partnerCancelBtn" onclick="cancelEditPartner()">取消编辑</button>
         </div>
-        <div class="item-list" id="partnerList"></div>        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
+        <div class="item-list" id="partnerList"></div>
+
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 客服设置 -->
         <h2>在线客服设置</h2>
-        <div class="form-group">
-            <label>TG 链接</label>
-            <input type="text" id="tgLinkInput" placeholder="如：https://t.me/yourusername">
-        </div>
+        <div class="form-group"><label>TG 链接</label><input type="text" id="tgLinkInput" placeholder="如：https://t.me/yourusername"></div>
         <button class="save-btn" onclick="saveAllData()">保存客服配置</button>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 首页 Banner 管理 -->
+        <!-- 首页 Banner -->
         <h2>首页顶部 Banner 管理</h2>
-        <div class="form-group">
-            <label>类型</label>
-            <select id="bannerType">
-                <option value="text">纯文本</option>
-                <option value="image">图片</option>
-                <option value="video">视频</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>媒体链接</label>
-            <input type="text" id="bannerUrl" placeholder="图片/视频 URL (文本可留空)">
-        </div>
-        <div class="form-group">
-            <label>大标题</label>
-            <input type="text" id="bannerTitle" placeholder="如：火热公测">
-        </div>
-        <div class="form-group">
-            <label>副标题</label>
-            <input type="text" id="bannerSub" placeholder="如：星海国际全新开放">
-        </div>
-        <div class="form-group">
-            <label>按钮文字</label>
-            <input type="text" id="bannerBtn" placeholder="如：立即参与">
-        </div>
-        <div class="form-group">
-            <label>按钮链接</label>
-            <input type="text" id="bannerLink" placeholder="点击按钮跳转的 URL">
-        </div>
+        <div class="form-group"><label>类型</label><select id="bannerType"><option value="text">纯文本</option><option value="image">图片</option><option value="video">视频</option></select></div>
+        <div class="form-group"><label>媒体链接</label><input type="text" id="bannerUrl" placeholder="图片/视频 URL"></div>
+        <div class="form-group"><label>大标题</label><input type="text" id="bannerTitle" placeholder="如：火热公测"></div>
+        <div class="form-group"><label>副标题</label><input type="text" id="bannerSub" placeholder="如：星海国际全新开放"></div>
+        <div class="form-group"><label>按钮文字</label><input type="text" id="bannerBtn" placeholder="如：立即参与"></div>
+        <div class="form-group"><label>按钮链接</label><input type="text" id="bannerLink" placeholder="点击按钮跳转 URL"></div>
         <button class="save-btn" onclick="addBanner()">添加 Banner</button>
         <div class="item-list" id="bannerList"></div>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
-        <!-- 各页面独立跑马灯公告 -->
+        <!-- 各页面独立公告 -->
         <h2>各页面跑马灯公告（独立配置）</h2>
-        <div class="form-group">
-            <label>首页公告</label>
-            <input type="text" id="noticeInput" placeholder="仅首页显示的跑马灯文字">
-        </div>
-        <div class="form-group">
-            <label>开奖页公告</label>
-            <input type="text" id="partnerNoticeInput" placeholder="仅开奖页显示的跑马灯文字">
-        </div>
-        <div class="form-group">
-            <label>试玩页公告</label>
-            <input type="text" id="payNoticeInput" placeholder="仅试玩页显示的跑马灯文字">
-        </div>
-        <div class="form-group">
-            <label>发现页公告</label>
-            <input type="text" id="discoverNoticeInput" placeholder="仅发现页显示的跑马灯文字">
-        </div>
+        <div class="form-group"><label>首页公告</label><input type="text" id="noticeInput" placeholder="仅首页显示"></div>
+        <div class="form-group"><label>开奖页公告</label><input type="text" id="partnerNoticeInput" placeholder="仅开奖页显示"></div>
+        <div class="form-group"><label>试玩页公告</label><input type="text" id="payNoticeInput" placeholder="仅试玩页显示"></div>
+        <div class="form-group"><label>发现页公告</label><input type="text" id="discoverNoticeInput" placeholder="仅发现页显示"></div>
         <button class="save-btn" onclick="saveAllData()">保存全部公告</button>
 
         <hr style="border: 0; border-top: 1px dashed #ddd; margin: 28px 0;">
 
         <!-- 首页推荐平台卡片管理 -->
-        <h2>首页推荐平台卡片管理（同开奖页横条卡片样式）</h2>
+        <h2>首页推荐平台卡片管理</h2>
         <input type="hidden" id="editGameIndex" value="-1">
-
+        <div class="form-group"><label>平台名称</label><input type="text" id="gameName" placeholder="如：NG娱乐"></div>
         <div class="form-group">
-            <label>平台名称</label>
-            <input type="text" id="gameName" placeholder="如：NG娱乐">
-        </div>
-        <div class="form-group">
-            <label>图标 Emoji</label>
-            <input type="text" id="gameIcon" placeholder="如：🎮">
+            <label>图标 Emoji</label><input type="text" id="gameIcon" placeholder="如：🎮">
             <label style="width:auto; margin-left:8px;">背景色</label>
             <input type="color" id="gameColor" value="#FFDF73" style="width:46px; height:38px; padding:0; border:none; flex:none;">
         </div>
+        <div class="form-group"><label>上传图标图</label><input type="file" id="gameIconFile" accept="image/*" onchange="handleGameIconFile(this)" style="flex:1;"></div>
+        <div class="form-group"><label>或图标图链接</label><input type="text" id="gameImageUrl" placeholder="图片URL"></div>
         <div class="form-group">
-            <label>上传图标图</label>
-            <input type="file" id="gameIconFile" accept="image/*" onchange="handleGameIconFile(this)" style="flex:1;">
+            <label>顶部标签</label><input type="text" id="gameTag" placeholder="如：🔥 热门">
+            <select id="gameTagClass" style="max-width: 140px;"><option value="">红色默认</option><option value="gold">金色高额</option><option value="blue">蓝色稳定</option></select>
         </div>
-        <div class="form-group">
-            <label>或图标图链接</label>
-            <input type="text" id="gameImageUrl" placeholder="图片URL (填了优先显示图片)">
-        </div>
-        <div class="form-group">
-            <label>顶部标签</label>
-            <input type="text" id="gameTag" placeholder="如：🔥 热门">
-            <select id="gameTagClass" style="max-width: 140px;">
-                <option value="">红色默认</option>
-                <option value="gold">金色高额</option>
-                <option value="blue">蓝色稳定</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>政策胶囊</label>
-            <input type="text" id="gamePolicy" placeholder="如：官方直连 · 品质保障">
-        </div>
-        <div class="form-group">
-            <label>简介描述</label>
-            <input type="text" id="gameDesc" placeholder="如：稳定运行 · 专属通道 · 全天候服务">
-        </div>
-        <div class="form-group">
-            <label>按钮文字</label>
-            <input type="text" id="gameBtnText" placeholder="默认：点击进入 →">
-        </div>
-        <div class="form-group">
-            <label>跳转链接</label>
-            <input type="text" id="gameUrl" placeholder="点击按钮跳转的 URL">
-        </div>
-        <div class="form-group">
-            <label>折叠说明</label>
-            <textarea id="gameDetails" rows="3" placeholder="每行一条说明"></textarea>
-        </div>
+        <div class="form-group"><label>政策胶囊</label><input type="text" id="gamePolicy" placeholder="如：官方直连 · 品质保障"></div>
+        <div class="form-group"><label>简介描述</label><input type="text" id="gameDesc" placeholder="如：稳定运行 · 专属通道"></div>
+        <div class="form-group"><label>按钮文字</label><input type="text" id="gameBtnText" placeholder="默认：点击进入 →"></div>
+        <div class="form-group"><label>跳转链接</label><input type="text" id="gameUrl" placeholder="点击按钮跳转 URL"></div>
+        <div class="form-group"><label>折叠说明</label><textarea id="gameDetails" rows="3" placeholder="每行一条说明"></textarea></div>
         <div class="btn-row">
             <button class="save-btn" id="gameSaveBtn" onclick="saveGameCard()">添加平台卡片</button>
             <button class="cancel-btn" id="gameCancelBtn" onclick="cancelEditGame()">取消编辑</button>
         </div>
-
         <h2>首页当前平台卡片列表</h2>
         <div class="item-list" id="gameList"></div>
     </div>
@@ -453,7 +324,7 @@
     <div class="toast" id="toast">操作成功</div>
 
     <script>
-        let currentData = { notice: "", partnerNotice: "", payNotice: "", discoverNotice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [], discoverItems: [] };
+        let currentData = { notice: "", partnerNotice: "", payNotice: "", discoverNotice: "", tgLink: "", banners: [], games: [], partners: [], payCards: [], partnerBanners: [], payBanners: [], discoverItems: [], discoverBadges: [] };
         let currentPassword = sessionStorage.getItem('admin_token');
 
         window.onload = () => { if (currentPassword) showMainContent(); };
@@ -491,6 +362,7 @@
                 if (!currentData.partnerBanners) currentData.partnerBanners = [];
                 if (!currentData.payBanners) currentData.payBanners = [];
                 if (!currentData.discoverItems) currentData.discoverItems = [];
+                if (!currentData.discoverBadges) currentData.discoverBadges = [];
                 if (!currentData.tgLink) currentData.tgLink = "";
                 if (!currentData.partnerNotice) currentData.partnerNotice = "";
                 if (!currentData.payNotice) currentData.payNotice = "";
@@ -501,6 +373,7 @@
                 document.getElementById('payNoticeInput').value = currentData.payNotice || "";
                 document.getElementById('discoverNoticeInput').value = currentData.discoverNotice || "";
                 document.getElementById('tgLinkInput').value = currentData.tgLink || "";
+                renderBadges();
                 renderDiscoverItems();
                 renderPartnerBanners();
                 renderPayBanners();
@@ -539,7 +412,110 @@
             reader.readAsDataURL(file);
         }
 
-        // ⭐ 发现页付费广告商 CRUD
+        // ⭐ 发现页官方实力认证标志 CRUD
+        const recommendedPool = [
+            { icon: "💎", title: "10000U 实缴上压", subtitle: "实力保证金兜底", theme: "gold" },
+            { icon: "🛡️", title: "官方权威严审", subtitle: "资质合规可查", theme: "purple" },
+            { icon: "👑", title: "全网龙头旗舰", subtitle: "行业标杆聚合", theme: "gold" },
+            { icon: "⚡", title: "7×24H 极速直达", subtitle: "官网秒级响应", theme: "purple" },
+            { icon: "🏦", title: "银行级资金存管", subtitle: "专款专用保障", theme: "blue" },
+            { icon: "🏆", title: "五星龙头信誉", subtitle: "高口碑零投诉", theme: "gold" },
+            { icon: "🔒", title: "官方风控护航", subtitle: "全链路安全加密", theme: "blue" },
+            { icon: "🥇", title: "龙头战略合作", subtitle: "官方直签授权", theme: "purple" }
+        ];
+
+        function appendRecommendedBadges() {
+            recommendedPool.forEach(item => {
+                const exists = currentData.discoverBadges.some(b => b.title === item.title);
+                if (!exists) {
+                    currentData.discoverBadges.push({ id: Date.now() + Math.random(), ...item });
+                }
+            });
+            renderBadges();
+            saveAllData();
+        }
+
+        function renderBadges() {
+            const list = document.getElementById('badgeList');
+            list.innerHTML = '';
+            if (currentData.discoverBadges.length === 0) {
+                list.innerHTML = '<div class="item-meta">暂无认证标志，点击上方按钮添加。</div>';
+                return;
+            }
+            currentData.discoverBadges.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-box';
+                div.innerHTML = `
+                    <div class="item-top">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="font-size:22px;">${item.icon || '🛡️'}</span>
+                            <b>${item.title}</b>
+                            <span style="font-size:11px; color:#6D28D9;">[${item.theme || 'gold'}]</span>
+                        </div>
+                        <div>
+                            <button class="edit" onclick="editBadge(${index})">编辑</button>
+                            <button class="delete" onclick="deleteBadge(${index})">删除</button>
+                        </div>
+                    </div>
+                    <div class="item-meta">副标题：${item.subtitle || ''}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function saveBadge() {
+            const editIndex = parseInt(document.getElementById('editBadgeIndex').value);
+            const icon = document.getElementById('badgeIcon').value.trim() || '🛡️';
+            const title = document.getElementById('badgeTitle').value.trim();
+            const subtitle = document.getElementById('badgeSubtitle').value.trim();
+            const theme = document.getElementById('badgeTheme').value;
+
+            if (!title) return alert('请输入标志主标题');
+
+            const obj = {
+                id: editIndex >= 0 ? currentData.discoverBadges[editIndex].id : Date.now(),
+                icon, title, subtitle, theme
+            };
+
+            if (editIndex >= 0) currentData.discoverBadges[editIndex] = obj;
+            else currentData.discoverBadges.push(obj);
+
+            cancelEditBadge();
+            renderBadges();
+            saveAllData();
+        }
+
+        function editBadge(index) {
+            const item = currentData.discoverBadges[index];
+            if (!item) return;
+            document.getElementById('editBadgeIndex').value = index;
+            document.getElementById('badgeIcon').value = item.icon || '';
+            document.getElementById('badgeTitle').value = item.title || '';
+            document.getElementById('badgeSubtitle').value = item.subtitle || '';
+            document.getElementById('badgeTheme').value = item.theme || 'gold';
+            document.getElementById('badgeSaveBtn').innerText = '保存修改';
+            document.getElementById('badgeCancelBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditBadge() {
+            document.getElementById('editBadgeIndex').value = '-1';
+            document.getElementById('badgeIcon').value = '';
+            document.getElementById('badgeTitle').value = '';
+            document.getElementById('badgeSubtitle').value = '';
+            document.getElementById('badgeTheme').value = 'gold';
+            document.getElementById('badgeSaveBtn').innerText = '添加认证标志';
+            document.getElementById('badgeCancelBtn').style.display = 'none';
+        }
+
+        function deleteBadge(index) {
+            if (!confirm('确定要删除这个官方认证标志吗？')) return;
+            currentData.discoverBadges.splice(index, 1);
+            renderBadges();
+            saveAllData();
+        }
+
+        // 发现页付费广告商
         function handleDiscIconFile(input) {
             const file = input.files[0];
             if (!file) return;
@@ -560,14 +536,14 @@
                 div.className = 'item-box';
                 const iconHtml = item.imageUrl
                     ? `<img src="${item.imageUrl}" class="icon-preview">`
-                    : `<span style="font-size: 22px;">${item.icon || '🌟'}</span>`;
+                    : `<span style="font-size: 22px;">${item.icon || '👑'}</span>`;
                 div.innerHTML = `
                     <div class="item-top">
                         <div style="display:flex; align-items:center; gap:8px;">
                             ${iconHtml}
                             <div>
                                 <b>${item.name}</b>
-                                <span style="font-size:11px; color:#8C52FF; margin-left:4px;">[${item.category || '付费推广'}]</span>
+                                <span style="font-size:11px; color:#8C52FF; margin-left:4px;">[${item.category || '10000U认证'}]</span>
                             </div>
                         </div>
                         <div>
@@ -584,7 +560,7 @@
         function saveDiscoverCard() {
             const editIndex = parseInt(document.getElementById('editDiscIndex').value);
             const name = document.getElementById('discName').value.trim();
-            const icon = document.getElementById('discIcon').value.trim() || '🌟';
+            const icon = document.getElementById('discIcon').value.trim() || '👑';
             const color = document.getElementById('discColor').value;
             const imageUrl = document.getElementById('discImageUrl').value.trim();
             const category = document.getElementById('discCategory').value;
@@ -601,10 +577,10 @@
             const cardObj = {
                 id: editIndex >= 0 ? currentData.discoverItems[editIndex].id : Date.now(),
                 name, icon, color, imageUrl, category,
-                tag: tag || '🔥 付费广告商',
+                tag: tag || '👑 全网龙头',
                 tagClass,
-                policy: policy || '官方认证 · 官网直投',
-                desc: desc || '平台官网直链 · 认证优质商业项目',
+                policy: policy || '已上压10000U · 官方旗舰认证',
+                desc: desc || '全网龙头标杆 · 10000U实力保证金背书',
                 btnText: btnText || '访问官网 →',
                 url,
                 details
@@ -623,10 +599,10 @@
             if (!item) return;
             document.getElementById('editDiscIndex').value = index;
             document.getElementById('discName').value = item.name || '';
-            document.getElementById('discIcon').value = item.icon || '🌟';
-            document.getElementById('discColor').value = item.color || '#E0E7FF';
+            document.getElementById('discIcon').value = item.icon || '👑';
+            document.getElementById('discColor').value = item.color || '#FEF3C7';
             document.getElementById('discImageUrl').value = item.imageUrl || '';
-            document.getElementById('discCategory').value = item.category || '付费推广';
+            document.getElementById('discCategory').value = item.category || '10000U认证';
             document.getElementById('discTag').value = item.tag || '';
             document.getElementById('discTagClass').value = item.tagClass || '';
             document.getElementById('discPolicy').value = item.policy || '';
@@ -644,9 +620,9 @@
             document.getElementById('editDiscIndex').value = '-1';
             document.getElementById('discName').value = '';
             document.getElementById('discIcon').value = '';
-            document.getElementById('discColor').value = '#E0E7FF';
+            document.getElementById('discColor').value = '#FEF3C7';
             document.getElementById('discImageUrl').value = '';
-            document.getElementById('discCategory').value = '付费推广';
+            document.getElementById('discCategory').value = '10000U认证';
             document.getElementById('discTag').value = '';
             document.getElementById('discTagClass').value = '';
             document.getElementById('discPolicy').value = '';
@@ -667,72 +643,45 @@
             saveAllData();
         }
 
-        // 招商页轮播图
+        // 轮播图等原有逻辑
         function syncPBPreview(url) {
             const box = document.getElementById('pbPreviewBox');
             const img = document.getElementById('pbPreviewImg');
             if (url && url.trim()) { img.src = url.trim(); box.style.display = 'flex'; }
             else { img.src = ''; box.style.display = 'none'; }
         }
-
         function handlePBFile(input) {
-            const file = input.files[0];
-            if (!file) return;
+            const file = input.files[0]; if (!file) return;
             cropAdaptImage(file, 1000, 500, 0.85, (base64) => {
-                document.getElementById('pbImageUrl').value = base64;
-                syncPBPreview(base64);
+                document.getElementById('pbImageUrl').value = base64; syncPBPreview(base64);
             });
         }
-
         function renderPartnerBanners() {
-            const list = document.getElementById('pbList');
-            list.innerHTML = '';
-            if (currentData.partnerBanners.length === 0) {
-                list.innerHTML = '<div class="item-meta">暂无轮播图，请在上方添加。</div>';
-                return;
-            }
+            const list = document.getElementById('pbList'); list.innerHTML = '';
             currentData.partnerBanners.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'item-box';
-                const imgHtml = item.imageUrl ? `<img src="${item.imageUrl}" class="thumb-preview">` : `<span style="font-size:20px;">🖼️</span>`;
+                const div = document.createElement('div'); div.className = 'item-box';
                 div.innerHTML = `
                     <div class="item-top">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            ${imgHtml}
-                            <div>
-                                <b>${item.title || (item.imageUrl ? '纯图片海报' : '无标题轮播图')}</b>
-                                <div class="item-meta">${item.subtitle || ''}</div>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="edit" onclick="editPartnerBanner(${index})">编辑</button>
-                            <button class="delete" onclick="deletePartnerBanner(${index})">删除</button>
-                        </div>
+                        <div><b>${item.title || '轮播图'}</b></div>
+                        <div><button class="edit" onclick="editPartnerBanner(${index})">编辑</button><button class="delete" onclick="deletePartnerBanner(${index})">删除</button></div>
                     </div>
-                    <div class="item-meta">跳转：${item.link || '无跳转'}</div>
                 `;
                 list.appendChild(div);
             });
         }
-
         function savePartnerBanner() {
             const editIndex = parseInt(document.getElementById('editPBannerIndex').value);
             const title = document.getElementById('pbTitle').value.trim();
             const subtitle = document.getElementById('pbSub').value.trim();
             const imageUrl = document.getElementById('pbImageUrl').value.trim();
             const link = document.getElementById('pbLink').value.trim();
-            if (!title && !subtitle && !imageUrl) return alert('请至少上传活动图片或填写标题');
+            if (!title && !subtitle && !imageUrl) return alert('请上传图片或填写标题');
             const obj = { id: editIndex >= 0 ? currentData.partnerBanners[editIndex].id : Date.now(), title, subtitle, imageUrl, link };
-            if (editIndex >= 0) currentData.partnerBanners[editIndex] = obj;
-            else currentData.partnerBanners.push(obj);
-            cancelEditPBanner();
-            renderPartnerBanners();
-            saveAllData();
+            if (editIndex >= 0) currentData.partnerBanners[editIndex] = obj; else currentData.partnerBanners.push(obj);
+            cancelEditPBanner(); renderPartnerBanners(); saveAllData();
         }
-
         function editPartnerBanner(index) {
-            const item = currentData.partnerBanners[index];
-            if (!item) return;
+            const item = currentData.partnerBanners[index]; if (!item) return;
             document.getElementById('editPBannerIndex').value = index;
             document.getElementById('pbTitle').value = item.title || '';
             document.getElementById('pbSub').value = item.subtitle || '';
@@ -741,9 +690,7 @@
             syncPBPreview(item.imageUrl || '');
             document.getElementById('pbSaveBtn').innerText = '保存修改';
             document.getElementById('pbCancelBtn').style.display = 'inline-block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function cancelEditPBanner() {
             document.getElementById('editPBannerIndex').value = '-1';
             document.getElementById('pbTitle').value = '';
@@ -755,62 +702,24 @@
             document.getElementById('pbSaveBtn').innerText = '添加轮播图';
             document.getElementById('pbCancelBtn').style.display = 'none';
         }
+        function deletePartnerBanner(index) { if (!confirm('确定删除？')) return; currentData.partnerBanners.splice(index, 1); renderPartnerBanners(); saveAllData(); }
 
-        function deletePartnerBanner(index) {
-            if (!confirm('确定要删除这张轮播图吗？')) return;
-            currentData.partnerBanners.splice(index, 1);
-            renderPartnerBanners();
-            saveAllData();
-        }
-
-        // 试玩页轮播图
         function syncPayBPreview(url) {
-            const box = document.getElementById('payBPreviewBox');
-            const img = document.getElementById('payBPreviewImg');
-            if (url && url.trim()) { img.src = url.trim(); box.style.display = 'flex'; }
-            else { img.src = ''; box.style.display = 'none'; }
+            const box = document.getElementById('payBPreviewBox'); const img = document.getElementById('payBPreviewImg');
+            if (url && url.trim()) { img.src = url.trim(); box.style.display = 'flex'; } else { img.src = ''; box.style.display = 'none'; }
         }
-
         function handlePayBFile(input) {
-            const file = input.files[0];
-            if (!file) return;
-            cropAdaptImage(file, 1000, 500, 0.85, (base64) => {
-                document.getElementById('payBImageUrl').value = base64;
-                syncPayBPreview(base64);
-            });
+            const file = input.files[0]; if (!file) return;
+            cropAdaptImage(file, 1000, 500, 0.85, (base64) => { document.getElementById('payBImageUrl').value = base64; syncPayBPreview(base64); });
         }
-
         function renderPayBanners() {
-            const list = document.getElementById('payBList');
-            list.innerHTML = '';
-            if (currentData.payBanners.length === 0) {
-                list.innerHTML = '<div class="item-meta">暂无轮播图，请在上方添加。</div>';
-                return;
-            }
+            const list = document.getElementById('payBList'); list.innerHTML = '';
             currentData.payBanners.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'item-box';
-                const imgHtml = item.imageUrl ? `<img src="${item.imageUrl}" class="thumb-preview">` : `<span style="font-size:20px;">🖼️</span>`;
-                div.innerHTML = `
-                    <div class="item-top">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            ${imgHtml}
-                            <div>
-                                <b>${item.title || (item.imageUrl ? '纯图片海报' : '无标题轮播图')}</b>
-                                <div class="item-meta">${item.subtitle || ''}</div>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="edit" onclick="editPayBanner(${index})">编辑</button>
-                            <button class="delete" onclick="deletePayBanner(${index})">删除</button>
-                        </div>
-                    </div>
-                    <div class="item-meta">高亮：${item.highlight || '无'} ｜ 跳转：${item.link || '无跳转'}</div>
-                `;
+                const div = document.createElement('div'); div.className = 'item-box';
+                div.innerHTML = `<div class="item-top"><div><b>${item.title || '轮播图'}</b></div><div><button class="edit" onclick="editPayBanner(${index})">编辑</button><button class="delete" onclick="deletePayBanner(${index})">删除</button></div></div>`;
                 list.appendChild(div);
             });
         }
-
         function savePayBanner() {
             const editIndex = parseInt(document.getElementById('editPayBannerIndex').value);
             const title = document.getElementById('payBTitle').value.trim();
@@ -818,18 +727,13 @@
             const highlight = document.getElementById('payBHighlight').value.trim();
             const imageUrl = document.getElementById('payBImageUrl').value.trim();
             const link = document.getElementById('payBLink').value.trim();
-            if (!title && !subtitle && !highlight && !imageUrl) return alert('请至少上传活动图片或填写标题');
+            if (!title && !subtitle && !highlight && !imageUrl) return alert('请上传图片或填写标题');
             const obj = { id: editIndex >= 0 ? currentData.payBanners[editIndex].id : Date.now(), title, subtitle, highlight, imageUrl, link };
-            if (editIndex >= 0) currentData.payBanners[editIndex] = obj;
-            else currentData.payBanners.push(obj);
-            cancelEditPayBanner();
-            renderPayBanners();
-            saveAllData();
+            if (editIndex >= 0) currentData.payBanners[editIndex] = obj; else currentData.payBanners.push(obj);
+            cancelEditPayBanner(); renderPayBanners(); saveAllData();
         }
-
         function editPayBanner(index) {
-            const item = currentData.payBanners[index];
-            if (!item) return;
+            const item = currentData.payBanners[index]; if (!item) return;
             document.getElementById('editPayBannerIndex').value = index;
             document.getElementById('payBTitle').value = item.title || '';
             document.getElementById('payBSub').value = item.subtitle || '';
@@ -839,9 +743,7 @@
             syncPayBPreview(item.imageUrl || '');
             document.getElementById('payBSaveBtn').innerText = '保存修改';
             document.getElementById('payBCancelBtn').style.display = 'inline-block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function cancelEditPayBanner() {
             document.getElementById('editPayBannerIndex').value = '-1';
             document.getElementById('payBTitle').value = '';
@@ -854,42 +756,17 @@
             document.getElementById('payBSaveBtn').innerText = '添加轮播图';
             document.getElementById('payBCancelBtn').style.display = 'none';
         }
-
-        function deletePayBanner(index) {
-            if (!confirm('确定要删除这张轮播图吗？')) return;
-            currentData.payBanners.splice(index, 1);
-            renderPayBanners();
-            saveAllData();
-        }
+        function deletePayBanner(index) { if (!confirm('确定删除？')) return; currentData.payBanners.splice(index, 1); renderPayBanners(); saveAllData(); }
 
         // 支付招商卡片
         function renderPayCards() {
-            const list = document.getElementById('payList');
-            list.innerHTML = '';
-            if (currentData.payCards.length === 0) {
-                list.innerHTML = '<div class="item-meta">暂无支付卡片。</div>';
-                return;
-            }
+            const list = document.getElementById('payList'); list.innerHTML = '';
             currentData.payCards.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'item-box';
-                div.innerHTML = `
-                    <div class="item-top">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:20px;">${item.icon || '💳'}</span>
-                            <b>${item.name}</b>
-                        </div>
-                        <div>
-                            <button class="edit" onclick="editPayCard(${index})">编辑</button>
-                            <button class="delete" onclick="deletePayCard(${index})">删除</button>
-                        </div>
-                    </div>
-                    <div class="item-meta">接入网址：${item.url || '未配置'}</div>
-                `;
+                const div = document.createElement('div'); div.className = 'item-box';
+                div.innerHTML = `<div class="item-top"><div><b>${item.name}</b></div><div><button class="edit" onclick="editPayCard(${index})">编辑</button><button class="delete" onclick="deletePayCard(${index})">删除</button></div></div>`;
                 list.appendChild(div);
             });
         }
-
         function savePayCard() {
             const editIndex = parseInt(document.getElementById('editPayIndex').value);
             const name = document.getElementById('payName').value.trim();
@@ -905,16 +782,11 @@
             const details = document.getElementById('payDetails').value.trim();
             if (!name) return alert('请输入方案名称');
             const cardObj = { id: editIndex >= 0 ? currentData.payCards[editIndex].id : Date.now(), name, icon, color, imageUrl, tag, tagClass, policy, desc, btnText, url, details };
-            if (editIndex >= 0) currentData.payCards[editIndex] = cardObj;
-            else currentData.payCards.push(cardObj);
-            cancelEditPay();
-            renderPayCards();
-            saveAllData();
+            if (editIndex >= 0) currentData.payCards[editIndex] = cardObj; else currentData.payCards.push(cardObj);
+            cancelEditPay(); renderPayCards(); saveAllData();
         }
-
         function editPayCard(index) {
-            const item = currentData.payCards[index];
-            if (!item) return;
+            const item = currentData.payCards[index]; if (!item) return;
             document.getElementById('editPayIndex').value = index;
             document.getElementById('payName').value = item.name || '';
             document.getElementById('payIcon').value = item.icon || '💳';
@@ -929,61 +801,29 @@
             document.getElementById('payDetails').value = item.details || '';
             document.getElementById('paySaveBtn').innerText = '保存修改';
             document.getElementById('payCancelBtn').style.display = 'inline-block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function cancelEditPay() {
             document.getElementById('editPayIndex').value = '-1';
-            document.getElementById('payName').value = '';
-            document.getElementById('payIcon').value = '';
-            document.getElementById('payColor').value = '#FEE2E2';
-            document.getElementById('payImageUrl').value = '';
-            document.getElementById('payTag').value = '';
-            document.getElementById('payTagClass').value = '';
-            document.getElementById('payPolicy').value = '';
-            document.getElementById('payDesc').value = '';
-            document.getElementById('payBtnText').value = '';
-            document.getElementById('payUrl').value = '';
+            document.getElementById('payName').value = ''; document.getElementById('payIcon').value = '';
+            document.getElementById('payColor').value = '#FEE2E2'; document.getElementById('payImageUrl').value = '';
+            document.getElementById('payTag').value = ''; document.getElementById('payTagClass').value = '';
+            document.getElementById('payPolicy').value = ''; document.getElementById('payDesc').value = '';
+            document.getElementById('payBtnText').value = ''; document.getElementById('payUrl').value = '';
             document.getElementById('payDetails').value = '';
             document.getElementById('paySaveBtn').innerText = '添加支付卡片';
             document.getElementById('payCancelBtn').style.display = 'none';
         }
-
-        function deletePayCard(index) {
-            if (!confirm('确定要删除这张支付卡片吗？')) return;
-            currentData.payCards.splice(index, 1);
-            renderPayCards();
-            saveAllData();
-        }
+        function deletePayCard(index) { if (!confirm('确定删除？')) return; currentData.payCards.splice(index, 1); renderPayCards(); saveAllData(); }
 
         // 招商卡片
         function renderPartners() {
-            const list = document.getElementById('partnerList');
-            list.innerHTML = '';
-            if (currentData.partners.length === 0) {
-                list.innerHTML = '<div class="item-meta">暂无招商卡片。</div>';
-                return;
-            }
+            const list = document.getElementById('partnerList'); list.innerHTML = '';
             currentData.partners.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'item-box';
-                div.innerHTML = `
-                    <div class="item-top">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:20px;">${item.icon || '🎮'}</span>
-                            <b>${item.name}</b>
-                        </div>
-                        <div>
-                            <button class="edit" onclick="editPartnerCard(${index})">编辑</button>
-                            <button class="delete" onclick="deletePartnerCard(${index})">删除</button>
-                        </div>
-                    </div>
-                    <div class="item-meta">注册链接：${item.url || '未配置'}</div>
-                `;
+                const div = document.createElement('div'); div.className = 'item-box';
+                div.innerHTML = `<div class="item-top"><div><b>${item.name}</b></div><div><button class="edit" onclick="editPartnerCard(${index})">编辑</button><button class="delete" onclick="deletePartnerCard(${index})">删除</button></div></div>`;
                 list.appendChild(div);
             });
         }
-
         function savePartnerCard() {
             const editIndex = parseInt(document.getElementById('editPartnerIndex').value);
             const name = document.getElementById('partnerName').value.trim();
@@ -999,16 +839,11 @@
             const details = document.getElementById('partnerDetails').value.trim();
             if (!name) return alert('请输入项目名称');
             const cardObj = { id: editIndex >= 0 ? currentData.partners[editIndex].id : Date.now(), name, icon, color, imageUrl, tag, tagClass, policy, desc, btnText, url, details };
-            if (editIndex >= 0) currentData.partners[editIndex] = cardObj;
-            else currentData.partners.push(cardObj);
-            cancelEditPartner();
-            renderPartners();
-            saveAllData();
+            if (editIndex >= 0) currentData.partners[editIndex] = cardObj; else currentData.partners.push(cardObj);
+            cancelEditPartner(); renderPartners(); saveAllData();
         }
-
         function editPartnerCard(index) {
-            const item = currentData.partners[index];
-            if (!item) return;
+            const item = currentData.partners[index]; if (!item) return;
             document.getElementById('editPartnerIndex').value = index;
             document.getElementById('partnerName').value = item.name || '';
             document.getElementById('partnerIcon').value = item.icon || '🎮';
@@ -1023,50 +858,29 @@
             document.getElementById('partnerDetails').value = item.details || '';
             document.getElementById('partnerSaveBtn').innerText = '保存修改';
             document.getElementById('partnerCancelBtn').style.display = 'inline-block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function cancelEditPartner() {
             document.getElementById('editPartnerIndex').value = '-1';
-            document.getElementById('partnerName').value = '';
-            document.getElementById('partnerIcon').value = '';
-            document.getElementById('partnerColor').value = '#FFDF73';
-            document.getElementById('partnerImageUrl').value = '';
-            document.getElementById('partnerTag').value = '';
-            document.getElementById('partnerTagClass').value = '';
-            document.getElementById('partnerPolicy').value = '';
-            document.getElementById('partnerDesc').value = '';
-            document.getElementById('partnerBtnText').value = '';
-            document.getElementById('partnerUrl').value = '';
+            document.getElementById('partnerName').value = ''; document.getElementById('partnerIcon').value = '';
+            document.getElementById('partnerColor').value = '#FFDF73'; document.getElementById('partnerImageUrl').value = '';
+            document.getElementById('partnerTag').value = ''; document.getElementById('partnerTagClass').value = '';
+            document.getElementById('partnerPolicy').value = ''; document.getElementById('partnerDesc').value = '';
+            document.getElementById('partnerBtnText').value = ''; document.getElementById('partnerUrl').value = '';
             document.getElementById('partnerDetails').value = '';
             document.getElementById('partnerSaveBtn').innerText = '添加卡片';
             document.getElementById('partnerCancelBtn').style.display = 'none';
         }
+        function deletePartnerCard(index) { if (!confirm('确定删除？')) return; currentData.partners.splice(index, 1); renderPartners(); saveAllData(); }
 
-        function deletePartnerCard(index) {
-            if (!confirm('确定要删除这张招商卡片吗？')) return;
-            currentData.partners.splice(index, 1);
-            renderPartners();
-            saveAllData();
-        }
-
-        // Banner
+        // Banner & 首页平台卡片
         function renderBanners() {
-            const list = document.getElementById('bannerList');
-            list.innerHTML = '';
+            const list = document.getElementById('bannerList'); list.innerHTML = '';
             currentData.banners.forEach((banner, index) => {
-                const item = document.createElement('div');
-                item.className = 'item-box';
-                item.innerHTML = `
-                    <div class="item-top">
-                        <div><b>[${banner.type.toUpperCase()}]</b> ${banner.title || '无标题'}</div>
-                        <button class="delete" onclick="deleteBanner(${index})">删除</button>
-                    </div>
-                `;
+                const item = document.createElement('div'); item.className = 'item-box';
+                item.innerHTML = `<div class="item-top"><div><b>[${banner.type.toUpperCase()}]</b> ${banner.title || '无标题'}</div><button class="delete" onclick="deleteBanner(${index})">删除</button></div>`;
                 list.appendChild(item);
             });
         }
-
         function addBanner() {
             const type = document.getElementById('bannerType').value;
             const mediaUrl = document.getElementById('bannerUrl').value;
@@ -1076,64 +890,31 @@
             const link = document.getElementById('bannerLink').value;
             if (type !== 'text' && !mediaUrl) return alert('请填写媒体外链 URL');
             currentData.banners.push({ id: Date.now(), type, mediaUrl, title, subtitle, btnText, link });
-            document.getElementById('bannerUrl').value = '';
-            document.getElementById('bannerTitle').value = '';
-            document.getElementById('bannerSub').value = '';
-            document.getElementById('bannerBtn').value = '';
+            document.getElementById('bannerUrl').value = ''; document.getElementById('bannerTitle').value = '';
+            document.getElementById('bannerSub').value = ''; document.getElementById('bannerBtn').value = '';
             document.getElementById('bannerLink').value = '';
-            renderBanners();
-            saveAllData();
+            renderBanners(); saveAllData();
         }
+        function deleteBanner(index) { if (!confirm('确定删除？')) return; currentData.banners.splice(index, 1); renderBanners(); saveAllData(); }
 
-        function deleteBanner(index) {
-            if (!confirm('确定要删除这个 Banner 吗？')) return;
-            currentData.banners.splice(index, 1);
-            renderBanners();
-            saveAllData();
-        }
-
-        // 首页平台卡片
         function handleGameIconFile(input) {
-            const file = input.files[0];
-            if (!file) return;
-            cropAdaptImage(file, 200, 200, 0.85, (base64) => {
-                document.getElementById('gameImageUrl').value = base64;
-            });
+            const file = input.files[0]; if (!file) return;
+            cropAdaptImage(file, 200, 200, 0.85, (base64) => { document.getElementById('gameImageUrl').value = base64; });
         }
-
         function renderGames() {
-            const list = document.getElementById('gameList');
-            list.innerHTML = '';
-            if (currentData.games.length === 0) {
-                list.innerHTML = '<div class="item-meta">暂无平台卡片，请在上方添加。</div>';
-                return;
-            }
+            const list = document.getElementById('gameList'); list.innerHTML = '';
             currentData.games.forEach((game, index) => {
-                const item = document.createElement('div');
-                item.className = 'item-box';
-                const iconHtml = game.imageUrl
-                    ? `<img src="${game.imageUrl}" class="icon-preview">`
-                    : `<span style="font-size: 22px;">${game.icon || '🎮'}</span>`;
+                const item = document.createElement('div'); item.className = 'item-box';
+                const iconHtml = game.imageUrl ? `<img src="${game.imageUrl}" class="icon-preview">` : `<span style="font-size: 22px;">${game.icon || '🎮'}</span>`;
                 item.innerHTML = `
                     <div class="item-top">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            ${iconHtml}
-                            <div>
-                                <b>${game.name}</b>
-                                <span style="font-size:11px; color:#8C52FF; margin-left:4px;">[${game.policy || '官方直连 · 品质保障'}]</span>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="edit" onclick="editGame(${index})">编辑</button>
-                            <button class="delete" onclick="deleteGame(${index})">删除</button>
-                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">${iconHtml}<div><b>${game.name}</b></div></div>
+                        <div><button class="edit" onclick="editGame(${index})">编辑</button><button class="delete" onclick="deleteGame(${index})">删除</button></div>
                     </div>
-                    <div class="item-meta">按钮文字：${game.btnText || '点击进入 →'} ｜ 跳转链接：${game.url || '未配置'}</div>
                 `;
                 list.appendChild(item);
             });
         }
-
         function saveGameCard() {
             const editIndex = parseInt(document.getElementById('editGameIndex').value);
             const name = document.getElementById('gameName').value.trim();
@@ -1147,32 +928,13 @@
             const btnText = document.getElementById('gameBtnText').value.trim();
             const url = document.getElementById('gameUrl').value.trim();
             const details = document.getElementById('gameDetails').value.trim();
-
             if (!name) return alert('请输入平台名称');
-
-            const cardObj = {
-                id: editIndex >= 0 ? currentData.games[editIndex].id : Date.now(),
-                name, icon, color, imageUrl,
-                tag: tag || '🔥 热门',
-                tagClass,
-                policy: policy || '官方直连 · 品质保障',
-                desc: desc || '稳定运行 · 专属通道 · 全天候服务',
-                btnText: btnText || '点击进入 →',
-                url,
-                details
-            };
-
-            if (editIndex >= 0) currentData.games[editIndex] = cardObj;
-            else currentData.games.push(cardObj);
-
-            cancelEditGame();
-            renderGames();
-            saveAllData();
+            const cardObj = { id: editIndex >= 0 ? currentData.games[editIndex].id : Date.now(), name, icon, color, imageUrl, tag: tag || '🔥 热门', tagClass, policy: policy || '官方直连 · 品质保障', desc: desc || '稳定运行 · 专属通道 · 全天候服务', btnText: btnText || '点击进入 →', url, details };
+            if (editIndex >= 0) currentData.games[editIndex] = cardObj; else currentData.games.push(cardObj);
+            cancelEditGame(); renderGames(); saveAllData();
         }
-
         function editGame(index) {
-            const game = currentData.games[index];
-            if (!game) return;
+            const game = currentData.games[index]; if (!game) return;
             document.getElementById('editGameIndex').value = index;
             document.getElementById('gameName').value = game.name || '';
             document.getElementById('gameIcon').value = game.icon || '🎮';
@@ -1185,37 +947,21 @@
             document.getElementById('gameBtnText').value = game.btnText || '';
             document.getElementById('gameUrl').value = game.url || '';
             document.getElementById('gameDetails').value = game.details || '';
-
             document.getElementById('gameSaveBtn').innerText = '保存修改';
             document.getElementById('gameCancelBtn').style.display = 'inline-block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function cancelEditGame() {
             document.getElementById('editGameIndex').value = '-1';
-            document.getElementById('gameName').value = '';
-            document.getElementById('gameIcon').value = '';
-            document.getElementById('gameColor').value = '#FFDF73';
-            document.getElementById('gameImageUrl').value = '';
-            document.getElementById('gameTag').value = '';
-            document.getElementById('gameTagClass').value = '';
-            document.getElementById('gamePolicy').value = '';
-            document.getElementById('gameDesc').value = '';
-            document.getElementById('gameBtnText').value = '';
-            document.getElementById('gameUrl').value = '';
-            document.getElementById('gameDetails').value = '';
-            document.getElementById('gameIconFile').value = '';
-
+            document.getElementById('gameName').value = ''; document.getElementById('gameIcon').value = '';
+            document.getElementById('gameColor').value = '#FFDF73'; document.getElementById('gameImageUrl').value = '';
+            document.getElementById('gameTag').value = ''; document.getElementById('gameTagClass').value = '';
+            document.getElementById('gamePolicy').value = ''; document.getElementById('gameDesc').value = '';
+            document.getElementById('gameBtnText').value = ''; document.getElementById('gameUrl').value = '';
+            document.getElementById('gameDetails').value = ''; document.getElementById('gameIconFile').value = '';
             document.getElementById('gameSaveBtn').innerText = '添加平台卡片';
             document.getElementById('gameCancelBtn').style.display = 'none';
         }
-
-        function deleteGame(index) {
-            if (!confirm('确定要删除这个平台卡片吗？')) return;
-            currentData.games.splice(index, 1);
-            renderGames();
-            saveAllData();
-        }
+        function deleteGame(index) { if (!confirm('确定删除？')) return; currentData.games.splice(index, 1); renderGames(); saveAllData(); }
 
         async function saveAllData() {
             currentData.notice = document.getElementById('noticeInput').value;
